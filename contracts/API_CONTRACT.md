@@ -45,7 +45,7 @@ visa_type:      work | tourist | student | j1 | e9 | unknown
 meta.llm / meta.ocr: ok | degraded | down
 ```
 Open strings (not strict enums; known values listed so both sides use the same spelling):
-- `rating`: official wording from the quarterly rating, e.g. `a'lo`, `yaxshi`, `qoniqarli`, `qoniqarsiz`
+- `rating`: official wording from the quarterly rating, e.g. `namunali`, `yaxshi`, `qoniqarli`, `qoniqarsiz`
 - `fact.key`: `registry`, `license`, `rating`, `company_age`, `sponsor_list`, `payee`, `contract_registration`
 - `flag.code`: `payment_outside_deposit`, `contract_not_registered`, `not_in_registry`, `license_revoked`, `eps_paid_selection`, `sponsor_not_listed`, `linked_to_revoked`, `price_above_official`, `payee_in_complaints`, `tourist_visa`, `no_contract`, `low_rating`, `young_company`, `time_pressure`, `free_ticket`, `personal_card`, `trap_country`
 
@@ -112,7 +112,7 @@ Response `200` — `CheckResult`:
     "source": { "title": "kun.uz", "url": "https://..." }
   },
   "alternatives": [
-    { "type": "agency", "id": "ag_12", "name": "...", "rating": "a'lo", "phone": "+998...", "url": null },
+    { "type": "agency", "id": "ag_12", "name": "...", "rating": "namunali", "phone": "+998...", "url": null },
     { "type": "program", "id": null, "name": "Migratsiya agentligi vakansiyalari", "rating": null, "phone": "1282", "url": "https://..." }
   ],
   "payee": { "seen_count": 2, "text": "Bu karta raqami yana 2 ta e'londa uchragan" },
@@ -141,7 +141,7 @@ Returns the same `CheckResult` (for share links and for the bot "open in Mini Ap
 Fuzzy search (Latin/Cyrillic, MChJ/OOO/ООО ignored).
 ```json
 [
-  { "id": "ag_12", "name": "...", "license_no": "...", "status": "active", "rating": "a'lo",
+  { "id": "ag_12", "name": "...", "license_no": "...", "status": "active", "rating": "namunali",
     "address": "...", "phone": "+998...", "countries": ["DE","PL"], "match_score": 0.93 }
 ]
 ```
@@ -174,14 +174,14 @@ If `is_demo` is true, the UI must show the label "Demonstratsion misol".
   "code": "PL", "name": "Polsha",
   "embassy": { "name": "...", "address": "...", "phone": "...", "url": "..." },
   "fallback": null,
-  "consular_district": ["PL", "LT"],
+  "consular_district": ["PL"],
   "hotline": "1282",
   "mrc": { "name": "Migrant Resource Centre", "url": "..." },
   "rules": ["Pasportingizni hech kimga bermang", "Ish haqi — shartnoma bo'yicha"],
   "warnings": []
 }
 ```
-`rules` and `warnings` are `string[]`. `embassy` is null for countries with no Uzbek mission; then `fallback` = `{ "text": "...", "via_country": "LT", "phone": "...", "url": "..." }` (the mission whose consular district covers the country, otherwise the MFA hotline), else `fallback` is null.
+`rules` and `warnings` are `string[]`. `embassy` is null for countries with no Uzbek mission; then `fallback` = `{ "text": "...", "via_country": "LV", "phone": "...", "url": "..." }` (the mission whose consular district covers the country, otherwise the MFA hotline), else `fallback` is null.
 
 ### POST /payee/check
 ```json

@@ -57,7 +57,7 @@ export type ServiceStatus = 'ok' | 'degraded' | 'down';
 type OpenString<Known extends string> = Known | (string & {});
 
 /** Official wording from the quarterly rating. */
-export type Rating = OpenString<"a'lo" | 'yaxshi' | 'qoniqarli' | 'qoniqarsiz'>;
+export type Rating = OpenString<'namunali' | 'yaxshi' | 'qoniqarli' | 'qoniqarsiz'>;
 
 export type FactKey = OpenString<
   | 'registry'

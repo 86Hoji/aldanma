@@ -145,7 +145,7 @@ export async function getGraph(agencyId: string): Promise<Graph> {
 export async function getCountry(iso2: string): Promise<CountryCard> {
   await latency();
   const code = iso2.toUpperCase();
-  // PL has an embassy; LT has none and points to the Warsaw mission through `fallback`.
+  // PL has an embassy; LT has none and points to the Riga mission (LV) through `fallback`.
   if (code === 'PL' || code === 'LT') return fixture<CountryCard>(`country_${code}`);
   throw new ApiError('not_found', "Bu davlat bo'yicha ma'lumot yo'q", 404);
 }

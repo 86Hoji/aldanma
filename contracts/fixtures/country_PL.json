@@ -8,7 +8,7 @@
     "url": "https://mfa.uz"
   },
   "fallback": null,
-  "consular_district": ["PL", "LT"],
+  "consular_district": ["PL"],
   "hotline": "1282",
   "mrc": { "name": "Migrant Resource Centre", "url": "https://migration.gov.uz" },
   "rules": [

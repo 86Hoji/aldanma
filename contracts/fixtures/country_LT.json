@@ -3,9 +3,9 @@
   "name": "Litva",
   "embassy": null,
   "fallback": {
-    "text": "Litvada Oʻzbekiston elchixonasi yoʻq. Litva Varshavadagi elchixonaning konsullik okrugiga kiradi — pasport, ish haqi yoki qaytish masalasida shu elchixonaga murojaat qiling.",
-    "via_country": "PL",
-    "phone": "+48 22 000 00 00",
+    "text": "Litvada Oʻzbekiston elchixonasi yoʻq. Litva Rigadagi elchixonaning konsullik okrugiga kiradi (Latviya, Litva, Estoniya, Finlyandiya) — pasport, ish haqi yoki qaytish masalasida shu elchixonaga murojaat qiling.",
+    "via_country": "LV",
+    "phone": "+371 6700 0000",
     "url": "https://mfa.uz"
   },
   "consular_district": [],

@@ -90,12 +90,6 @@
       }
     },
     {
-      "code": "personal_card",
-      "weight": "red",
-      "text": "Pul shaxsiy kartaga soʻralmoqda — bankdagi depozitga emas, qonun himoyasidan tashqarida",
-      "source": null
-    },
-    {
       "code": "linked_to_revoked",
       "weight": "high",
       "text": "Telefon raqami litsenziyasi qaytarib olingan agentlik bilan bog'langan",
@@ -135,7 +129,7 @@
       "type": "agency",
       "id": "ag_12",
       "name": "Euro Job Service",
-      "rating": "a'lo",
+      "rating": "namunali",
       "phone": "+998712005512",
       "url": null
     },
