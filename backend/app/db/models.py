@@ -120,6 +120,24 @@ class CountryWarning(Base):
     updated_at: Mapped[dt.date] = mapped_column(Date)
 
 
+class Consulate(Base):
+    """Uzbek embassies / consulates abroad (MFA). One row per (country, mission)."""
+
+    __tablename__ = "consulates"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    country_code: Mapped[str] = mapped_column(String, index=True)
+    mission_id: Mapped[int] = mapped_column(Integer)
+    kind: Mapped[str] = mapped_column(String)  # embassy | consulate | other
+    name: Mapped[str] = mapped_column(String)
+    address: Mapped[str] = mapped_column(String)
+    phone: Mapped[str] = mapped_column(String)
+    email: Mapped[str] = mapped_column(String)
+    url: Mapped[str] = mapped_column(String)
+    source_url: Mapped[str] = mapped_column(String)
+    updated_at: Mapped[dt.date] = mapped_column(Date)
+
+
 class Ad(Base):
     """Collected ads (Suraye's set + checked ads): the complaints base for payee / graph matches."""
 

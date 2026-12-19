@@ -8,8 +8,8 @@ from fastapi import APIRouter
 
 from app.api.deps import CallerDep, LangQuery
 from app.config import get_settings
-from app.errors import ApiError
 from app.models import FamilyInvite, FamilyMe, FamilyShareRequest, FamilyShareResult, InternalUser
+from app.db.session import DbDep
 from app.store import Invite, store
 
 log = logging.getLogger("aldanma.family")
@@ -36,11 +36,11 @@ def my_family(caller: CallerDep, telegram_user_id: int | None = None, lang: Lang
 
 
 @router.post("/family/share", response_model=FamilyShareResult)
-def share_check(body: FamilyShareRequest, caller: CallerDep, lang: LangQuery = "uz") -> FamilyShareResult:
-    from app.api.check import get_check
+def share_check(body: FamilyShareRequest, caller: CallerDep, db: DbDep, lang: LangQuery = "uz") -> FamilyShareResult:
+    from app.api.check import find_check
 
     user_id = caller.user_id(body.telegram_user_id, lang)
-    get_check(body.check_id, lang)  # not_found if the check does not exist
+    find_check(db, body.check_id, lang)  # not_found if the check does not exist
     members = store.family.get(user_id, [])
     log.info("share %s from user %s to %d members (bot delivery not wired yet)", body.check_id, user_id, len(members))
     return FamilyShareResult(sent_to=len(members))

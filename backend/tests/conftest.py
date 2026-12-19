@@ -40,3 +40,43 @@ def client(monkeypatch, seeded_db):
         yield c
     get_settings.cache_clear()
     get_engine.cache_clear()
+
+
+class FakeLLM:
+    """Stands in for the provider in tests: no network. Reads text with the regex extractor and lets a
+    test override the answer via `responses` (keyword in the ad → dict)."""
+
+    name = "fake"
+
+    def __init__(self):
+        self.responses: dict[str, dict] = {}
+        self.calls = 0
+        self.fail = False
+
+    def extract(self, system, text, images, schema, schema_name):
+        from app.engine.llm import LLMError
+        from app.engine.extract import extract_regex
+
+        self.calls += 1
+        if self.fail:
+            raise LLMError("fake: down")
+        for key, answer in self.responses.items():
+            if key in text:
+                return {**_regex_dict(extract_regex(text)), **answer}
+        if images:
+            return {**_regex_dict(extract_regex("")), "ad_text": "Tailandga ish, bilet bepul", "country_code": "TH",
+                    "is_about_work_abroad": True, "segment": "labor_agency"}
+        return _regex_dict(extract_regex(text))
+
+
+def _regex_dict(ex):
+    d = ex.model_dump()
+    d.pop("source")
+    return d
+
+
+@pytest.fixture(autouse=True)
+def fake_llm(monkeypatch):
+    fake = FakeLLM()
+    monkeypatch.setattr("app.engine.extract.get_llm", lambda: fake)
+    return fake

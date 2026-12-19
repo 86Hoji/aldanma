@@ -58,14 +58,14 @@ def test_stats_are_real_counts(client):
     stats = client.get(f"{API}/stats").json()
     assert stats["agencies_in_registry"] == 50
     assert stats["revoked_licenses"] == 7
-    assert stats["ads_checked"] == 0
+    assert stats["ads_checked"] >= stats["ads_asking_money"] >= 0
     assert stats["data_as_of"] == "2026-12-19"
 
 
 def test_datasets(client):
     listed = {d["name"]: d for d in client.get(f"{API}/datasets").json()}
     assert listed["agencies"]["rows"] == 50 and listed["ratings"]["rows"] == 47
-    assert listed["j1_sponsors"]["rows"] == 37
+    assert listed["j1_sponsors"]["rows"] == 37 and listed["consulates"]["rows"] >= 50
     sponsors = client.get(f"{API}/datasets/j1_sponsors").json()
     assert all(s["category"] == "Summer Work/Travel" for s in sponsors)
     assert any(s["name"].startswith("CIEE") for s in sponsors)

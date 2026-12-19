@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from app.api.agencies import agency_fields
 from app.api.deps import LangQuery
-from app.db.models import Agency, HonestPrice, J1Sponsor, Rating, Revocation
+from app.db.models import Agency, Consulate, HonestPrice, J1Sponsor, Rating, Revocation
 from app.db.session import DbDep
 from app.errors import ApiError
 from app.models import DatasetInfo
@@ -60,11 +60,18 @@ def _query(db: Session, name: str) -> list[dict[str, Any]]:
             {c.name: getattr(p, c.name) for c in HonestPrice.__table__.columns if c.name != "id"}
             for p in db.query(HonestPrice)
         ]
-    return []  # consulates: next step
+    if name == "consulates":
+        return [
+            {"country_code": c.country_code, "kind": c.kind, "name": c.name, "address": c.address, "phone": c.phone,
+             "email": c.email, "url": c.url, "source_url": c.source_url, "updated_at": c.updated_at}
+            for c in db.query(Consulate).filter(Consulate.kind != "other").order_by(Consulate.country_code,
+                                                                                  Consulate.mission_id)
+        ]
+    return []
 
 
 MODELS = {"agencies": Agency, "revocations": Revocation, "ratings": Rating, "j1_sponsors": J1Sponsor,
-          "honest_prices": HonestPrice}
+          "honest_prices": HonestPrice, "consulates": Consulate}
 
 
 def _jsonable(v: Any) -> Any:
@@ -89,6 +96,8 @@ def list_datasets(db: DbDep, lang: LangQuery = "uz") -> list[DatasetInfo]:
         rows = db.query(func.count()).select_from(model)
         if model is Agency:
             rows = rows.filter(Agency.in_registry.is_(True))
+        if model is Consulate:
+            rows = rows.filter(Consulate.kind != "other")
         updated = db.query(func.max(model.updated_at)).scalar()
         if updated is None:
             continue

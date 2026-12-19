@@ -1,20 +1,5 @@
 [
   {
-    "segment": "labor_agency",
-    "label_uz": "Ishga joylashtirish (xususiy bandlik agentligi orqali)",
-    "label_ru": "Трудоустройство через частное агентство занятости",
-    "amount": 0,
-    "currency": "UZS",
-    "refundable": false,
-    "required": true,
-    "note_uz": "Xorijda ishga joylashtirish uchun fuqarodan haq olish taqiqlangan — xizmat haqini ish beruvchi to'laydi",
-    "note_ru": "Брать плату с гражданина за трудоустройство за рубежом запрещено — услуги оплачивает работодатель",
-    "verified": true,
-    "source_title": "ZRU-501 «Xususiy bandlik agentliklari to'g'risida», 13-modda",
-    "source_url": "https://lex.uz/docs/-3992869",
-    "updated_at": "2026-12-19"
-  },
-  {
     "segment": "korea_eps",
     "label_uz": "EPS-TOPIK imtihoniga ro'yxatdan o'tish",
     "label_ru": "Регистрация на экзамен EPS-TOPIK",

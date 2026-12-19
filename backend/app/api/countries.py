@@ -1,22 +1,19 @@
-"""GET /countries/{iso2}. Fixture-backed (PL only) until the MFA consulates are parsed (step 2)."""
+"""GET /countries/{iso2}: Uzbek embassy / consulate contacts (MFA), rules and warnings."""
 
 from fastapi import APIRouter
 
 from app.api.deps import LangQuery
+from app.db.session import DbDep
 from app.errors import ApiError
-from app.fixtures import load
 from app.models import CountryCard
+from app.services.countries import country_card
 
 router = APIRouter(tags=["countries"])
 
 
-def find_country(iso2: str, lang: str = "uz") -> CountryCard:
-    card = CountryCard.model_validate(load("country_PL"))
-    if iso2.upper() == card.code:
-        return card
-    raise ApiError("not_found", lang=lang)  # type: ignore[arg-type]
-
-
 @router.get("/countries/{iso2}", response_model=CountryCard)
-def get_country(iso2: str, lang: LangQuery = "uz") -> CountryCard:
-    return find_country(iso2, lang)
+def get_country(iso2: str, db: DbDep, lang: LangQuery = "uz") -> CountryCard:
+    card = country_card(db, iso2, lang)
+    if card is None:
+        raise ApiError("not_found", lang=lang)
+    return card

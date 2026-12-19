@@ -15,7 +15,7 @@ from datetime import date
 from pathlib import Path
 
 from app.config import BACKEND_DIR
-from app.data.parsers import j1, registry
+from app.data.parsers import consulates, j1, registry
 from app.engine.names import normalize_name, normalize_person
 
 RAW = BACKEND_DIR / "data" / "raw"
@@ -49,6 +49,10 @@ def fetch() -> None:
     today = date.today().strftime("%Y%m%d")
     (REGISTRY_RAW / f"live_{today}.html").write_text(registry.fetch_live(), encoding="utf-8")
     (RAW / "j1" / "directory.html").write_text(j1.fetch(), encoding="utf-8")
+    import json
+
+    (RAW / "consulates").mkdir(parents=True, exist_ok=True)
+    (RAW / "consulates" / "missions.json").write_text(json.dumps(consulates.fetch_raw(), ensure_ascii=False), encoding="utf-8")
 
     lines: set[str] = set()
     with httpx.Client(timeout=90, follow_redirects=True) as client:
@@ -213,6 +217,27 @@ def build_j1() -> list[dict]:
     return [{**s, "source_url": j1.DIRECTORY_URL, "updated_at": today} for s in j1.parse_sponsors(html)]
 
 
+def mission_kind(name: str) -> str:
+    low = name.lower()
+    if "doimiy" in low or "bmt" in low:
+        return "other"  # permanent missions to the UN etc.: not for citizens' consular help
+    if "konsulxona" in low or "konsullik" in low:
+        return "consulate"
+    return "embassy"
+
+
+def build_consulates() -> list[dict]:
+    import json
+
+    path = RAW / "consulates" / "missions.json"
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    when = date.fromtimestamp(path.stat().st_mtime).isoformat()
+    return [
+        {**row, "kind": mission_kind(row["name"]), "source_url": consulates.SOURCE_URL, "updated_at": when}
+        for row in consulates.parse_raw(raw)
+    ]
+
+
 def write_csv(path: Path, rows: list[dict]) -> None:
     with path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator="\n")
@@ -226,8 +251,10 @@ def build() -> None:
     write_csv(CLEAN / "agencies.csv", agencies)
     sponsors = build_j1()
     write_csv(CLEAN / "j1_sponsors.csv", sponsors)
+    missions = build_consulates()
+    write_csv(CLEAN / "consulates.csv", missions)
     live = sum(a["in_registry"] for a in agencies)
-    print(f"agencies.csv: {len(agencies)} licences ({live} in the live registry); j1_sponsors.csv: {len(sponsors)}")
+    print(f"agencies.csv: {len(agencies)} licences ({live} in the live registry); j1_sponsors.csv: {len(sponsors)}; consulates.csv: {len(missions)}")
 
 
 if __name__ == "__main__":

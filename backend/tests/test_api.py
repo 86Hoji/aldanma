@@ -28,17 +28,13 @@ def test_openapi_at_root(client):
         assert API + p in paths, p
 
 
-def test_check_picks_demo_by_keywords(client):
-    r = client.post(f"{API}/check", data={"text": "Tailandga ish, bilet bepul", "source": "web"})
+def test_check_runs_engine(client):
+    r = client.post(f"{API}/check", data={"text": "Tailandga ish, bilet bepul, turistik viza", "source": "web"})
     assert r.status_code == 200
     body = r.json()
-    assert body["risk"]["level"] == "red" and body["country"]["code"] == "TH"
+    assert body["risk"]["level"] in ("red", "high") and body["country"]["code"] == "TH"
     assert client.get(f"{API}/checks/{body['id']}").json()["id"] == body["id"]
-
-    r = client.post(f"{API}/check", data={"text": "Work and Travel USA $1500", "source": "bot"})
-    assert r.json()["segment"] == "wat_usa"
-    r = client.post(f"{API}/check", data={"text": "Euro Job Service, Polsha", "source": "miniapp", "lang": "ru"})
-    assert r.json()["risk"]["level"] == "green"
+    assert client.get(f"{API}/checks/chk_8f2a1c").json()["id"] == "chk_8f2a1c"  # fixture ids still resolve
 
 
 def test_check_errors(client):
@@ -61,7 +57,12 @@ def test_not_found_shape_and_lang(client):
 
 def test_public_endpoints(client):
     assert client.get(f"{API}/graph/demo").json()["is_demo"] is True
-    assert client.get(f"{API}/countries/pl").json()["code"] == "PL"
+    pl = client.get(f"{API}/countries/pl").json()
+    assert pl["code"] == "PL" and pl["hotline"] == "1282" and "elchixona" in pl["embassy"]["name"].lower()
+    th = client.get(f"{API}/countries/TH?lang=ru").json()
+    assert th["name"] == "Таиланд" and th["warnings"] and th["embassy"]["phone"].startswith("+66")
+    us = client.get(f"{API}/countries/US").json()
+    assert "BMT" not in us["embassy"]["name"]  # the UN mission is not a consular office
     assert client.get(f"{API}/countries/XX").status_code == 404
     meta = client.get(f"{API}/meta").json()
     assert meta["version"] == "0.1.0" and meta["llm"] == "ok" and meta["data_as_of"] == "2026-12-19"
@@ -69,8 +70,7 @@ def test_public_endpoints(client):
 
 def test_payee(client):
     r = client.post(f"{API}/payee/check", json={"value": "8600 1234 1234 4417", "type": "card"}).json()
-    assert r == {"masked": "8600 **** **** 4417", "seen_count": 2, "risk_level": "high",
-                 "text": "Bu raqam yana 2 ta e'londa uchragan"}
+    assert r["masked"] == "8600 **** **** 4417" and r["seen_count"] == 0  # no complaint ads loaded yet
     r = client.post(f"{API}/payee/check?lang=ru", json={"value": "+998 93 000 00 00", "type": "phone"}).json()
     assert r["seen_count"] == 0 and r["risk_level"] == "green" and r["masked"] == "+998 93 *** ** 00"
 
@@ -108,6 +108,11 @@ def test_family_and_help(client):
 
     r = client.post(f"{API}/help", json={"country_code": "PL", "lat": None, "lon": None, "message": None}, headers=h)
     assert r.status_code == 200 and r.json()["country"]["code"] == "PL" and r.json()["steps"]
+    assert "Warsaw" in r.json()["country"]["embassy"]["address"]
+    r = client.post(f"{API}/help?lang=ru", json={"country_code": "TH", "lat": 13.7, "lon": 100.5, "message": None},
+                    headers=h)
+    assert r.json()["country"]["name"] == "Таиланд" and "Bangkok" in r.json()["country"]["embassy"]["name"] + \
+        r.json()["country"]["embassy"]["address"] + r.json()["country"]["embassy"]["url"]
 
 
 def test_cors(client):

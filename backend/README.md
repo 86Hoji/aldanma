@@ -21,8 +21,9 @@ uv run uvicorn app.main:app --reload --port 8000
 
 ```sh
 uv run python -m app.data.build fetch   # optional: re-download sources into data/raw/ (not in git)
-uv run python -m app.data.build         # data/raw → data/clean/agencies.csv, j1_sponsors.csv
+uv run python -m app.data.build         # data/raw → data/clean/agencies.csv, j1_sponsors.csv, consulates.csv
 uv run python -m app.db.seed            # data/clean → the DB (backend/aldanma.db by default)
+uv run python -m app.engine.prerun      # run data/demo_ads.json through /check once (needs LLM_API_KEY)
 uv run python -m app.data.hunt          # graph match hunt: shared directors / phones / addresses
 ```
 
@@ -36,6 +37,7 @@ uv run python -m app.data.hunt          # graph match hunt: shared directors / p
 | `j1_sponsors.csv` | state.gov J-1 sponsor directory, Summer Work/Travel only | parser |
 | `honest_prices.json` | ZRU-501 art. 13, State Dept, SEVIS, HRD Korea | by hand; `verified: false` marks amounts not confirmed on an official page |
 | `country_warnings.json` | kun.uz | by hand |
+| `consulates.csv` | MFA: gov.uz/oz/mfa missions list, read through the api-portal.gov.uz endpoint the page itself uses | parser; 40 countries with a mission. `kind` = embassy / consulate / other (UN missions, not shown to users) |
 
 Agency status: `active` (in the live registry), `suspended` (a suspension is in force today),
 `revoked` (left the registry and a termination is on record), `not_found` (left the registry,
@@ -50,23 +52,42 @@ uv run pytest
 `tests/test_fixtures.py` loads every file in `contracts/fixtures/` into its model and checks it
 serialises back to the same JSON. A new fixture must be added to `app/fixtures.py → FIXTURE_MODELS`.
 
-## Status
+## LLM
 
-Every endpoint in the contract exists and returns contract-shaped data. Agencies, graph, stats,
-datasets and meta come from the DB; the rest still answers from `contracts/fixtures/` (same keyword
-picking for `POST /check` as the web mocks) and keeps trips/family in memory. Next: consulates,
-then the real engine behind `/check`.
+The model only reads ads (text, screenshots, scanned PDFs) and returns facts as strict JSON.
+It never decides the verdict: the rules in `app/engine/rules.py` do. When a verdict is wrong, fix a rule, not the prompt.
+
+| `.env` | default | |
+|---|---|---|
+| `LLM_PROVIDER` | `openrouter` | `openrouter` / `anthropic` (official SDK) / `gemini` (OpenAI-compatible endpoint) / `local` (any OpenAI-compatible server) |
+| `LLM_MODEL` | `anthropic/claude-haiku-5.5` | with `anthropic`: `claude-haiku-5-5`; on bad screenshots try a Sonnet |
+| `LLM_API_KEY` | | |
+| `LLM_BASE_URL` | | only to point `local` (or another provider) somewhere else |
+
+All calls go through `app/engine/llm/` (`get_llm().extract(...)`). One retry, then: text → regex
+fallback (`extract_regex`, result stored but not cached), image/PDF → `ocr_failed`. Checks are
+cached by input hash in the `checks` table, so the pre-run demo ads answer even with the LLM down.
+`/meta` reports the provider's live health. Cost on Haiku: about $0.0003 per screenshot.
+
+## Status
 
 | endpoint | now |
 |---|---|
-| `POST /check`, `GET /checks/{id}` | demo fixture by keyword (thailand → red, work and travel/usa → red, else green); validates input and file type |
+| `POST /check`, `GET /checks/{id}` | engine: text / image / PDF / public Telegram post → LLM extraction → segment → registry, rating, J-1, complaint ads, graph → rules → verdict. Fixture ids (`chk_8f2a1c`…) still resolve |
 | `GET /agencies`, `/agencies/{id}` | DB: real registry, fuzzy search (Latin/Cyrillic), ratings, revocations |
 | `GET /graph/{id}` | DB: real links (NetworkX) |
 | `GET /graph/demo` | fixture, `is_demo: true` (no real revoked↔active link exists, see hunt) |
-| `GET /countries/{iso2}` | PL only |
-| `POST /payee/check` | real masking; counts from demo fixtures |
-| `/trips`, `/family/*`, `/help` | real auth (initData HMAC / internal token), in-memory storage, no bot delivery yet |
-| `/stats`, `/datasets*`, `/meta` | DB: real counts (`ads_checked` = 0 until `/check` is real) |
+| `GET /countries/{iso2}` | DB: MFA embassy / consulate, hotline 1282, rules, warnings; 404 for countries without a mission |
+| `POST /payee/check` | DB: complaint ads (`ads` table; empty until the collected ads are loaded) |
+| `/trips`, `/family/*`, `/help` | real auth, in-memory storage, no bot delivery yet; `/help` uses the MFA data |
+| `/stats`, `/datasets*`, `/meta` | DB: real counts (demo pre-runs are not counted) |
+
+Rule weights (`app/engine/rules.py`): `not_in_registry`, `license_revoked`, `fee_for_placement`,
+`personal_card`, `eps_paid_selection`, `sponsor_not_listed` (named sponsor) = red; missing agency
+name / sponsor, `linked_to_revoked`, `price_above_official` (EPS only), `payee_in_complaints`,
+`tourist_visa`, `no_contract` = high; `low_rating`, `time_pressure`, `free_ticket` = medium;
+`trap_country` = warning. Verdict: any red or two high → red; one high → high; medium → medium;
+else green ("no serious signs found", never "safe").
 
 ## Auth for personal endpoints
 
@@ -83,8 +104,9 @@ app/
   errors.py        ApiError + contract error shape, uz/ru messages
   models/          Pydantic = contract
   api/             one router per contract section; deps.py = lang + auth
-  engine/          normalize, names (translit), fuzzy, graph; extract + rules next
-  data/            parsers (registry, j1), build.py, hunt.py
+  engine/          llm/ (provider layer), inputs, extract, segment, rules, graph, fuzzy, names, normalize
+  services/        check pipeline, countries, payee, data_as_of
+  data/            parsers (registry, j1, consulates), countries.py, build.py, hunt.py
   db/              SQLAlchemy models, session, seed.py
   telegram_auth.py initData validation
   fixtures.py      contract fixtures loader

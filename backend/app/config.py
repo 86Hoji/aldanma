@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     llm_provider: str = "openrouter"
     llm_model: str = "anthropic/claude-haiku-5.5"
     llm_api_key: str = ""
+    llm_base_url: str = ""  # override for local / self-hosted OpenAI-compatible servers
+    llm_timeout: float = 60.0
 
     database_url: str = f"sqlite:///{BACKEND_DIR / 'aldanma.db'}"
     web_origin: str = "http://localhost:5173"

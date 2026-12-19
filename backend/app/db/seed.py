@@ -15,13 +15,13 @@ from sqlalchemy import Engine
 from sqlalchemy.orm import Session
 
 from app.config import BACKEND_DIR
-from app.db.models import Agency, Base, CountryWarning, HonestPrice, J1Sponsor, Rating, Revocation
+from app.db.models import Ad, Agency, Base, Consulate, CountryWarning, HonestPrice, J1Sponsor, Rating, Revocation
 from app.db.session import get_engine
 from app.engine.fuzzy import best_match
 from app.engine.names import normalize_name
 
 CLEAN = BACKEND_DIR / "data" / "clean"
-DATASET_TABLES = [Revocation, Rating, Agency, J1Sponsor, HonestPrice, CountryWarning]
+DATASET_TABLES = [Revocation, Rating, Agency, J1Sponsor, HonestPrice, CountryWarning, Consulate]
 
 
 def rating_category(score: int) -> str:
@@ -139,6 +139,12 @@ def seed(engine: Engine | None = None, today: date | None = None, clean_dir: Pat
                             updated_at=_d(r["updated_at"])))
         for r in _json("honest_prices.json"):
             s.add(HonestPrice(**{**r, "updated_at": _d(r["updated_at"])}))
+        for r in _rows("consulates.csv"):
+            s.add(Consulate(**{**r, "mission_id": int(r["mission_id"]), "updated_at": _d(r["updated_at"])}))
+        if (CLEAN / "ads.json").exists():  # complaint ads (Suraye's set): reloaded on every seed
+            s.query(Ad).filter(Ad.is_complaint.is_(True)).delete()
+            for r in _json("ads.json"):
+                s.add(Ad(**{**r, "is_complaint": True, "updated_at": _d(r["updated_at"])}))
         for r in _json("country_warnings.json"):
             s.add(CountryWarning(**{**r, "updated_at": _d(r["updated_at"])}))
         s.commit()

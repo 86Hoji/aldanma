@@ -3,7 +3,7 @@
 from fastapi import APIRouter
 
 from app.api.deps import LangQuery
-from app.config import get_settings
+from app.engine.llm import get_llm, health
 from app.db.session import DbDep
 from app.models import Meta
 from app.services.data_as_of import data_as_of
@@ -14,7 +14,7 @@ VERSION = "0.1.0"
 
 @router.get("/meta", response_model=Meta)
 def get_meta(db: DbDep, lang: LangQuery = "uz") -> Meta:
-    # OCR is done by the same vision LLM, so both follow the LLM configuration.
-    # Step 3 replaces this with the provider layer's live health.
-    llm = "ok" if get_settings().llm_api_key else "down"
+    # OCR is done by the same vision LLM, so both report the provider layer's live health.
+    get_llm()  # make sure the provider is configured (sets health.configured)
+    llm = health.status
     return Meta(version=VERSION, data_as_of=data_as_of(db), llm=llm, ocr=llm)
