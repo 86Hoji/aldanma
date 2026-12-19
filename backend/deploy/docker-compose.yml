@@ -1,0 +1,43 @@
+# Aldanma on one server: API + bot + web behind Caddy (automatic HTTPS).
+#   cd backend/deploy && cp .env.example .env && docker compose up -d --build
+name: aldanma
+
+services:
+  api:
+    build: { context: ../.., dockerfile: backend/Dockerfile }
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite:////data/aldanma.db
+      WEB_ORIGIN: https://${DOMAIN}
+    volumes: [data:/data]
+
+  bot:
+    build: { context: ../.., dockerfile: bot/Dockerfile }
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      API_URL: http://api:8000/api/v1
+      MINIAPP_URL: https://${DOMAIN}/tma
+      STATE_DB: /data/bot.db
+    volumes: [botdata:/data]
+    depends_on:
+      api: { condition: service_healthy }
+
+  web:
+    build:
+      context: ../..
+      dockerfile: backend/deploy/web.Dockerfile
+      args: { BOT_URL: "https://t.me/${BOT_USERNAME}" }
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-${DOMAIN}}
+    ports: ["80:80", "443:443"]
+    volumes: [caddy_data:/data, caddy_config:/config]
+    depends_on: [api]
+
+volumes:
+  data:
+  botdata:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,31 @@
+[project]
+name = "aldanma-backend"
+version = "0.1.0"
+description = "Aldanma API: checks job-abroad / Work and Travel ads against open data and the law"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.5",
+    "python-multipart>=0.0.12",
+    "httpx>=0.29.0",
+    "beautifulsoup4>=4.15.0",
+    "lxml>=6.2.1",
+    "sqlalchemy>=2.1.10",
+    "rapidfuzz>=4.0.1",
+    "networkx>=3.6.1",
+    "anthropic>=2.23.0",
+    "pypdf>=7.4.2",
+    "pymupdf>=2.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "httpx>=0.27",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

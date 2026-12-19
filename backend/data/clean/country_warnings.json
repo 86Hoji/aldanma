@@ -1,0 +1,30 @@
+[
+  {
+    "country_code": "TH",
+    "text_uz": "Tailanddagi yuqori maoshli \"ish\" e'lonlari orqali odamlarni noqonuniy ravishda Myanmaga olib o'tib, firibgar call-markazlarda majburan ishlatish holatlari qayd etilgan",
+    "text_ru": "Зафиксированы случаи, когда людей по объявлениям о «работе» в Таиланде незаконно вывозили в Мьянму и принуждали работать в мошеннических колл-центрах",
+    "related_countries": [
+      "MM",
+      "KH",
+      "LA"
+    ],
+    "source_title": "kun.uz",
+    "source_url": "https://kun.uz/news/2025/04/13/myanmada-odam-savdosi-qurboni-bolgan-ikki-ozbekistonlik-vatanga-qaytarildi",
+    "updated_at": "2026-12-19",
+    "short_uz": "Tailand — Myanmaga olib ketish sxemasi",
+    "short_ru": "Таиланд — схема вывоза в Мьянму"
+  },
+  {
+    "country_code": "MM",
+    "text_uz": "Myanmadagi firibgar call-markazlarda O'zbekiston fuqarolari odam savdosi qurboni bo'lgan holatlar bor",
+    "text_ru": "Граждане Узбекистана становились жертвами торговли людьми в мошеннических колл-центрах Мьянмы",
+    "related_countries": [
+      "TH"
+    ],
+    "source_title": "kun.uz",
+    "source_url": "https://kun.uz/en/news/2025/12/15/citizens-of-uzbekistan-kazakhstan-and-kyrgyzstan-rescued-from-human-trafficking-in-myanmar",
+    "updated_at": "2026-12-19",
+    "short_uz": "Myanma — odam savdosi qurbonlari bor",
+    "short_ru": "Мьянма — есть жертвы торговли людьми"
+  }
+]
