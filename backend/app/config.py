@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     llm_model: str = "anthropic/claude-haiku-5.5"
     llm_api_key: str = ""
 
-    database_url: str = "sqlite:///./aldanma.db"
+    database_url: str = f"sqlite:///{BACKEND_DIR / 'aldanma.db'}"
     web_origin: str = "http://localhost:5173"
     fixtures_dir: Path = REPO_DIR / "contracts" / "fixtures"
     init_data_max_age: int = 86400

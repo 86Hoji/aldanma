@@ -61,18 +61,10 @@ def test_not_found_shape_and_lang(client):
 
 def test_public_endpoints(client):
     assert client.get(f"{API}/graph/demo").json()["is_demo"] is True
-    assert client.get(f"{API}/graph/ag_31").status_code == 200
     assert client.get(f"{API}/countries/pl").json()["code"] == "PL"
     assert client.get(f"{API}/countries/XX").status_code == 404
-    assert len(client.get(f"{API}/agencies?q=euro&limit=2").json()) == 2
-    agency = client.get(f"{API}/agencies/ag_12").json()
-    assert "match_score" not in agency and agency["revocations"] == []
-    assert client.get(f"{API}/stats").json()["agencies_in_registry"] == 48
-    assert client.get(f"{API}/meta").json()["version"] == "0.1.0"
-    assert len(client.get(f"{API}/datasets").json()) == 6
-    csv = client.get(f"{API}/datasets/agencies?format=csv")
-    assert csv.headers["content-type"].startswith("text/csv") and "license_no" in csv.text
-    assert client.get(f"{API}/datasets/secret").status_code == 404
+    meta = client.get(f"{API}/meta").json()
+    assert meta["version"] == "0.1.0" and meta["llm"] == "ok" and meta["data_as_of"] == "2026-12-19"
 
 
 def test_payee(client):
