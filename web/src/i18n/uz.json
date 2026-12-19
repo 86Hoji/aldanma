@@ -362,5 +362,19 @@
     "hotlineNote": "24/7, bepul",
     "rights": "© 2026 Aldanma",
     "tagline": "Maʼlumotlar ochiq, tekshiruv bepul."
+  },
+  "checkPage": {
+    "lede": "Agentlikni litsenziyalar reestri bilan, toʻlovni qonun bilan, homiyni AQSh J-1 roʻyxati bilan solishtiramiz. Bepul, roʻyxatdan oʻtmasdan."
+  },
+  "result": {
+    "facts": "Nima tekshirildi",
+    "countryWarning": "Bu davlat boʻyicha ogohlantirish",
+    "payee": "Pul qayerga soʻralmoqda",
+    "graph": "Bogʻlanishlar",
+    "graphCta": "Bogʻlanishlarni koʻrish",
+    "openBot": "Botda ochish",
+    "family": "Oilaga yuborish",
+    "notFound": "Tekshiruv topilmadi",
+    "notFoundText": "Havola eskirgan yoki notoʻgʻri boʻlishi mumkin. Eʼlonni qaytadan tekshiring."
   }
 }

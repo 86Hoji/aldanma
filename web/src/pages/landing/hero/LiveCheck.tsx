@@ -12,7 +12,7 @@ import {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useCheck, useCheckById } from '@/api/hooks';
-import type { CheckRequest } from '@/api/types';
+import type { CheckRequest, CheckResult } from '@/api/types';
 import { ErrorState } from '@/components/ErrorState';
 import { cn } from '@/components/cn';
 import { Button } from '@/components/ui/Button';
@@ -130,11 +130,19 @@ function Scanning({ submission }: { submission: Submission }) {
 
 // ---------- The check ----------
 
+export interface LiveCheckProps {
+  /**
+   * Called with the result instead of showing the verdict in place (the /check page navigates to
+   * /result/:id). Without it the verdict assembles inside the card, as in the hero.
+   */
+  onResult?: (result: CheckResult) => void;
+}
+
 /**
  * The hero's real input: paste ad text, drop or paste a screenshot, or give a link. Sends
  * POST /check through useCheck (fixtures while mocks are on) and assembles the verdict in place.
  */
-export function LiveCheck() {
+export function LiveCheck({ onResult }: LiveCheckProps = {}) {
   const { t } = useTranslation();
   const fieldId = useId();
   const hintId = useId();
@@ -172,7 +180,7 @@ export function LiveCheck() {
 
   const run = (s: Submission) => {
     setSubmission(s);
-    mutation.mutate(toRequest(s));
+    mutation.mutate(toRequest(s), onResult ? { onSuccess: onResult } : undefined);
     // Keep the card in view when a sample chip below it starts the check.
     const top = rootRef.current?.getBoundingClientRect().top ?? 0;
     if (top < 80) rootRef.current?.scrollIntoView({ block: 'start' });
@@ -242,7 +250,7 @@ export function LiveCheck() {
     ? 'idle'
     : mutation.isError
       ? 'error'
-      : result && !mutation.isPending
+      : result && !mutation.isPending && !onResult
         ? 'verdict'
         : 'checking';
 

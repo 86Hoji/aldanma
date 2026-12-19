@@ -1,15 +1,25 @@
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { type ReactNode, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import type { CheckResult, Money, Source } from '@/api/types';
+import type { CheckResult, Money } from '@/api/types';
 import { DataAsOf } from '@/components/DataAsOf';
 import { cn } from '@/components/cn';
 import { flagWeightMeta, riskLevelMeta } from '@/components/risk';
 import { RiskBadge } from '@/components/ui/RiskBadge';
 import { formatNumber, formatPhone } from '@/lib/format';
 import { ease } from '@/styles/motion';
+import {
+  BlockTitle,
+  CountryWarningBlock,
+  FactsBlock,
+  GraphBlock,
+  GreenNote,
+  PayeeBlock,
+  ResultActions,
+  SourceLink,
+} from './VerdictParts';
 
 /** How many flags the hero lists before sending the reader to the full result. */
 const FLAGS_SHOWN = 4;
@@ -45,32 +55,16 @@ function titleWithoutLabel(title: string, labels: string[]): string {
   return rest ? rest.charAt(0).toLocaleUpperCase() + rest.slice(1) : title;
 }
 
-function SourceLink({ source }: { source: Source }) {
-  const { t } = useTranslation();
-  return (
-    <a
-      href={source.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-    >
-      <span className="sr-only">{t('landing.check.source')}: </span>
-      {source.title}
-      <ArrowUpRight aria-hidden size={14} />
-    </a>
-  );
+export interface VerdictProps {
+  result: CheckResult;
+  /**
+   * /result/:id: the title is the page's h1, every flag is listed with its source, and facts, the
+   * country warning, payee, graph link and actions follow. The hero shows a short version.
+   */
+  full?: boolean;
 }
 
-function BlockTitle({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
-  return (
-    <div className="flex items-baseline justify-between gap-4">
-      <h3 className="text-[1.0625rem] font-semibold text-ink">{children}</h3>
-      {aside && <span className="text-sm text-ink-muted">{aside}</span>}
-    </div>
-  );
-}
-
-export function Verdict({ result }: { result: CheckResult }) {
+export function Verdict({ result, full = false }: VerdictProps) {
   const { t, i18n } = useTranslation();
   const lang = i18n.resolvedLanguage === 'ru' ? 'ru' : 'uz';
   const still = Boolean(useReducedMotion());
@@ -84,7 +78,10 @@ export function Verdict({ result }: { result: CheckResult }) {
   }, [still]);
 
   const { law, honest_price: price, flags, alternatives, extracted } = result;
-  const restFlags = flags.length - FLAGS_SHOWN;
+  const shownFlags = full ? flags : flags.slice(0, FLAGS_SHOWN);
+  const restFlags = flags.length - shownFlags.length;
+  const Title = full ? 'h1' : 'h2';
+  const green = result.risk.level === 'green';
   const detailsUrl = `/result/${encodeURIComponent(result.id)}`;
   const place = [extracted.agency_name, result.country?.name].filter(Boolean).join(' · ');
 
@@ -103,7 +100,7 @@ export function Verdict({ result }: { result: CheckResult }) {
           <RiskBadge level={result.risk.level} size="lg" lit={lit} />
           {place && <span className="text-[0.9375rem] text-ink-muted">{place}</span>}
         </div>
-        <h2
+        <Title
           id="verdict-title"
           className="mt-5 text-[clamp(1.375rem,1.1rem+1vw,1.875rem)] leading-tight font-semibold tracking-[-0.015em] text-ink"
         >
@@ -111,8 +108,14 @@ export function Verdict({ result }: { result: CheckResult }) {
             result.risk.title,
             (['uz', 'ru'] as const).map((lng) => t(meta.labelKey, { lng })),
           )}
-        </h2>
+        </Title>
         <p className="mt-3 text-base leading-relaxed text-ink-muted">{result.risk.summary}</p>
+        {full && <DataAsOf value={result.data_as_of} className="mt-4" />}
+        {full && green && (
+          <div className="mt-5">
+            <GreenNote text={result.disclaimer} />
+          </div>
+        )}
       </motion.div>
 
       {/* 2. Law and honest price */}
@@ -180,7 +183,7 @@ export function Verdict({ result }: { result: CheckResult }) {
             {t('landing.check.flags')}
           </BlockTitle>
           <ul className="mt-4 space-y-3">
-            {flags.slice(0, FLAGS_SHOWN).map((flag) => {
+            {shownFlags.map((flag) => {
               const w = flagWeightMeta(flag.weight);
               return (
                 <li key={flag.code} className="flex gap-3">
@@ -188,9 +191,15 @@ export function Verdict({ result }: { result: CheckResult }) {
                     aria-hidden
                     className={cn('mt-[0.55rem] size-2 shrink-0 rounded-full', w.bg)}
                   />
-                  <span className="text-[0.9375rem] leading-relaxed text-ink">
+                  <span className="min-w-0 text-[0.9375rem] leading-relaxed text-ink">
                     <span className="sr-only">{t(w.labelKey)}: </span>
                     {flag.text}
+                    {full && flag.source && (
+                      <>
+                        <br />
+                        <SourceLink source={flag.source} className="mt-0.5" />
+                      </>
+                    )}
                   </span>
                 </li>
               );
@@ -205,6 +214,14 @@ export function Verdict({ result }: { result: CheckResult }) {
             </Link>
           )}
         </motion.section>
+      )}
+
+      {full && (
+        <motion.div variants={block}>
+          <FactsBlock facts={result.facts} />
+          {result.country_warning && <CountryWarningBlock warning={result.country_warning} />}
+          {result.payee && <PayeeBlock payee={result.payee} card={extracted.cards[0]} />}
+        </motion.div>
       )}
 
       {/* 4. The legal alternative, as rows of a registry */}
@@ -251,23 +268,35 @@ export function Verdict({ result }: { result: CheckResult }) {
         </motion.section>
       )}
 
-      <motion.div variants={block} className="border-t border-line bg-well px-5 py-4 sm:px-7">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <DataAsOf value={result.data_as_of} />
-          <Link
-            to={detailsUrl}
-            className="group inline-flex h-11 items-center gap-2 rounded-pill bg-ink px-5 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-ink-hover"
-          >
-            {t('landing.check.more')}
-            <ArrowRight
-              aria-hidden
-              size={17}
-              className="transition-transform group-hover:translate-x-0.5"
-            />
-          </Link>
-        </div>
-        <p className="mt-3 text-sm leading-relaxed text-ink-muted">{result.disclaimer}</p>
-      </motion.div>
+      {full && result.graph && (
+        <motion.div variants={block}>
+          <GraphBlock graph={result.graph} />
+        </motion.div>
+      )}
+
+      {full ? (
+        <motion.div variants={block} className="border-t border-line bg-well p-5 sm:px-7">
+          <ResultActions result={result} />
+        </motion.div>
+      ) : (
+        <motion.div variants={block} className="border-t border-line bg-well px-5 py-4 sm:px-7">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <DataAsOf value={result.data_as_of} />
+            <Link
+              to={detailsUrl}
+              className="group inline-flex h-11 items-center gap-2 rounded-pill bg-ink px-5 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-ink-hover"
+            >
+              {t('landing.check.more')}
+              <ArrowRight
+                aria-hidden
+                size={17}
+                className="transition-transform group-hover:translate-x-0.5"
+              />
+            </Link>
+          </div>
+          <p className="mt-3 text-sm leading-relaxed text-ink-muted">{result.disclaimer}</p>
+        </motion.div>
+      )}
     </motion.article>
   );
 }
