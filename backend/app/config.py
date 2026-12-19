@@ -14,8 +14,8 @@ class Settings(BaseSettings):
     bot_username: str = "AldanmaBot"
     internal_token: str = ""
 
-    llm_provider: str = "anthropic"
-    llm_model: str = "claude-haiku-5-5"
+    llm_provider: str = "openrouter"
+    llm_model: str = "anthropic/claude-haiku-5.5"
     llm_api_key: str = ""
 
     database_url: str = "sqlite:///./aldanma.db"
