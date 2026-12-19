@@ -1,0 +1,65 @@
+{
+  "id": "chk_c41d07",
+  "created_at": "2026-12-19T17:20:00+05:00",
+  "segment": "labor_agency",
+  "country": { "code": "PL", "name": "Polsha" },
+  "risk": {
+    "level": "green",
+    "title": "Jiddiy firibgarlik belgilari topilmadi",
+    "summary": "Agentlik reestrda bor, litsenziyasi amal qiladi, e'londa to'lov so'ralmagan."
+  },
+  "extracted": {
+    "agency_name": "Euro Job Service",
+    "phones": ["+998712005512"],
+    "cards": [],
+    "amount": null,
+    "payment_method": null,
+    "visa_type": "work",
+    "sponsor": null
+  },
+  "facts": [
+    {
+      "key": "registry",
+      "status": "ok",
+      "text": "Agentlik litsenziyalangan agentliklar reestrida bor",
+      "source": { "title": "Reestr — migration.gov.uz", "url": "https://migration.gov.uz" },
+      "as_of": "2026-12-18"
+    },
+    {
+      "key": "license",
+      "status": "ok",
+      "text": "Litsenziya amal qilmoqda, qaytarib olinmagan",
+      "source": { "title": "Reestr — migration.gov.uz", "url": "https://migration.gov.uz" },
+      "as_of": "2026-12-18"
+    },
+    {
+      "key": "rating",
+      "status": "ok",
+      "text": "Agentlik reytingi: a'lo",
+      "source": { "title": "Migratsiya agentligi reytingi", "url": "https://migration.gov.uz" },
+      "as_of": "2026-12-18"
+    }
+  ],
+  "law": {
+    "applies": true,
+    "article": "ZRU-501, 13-modda",
+    "text": "Xorijda ishga joylashtirish uchun fuqarodan pul olish taqiqlangan. To'lovni ish beruvchi qiladi.",
+    "source": { "title": "lex.uz", "url": "https://lex.uz" }
+  },
+  "honest_price": {
+    "text": "Ishga joylashtirish uchun — 0 so'm",
+    "items": [
+      { "label": "Ishga joylashtirish", "amount": { "amount": 0, "currency": "UZS" }, "refundable": false }
+    ],
+    "asked": null,
+    "source": { "title": "ZRU-501", "url": "https://lex.uz" }
+  },
+  "flags": [],
+  "country_warning": null,
+  "alternatives": [],
+  "payee": null,
+  "graph": null,
+  "help": { "hotline": "1282", "mrc_url": "https://migration.gov.uz" },
+  "data_as_of": "2026-12-18",
+  "disclaimer": "Yashil = jiddiy firibgarlik belgilari topilmadi, \"xavfsiz\" degani emas."
+}

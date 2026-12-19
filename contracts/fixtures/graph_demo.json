@@ -1,0 +1,23 @@
+{
+  "is_demo": true,
+  "nodes": [
+    { "id": "ag_12", "type": "agency", "label": "Agency A", "status": "active" },
+    { "id": "ag_31", "type": "agency", "label": "Agency B", "status": "revoked" },
+    { "id": "ag_44", "type": "agency", "label": "Agency C", "status": "suspended" },
+    { "id": "dir_7", "type": "director", "label": "Bir xil direktor", "status": null },
+    { "id": "ph_3", "type": "phone", "label": "+998 90 *** ** 67", "status": null },
+    { "id": "adr_2", "type": "address", "label": "Toshkent, Chilonzor tumani", "status": null },
+    { "id": "cd_9", "type": "card", "label": "8600 **** **** 4417", "status": null },
+    { "id": "ad_8f2a1c", "type": "ad", "label": "Tailand: ish e'loni", "status": null }
+  ],
+  "edges": [
+    { "source": "ag_12", "target": "dir_7", "type": "same_director" },
+    { "source": "ag_31", "target": "dir_7", "type": "same_director" },
+    { "source": "ag_31", "target": "ph_3", "type": "same_phone" },
+    { "source": "ag_44", "target": "adr_2", "type": "same_address" },
+    { "source": "ag_31", "target": "adr_2", "type": "same_address" },
+    { "source": "ad_8f2a1c", "target": "ph_3", "type": "mentioned_in" },
+    { "source": "ad_8f2a1c", "target": "cd_9", "type": "mentioned_in" }
+  ],
+  "explanation": "Bu agentlikning direktori litsenziyasi qaytarib olingan agentlik bilan bir xil — aniqlang."
+}

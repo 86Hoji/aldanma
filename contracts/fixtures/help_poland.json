@@ -1,0 +1,36 @@
+{
+  "notified": 2,
+  "country": {
+    "code": "PL",
+    "name": "Polsha",
+    "embassy": {
+      "name": "O'zbekiston Respublikasining Polsha Respublikasidagi elchixonasi",
+      "address": "Varshava, Polsha",
+      "phone": "+48 22 000 00 00",
+      "url": "https://mfa.uz"
+    },
+    "consular_district": [
+      "PL",
+      "LT"
+    ],
+    "hotline": "1282",
+    "mrc": {
+      "name": "Migrant Resource Centre",
+      "url": "https://migration.gov.uz"
+    },
+    "rules": [
+      "Pasportingizni hech kimga bermang",
+      "Ish haqi — shartnoma bo'yicha",
+      "Shartnomaning o'zbek yoki rus tilidagi nusxasini oling",
+      "Ish ruxsatnomasi muddatini kuzatib boring"
+    ],
+    "warnings": []
+  },
+  "steps": [
+    "Xavfsiz joyga o'ting va telefoningizni zaryadda saqlang",
+    "Ishonch telefoni 1282 ga qo'ng'iroq qiling — 24/7 bepul",
+    "Varshavadagi O'zbekiston elchixonasiga murojaat qiling",
+    "Pasportingiz boshqa odamda bo'lsa — buni elchixonaga ayting",
+    "Oilangizga xabar yuborildi: ular siz bilan bog'lanadi"
+  ]
+}

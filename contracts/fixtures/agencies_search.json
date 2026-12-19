@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ag_12",
+    "name": "Euro Job Service",
+    "license_no": "L-0412",
+    "status": "active",
+    "rating": "a'lo",
+    "address": "Toshkent, Yunusobod tumani",
+    "phone": "+998712005512",
+    "countries": ["DE", "PL"],
+    "match_score": 0.93
+  },
+  {
+    "id": "ag_18",
+    "name": "Euro Personal Consulting",
+    "license_no": "L-0377",
+    "status": "active",
+    "rating": "yaxshi",
+    "address": "Samarqand, Universitet xiyoboni",
+    "phone": "+998662310418",
+    "countries": ["PL", "CZ", "LT"],
+    "match_score": 0.71
+  },
+  {
+    "id": "ag_31",
+    "name": "Asia Star Recruitment",
+    "license_no": "L-0255",
+    "status": "revoked",
+    "rating": null,
+    "address": "Toshkent, Chilonzor tumani",
+    "phone": "+998901234567",
+    "countries": ["TH", "MY"],
+    "match_score": 0.42
+  }
+]
