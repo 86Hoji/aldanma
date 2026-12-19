@@ -1,5 +1,5 @@
 [
-  { "name": "agencies", "title": "Litsenziyalangan agentliklar", "rows": 48, "updated_at": "2026-12-18", "formats": ["json", "csv"], "url": "/api/v1/datasets/agencies" },
+  { "name": "agencies", "title": "Litsenziyalangan agentliklar", "rows": 50, "updated_at": "2026-12-18", "formats": ["json", "csv"], "url": "/api/v1/datasets/agencies" },
   { "name": "revocations", "title": "Qaytarib olingan litsenziyalar", "rows": 9, "updated_at": "2026-12-18", "formats": ["json", "csv"], "url": "/api/v1/datasets/revocations" },
   { "name": "ratings", "title": "Agentliklar reytingi", "rows": 48, "updated_at": "2026-12-18", "formats": ["json", "csv"], "url": "/api/v1/datasets/ratings" },
   { "name": "consulates", "title": "Elchixona va konsulliklar", "rows": 57, "updated_at": "2026-12-15", "formats": ["json", "csv"], "url": "/api/v1/datasets/consulates" },

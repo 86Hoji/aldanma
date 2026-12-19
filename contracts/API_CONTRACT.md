@@ -45,7 +45,7 @@ visa_type:      work | tourist | student | j1 | e9 | unknown
 meta.llm / meta.ocr: ok | degraded | down
 ```
 Open strings (not strict enums; known values listed so both sides use the same spelling):
-- `rating`: official wording from the quarterly rating, e.g. `namunali`, `yaxshi`, `qoniqarli`, `qoniqarsiz`
+- `rating`: official wording from the quarterly rating, e.g. `namunali` (score ≥ 90), `yaxshi` (70–89), `qoniqarli` (50–69), `qoniqarsiz` (≤ 49)
 - `fact.key`: `registry`, `license`, `rating`, `company_age`, `sponsor_list`, `payee`, `contract_registration`
 - `flag.code`: `payment_outside_deposit`, `contract_not_registered`, `not_in_registry`, `license_revoked`, `eps_paid_selection`, `sponsor_not_listed`, `linked_to_revoked`, `price_above_official`, `payee_in_complaints`, `tourist_visa`, `no_contract`, `low_rating`, `young_company`, `time_pressure`, `free_ticket`, `personal_card`, `trap_country`
 
@@ -196,9 +196,12 @@ If `is_demo` is true, the UI must show the label "Demonstratsion misol".
 - `Trip` = `{ "id", "country_code", "segment", "check_id", "visa_expires_on", "contract_ends_on", "status": "planned|abroad|returned" }`
 
 ### Family shield (auth)
-- `POST /family/invite` → `{ "deep_link": "https://t.me/AldanmaBot?start=fam_XXXX", "expires_at": "..." }`
+- `POST /family/invite` → `{ "deep_link": "https://t.me/aldanmaa_bot?start=fam_XXXX", "expires_at": "..." }`
 - `GET /family/me` → `{ "members": [{ "id", "first_name", "linked_at" }] }`
 - `POST /family/share` — `{ "check_id": "chk_..." }` → sends the verdict to all linked members through the bot → `{ "sent_to": 2 }`
+
+### Internal (bot only)
+- `POST /api/v1/internal/family/accept` and `DELETE /api/v1/internal/family/{member_id}`: called only by the bot with `X-Internal-Token`. Hidden from `/openapi.json`; the web never calls them.
 
 ### Help (auth)
 `POST /help` — `{ "country_code": "PL", "lat": null, "lon": null, "message": null }`
@@ -207,14 +210,14 @@ The backend sends the family notification through the bot. Location only if the 
 
 ### GET /stats (landing numbers)
 ```json
-{ "ads_checked": 47, "ads_asking_money": 31, "agencies_in_registry": 48, "revoked_licenses": 9, "data_as_of": "2026-12-18" }
+{ "ads_checked": 47, "ads_asking_money": 31, "agencies_in_registry": 50, "revoked_licenses": 7, "data_as_of": "2026-12-18" }
 ```
 Numbers are real counts from the DB, never hardcoded.
 
 ### GET /datasets and GET /datasets/{name}?format=json|csv
 ```json
 [
-  { "name": "agencies", "title": "Litsenziyalangan agentliklar", "rows": 48, "updated_at": "2026-12-18",
+  { "name": "agencies", "title": "Litsenziyalangan agentliklar", "rows": 50, "updated_at": "2026-12-18",
     "formats": ["json","csv"], "url": "/api/v1/datasets/agencies" }
 ]
 ```

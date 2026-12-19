@@ -200,7 +200,10 @@ export async function getMyTrips(): Promise<Trip[]> {
 export async function createFamilyInvite(): Promise<FamilyInvite> {
   await latency();
   const expires = new Date(Date.now() + 24 * 60 * 60 * 1000);
-  return { deep_link: 'https://t.me/AldanmaBot?start=fam_DEMO', expires_at: expires.toISOString() };
+  return {
+    deep_link: 'https://t.me/aldanmaa_bot?start=fam_DEMO',
+    expires_at: expires.toISOString(),
+  };
 }
 
 export async function getMyFamily(): Promise<FamilyMe> {

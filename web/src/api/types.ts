@@ -56,7 +56,7 @@ export type ServiceStatus = 'ok' | 'degraded' | 'down';
 
 type OpenString<Known extends string> = Known | (string & {});
 
-/** Official wording from the quarterly rating. */
+/** Official wording from the quarterly rating: namunali ≥ 90, yaxshi 70–89, qoniqarli 50–69, qoniqarsiz ≤ 49. */
 export type Rating = OpenString<'namunali' | 'yaxshi' | 'qoniqarli' | 'qoniqarsiz'>;
 
 export type FactKey = OpenString<

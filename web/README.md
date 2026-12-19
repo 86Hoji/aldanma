@@ -27,10 +27,11 @@ Open <http://localhost:5173/dev/fixtures> (dev builds only) to see every hook's 
 
 ## Mocks on / off
 
-| variable         | default   | meaning                                                           |
-| ---------------- | --------- | ----------------------------------------------------------------- |
-| `VITE_USE_MOCKS` | `true`    | answer every request from `../contracts/fixtures/*.json`          |
-| `VITE_API_URL`   | `/api/v1` | API base including `/api/v1`, e.g. `http://localhost:8000/api/v1` |
+| variable         | default                     | meaning                                                           |
+| ---------------- | --------------------------- | ----------------------------------------------------------------- |
+| `VITE_USE_MOCKS` | `true`                      | answer every request from `../contracts/fixtures/*.json`          |
+| `VITE_API_URL`   | `/api/v1`                   | API base including `/api/v1`, e.g. `http://localhost:8000/api/v1` |
+| `VITE_BOT_URL`   | `https://t.me/aldanmaa_bot` | Telegram bot link for the "Botni ochish" buttons                  |
 
 To use the real backend, put this in `web/.env.local` and restart `npm run dev`:
 
@@ -69,3 +70,8 @@ src/
 ```
 
 Screens use the hooks in `src/api/hooks.ts` and never check whether mocks are on.
+
+## To do
+
+- Telegram Mini App: the bot opens it as `/tma?check_id=chk_…`. The `/tma` route must read
+  `check_id` from the query string and show that check (not built yet).
