@@ -45,8 +45,8 @@ meta.llm / meta.ocr: ok | degraded | down
 ```
 Open strings (not strict enums; known values listed so both sides use the same spelling):
 - `rating`: official wording from the quarterly rating, e.g. `a'lo`, `yaxshi`, `qoniqarli`, `qoniqarsiz`
-- `fact.key`: `registry`, `license`, `rating`, `company_age`, `sponsor_list`, `payee`
-- `flag.code`: `fee_for_placement`, `not_in_registry`, `license_revoked`, `eps_paid_selection`, `sponsor_not_listed`, `linked_to_revoked`, `price_above_official`, `payee_in_complaints`, `tourist_visa`, `no_contract`, `low_rating`, `young_company`, `time_pressure`, `free_ticket`, `personal_card`, `trap_country`
+- `fact.key`: `registry`, `license`, `rating`, `company_age`, `sponsor_list`, `payee`, `contract_registration`
+- `flag.code`: `payment_outside_deposit`, `contract_not_registered`, `not_in_registry`, `license_revoked`, `eps_paid_selection`, `sponsor_not_listed`, `linked_to_revoked`, `price_above_official`, `payee_in_complaints`, `tourist_visa`, `no_contract`, `low_rating`, `young_company`, `time_pressure`, `free_ticket`, `personal_card`, `trap_country`
 
 ## Endpoints
 
@@ -92,20 +92,18 @@ Response `200` — `CheckResult`:
   ],
   "law": {
     "applies": true,
-    "article": "ZRU-501, 13-modda",
-    "text": "Xorijda ishga joylashtirish uchun fuqarodan pul olish taqiqlangan. To'lovni ish beruvchi qiladi.",
+    "article": "ZRU-501, 15-modda (ZRU-1095, 11.11.2025 tahririda)",
+    "text": "Agentlik pulni faqat \"Xorijda ish\" tizimida roʻyxatdan oʻtgan yozma shartnoma asosida olishi mumkin. Pul bankdagi maxsus depozitga tushadi va agentlikka faqat shartnoma bajarilgandan keyin oʻtadi. Shaxsiy kartaga yoki naqd toʻlov — qonundan tashqari.",
     "source": { "title": "lex.uz", "url": "https://lex.uz/..." }
   },
   "honest_price": {
-    "text": "Ishga joylashtirish uchun — 0 so'm",
-    "items": [
-      { "label": "Ishga joylashtirish", "amount": { "amount": 0, "currency": "UZS" }, "refundable": false }
-    ],
+    "text": "Faqat shartnoma boʻyicha, bankdagi maxsus depozit orqali — agentlikka ishga joylashgandan keyin oʻtadi",
+    "items": [],
     "asked": { "amount": 1500, "currency": "USD" },
     "source": { "title": "ZRU-501", "url": "https://lex.uz/..." }
   },
   "flags": [
-    { "code": "fee_for_placement", "weight": "red", "text": "Oldindan to'lov so'ralmoqda", "source": { "title": "ZRU-501", "url": "https://..." } },
+    { "code": "payment_outside_deposit", "weight": "red", "text": "Toʻlov shaxsiy kartaga, depozit va shartnomasiz soʻralmoqda", "source": { "title": "ZRU-501, 15-modda", "url": "https://lex.uz/docs/3992894" } },
     { "code": "free_ticket", "weight": "medium", "text": "\"Bilet bepul\" — ko'p uchraydigan qopqon", "source": null }
   ],
   "country_warning": {
@@ -129,6 +127,9 @@ Rules the frontend relies on:
 - `law` is null when the law does not apply (e.g. Work and Travel). When `law` is present, `applies` is always `true`.
 - When `risk.level = unknown`, `law` and `honest_price` are null.
 - `extracted.sponsor` is a string (sponsor name as written in the ad).
+- Law basis (ZRU-501 as amended by ZRU-1095 of 11.11.2025): a licensed agency MAY charge the job seeker, but only under a written contract registered in the "Xorijda ish" system, paid into a special bank deposit and released to the agency after the contract is fulfilled. So the red signal is payment outside that path (personal card, cash, prepayment without a registered contract) or an unlicensed agency — not the fact of a fee itself.
+- Price comparison drives the verdict only for Korea EPS (fixed $28). For Work and Travel the red signal is a sponsor missing from the State Dept J-1 list; program fees above government fees are normal.
+- `honest_price.items` can be empty when the price is "per contract" (labor migration, Work and Travel Europe).
 - `cards` are always masked by the backend. Director names are never returned anywhere.
 - `risk.level = unknown` when the text is not about work/travel abroad — then `risk.summary` explains that.
 
@@ -171,6 +172,7 @@ If `is_demo` is true, the UI must show the label "Demonstratsion misol".
 {
   "code": "PL", "name": "Polsha",
   "embassy": { "name": "...", "address": "...", "phone": "...", "url": "..." },
+  "fallback": null,
   "consular_district": ["PL", "LT"],
   "hotline": "1282",
   "mrc": { "name": "Migrant Resource Centre", "url": "..." },
@@ -178,7 +180,7 @@ If `is_demo` is true, the UI must show the label "Demonstratsion misol".
   "warnings": []
 }
 ```
-`rules` and `warnings` are `string[]`.
+`rules` and `warnings` are `string[]`. `embassy` is null for countries with no Uzbek mission; then `fallback` = `{ "text": "...", "via_country": "LT", "phone": "...", "url": "..." }` (the mission whose consular district covers the country, otherwise the MFA hotline), else `fallback` is null.
 
 ### POST /payee/check
 ```json

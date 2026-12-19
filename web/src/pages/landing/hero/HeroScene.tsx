@@ -34,7 +34,8 @@ const HOLD: Record<Phase, number> = { ad: 1800, scan: 2600, split: 1300, verdict
 const SCAN_SECONDS = 2.3;
 
 /** Flag weights in the Thailand fixture, most severe first. */
-const FLAG_WEIGHTS: FlagWeight[] = ['red', 'red', 'red', 'high', 'high', 'high', 'medium'];
+/** Mirrors the flags of contracts/fixtures/check_thailand_red.json, in the same order. */
+const FLAG_WEIGHTS: FlagWeight[] = ['red', 'red', 'red', 'high', 'high', 'medium', 'warning'];
 
 const subscribeVisibility = (cb: () => void) => {
   document.addEventListener('visibilitychange', cb);
@@ -205,14 +206,15 @@ function VerdictCards() {
       <p className="figures mt-3 text-[0.6875rem] text-ink-muted">
         {t('landing.scene.law.article')}
       </p>
-      <p className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-2">
-        <span className="figures text-xl font-medium text-gold sm:text-2xl">
-          {t('landing.scene.law.honest')}
-        </span>
-        <s className="figures text-xs text-ink-muted decoration-ink-muted/80">
+      {/* The fee itself is legal; the path is not: card payment crossed out, the deposit route kept. */}
+      <div className="mt-auto pt-2">
+        <s className="block text-xs leading-snug text-ink-muted decoration-ink-muted/80">
           {t('landing.scene.law.asked')}
         </s>
-      </p>
+        <p className="mt-1 text-base leading-tight font-semibold text-gold sm:text-lg">
+          {t('landing.scene.law.honest')}
+        </p>
+      </div>
     </>,
     <>
       <CardTitle icon={Flag}>{t('landing.scene.flags.title')}</CardTitle>

@@ -60,11 +60,23 @@ type OpenString<Known extends string> = Known | (string & {});
 export type Rating = OpenString<"a'lo" | 'yaxshi' | 'qoniqarli' | 'qoniqarsiz'>;
 
 export type FactKey = OpenString<
-  'registry' | 'license' | 'rating' | 'company_age' | 'sponsor_list' | 'payee'
+  | 'registry'
+  | 'license'
+  | 'rating'
+  | 'company_age'
+  | 'sponsor_list'
+  | 'payee'
+  | 'contract_registration'
 >;
 
+/**
+ * Under ZRU-501 as amended by ZRU-1095 (11.11.2025) a licensed agency may charge, but only under a
+ * contract registered in "Xorijda ish", paid into a bank deposit. The red signal is payment outside
+ * that path (`payment_outside_deposit`, `contract_not_registered`), not the fee itself.
+ */
 export type FlagCode = OpenString<
-  | 'fee_for_placement'
+  | 'payment_outside_deposit'
+  | 'contract_not_registered'
   | 'not_in_registry'
   | 'license_revoked'
   | 'eps_paid_selection'
@@ -172,6 +184,7 @@ export interface HonestPriceItem {
 
 export interface HonestPrice {
   text: string;
+  /** Empty when the price is "per contract" (labor migration, Work and Travel Europe). */
   items: HonestPriceItem[];
   asked: Money | null;
   source: Source;
@@ -302,10 +315,24 @@ export interface Mrc {
   url: string;
 }
 
+/**
+ * Where to turn when the country has no Uzbek mission: the mission whose consular district covers
+ * it (`via_country`), otherwise the MFA hotline (`via_country` null).
+ */
+export interface ConsularFallback {
+  text: string;
+  via_country: string | null;
+  phone: string;
+  url: string;
+}
+
 export interface CountryCard {
   code: string;
   name: string;
-  embassy: Embassy;
+  /** Null for countries with no Uzbek mission; then `fallback` is set. */
+  embassy: Embassy | null;
+  /** Set only when `embassy` is null. */
+  fallback: ConsularFallback | null;
   consular_district: string[];
   hotline: string;
   mrc: Mrc;
