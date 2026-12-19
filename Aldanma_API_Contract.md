@@ -1,0 +1,221 @@
+# Aldanma — API Contract (backend ↔ frontend)
+
+This file is the single agreement between Akmal (backend, bot, Mini App setup) and Hojiakbar (web, Mini App UI, integration). Both sides build against it in parallel. Any change to a field, endpoint or enum is made in this file first, in a PR both people approve.
+
+## Product in one line
+Aldanma checks a job-abroad / Work and Travel ad (text, screenshot, link) against open data and the law, returns a risk verdict with reasons and a legal alternative, and stays with the person after departure (country card, "I need help" button, family shield).
+
+## Clients
+- **Telegram bot** (aiogram) — calls the API like any other client.
+- **Website** (React + Vite) — landing, web check, link graph screen, open data / API page.
+- **Telegram Mini App** — the same React app on the `/tma` route, opened from the bot menu button.
+
+## General rules
+- Base URL: `/api/v1`. Frontend reads it from `VITE_API_URL`.
+- JSON, `snake_case`, dates in ISO 8601 (`2026-12-19`), money as `{ "amount": 1500, "currency": "USD" }`.
+- Language: every request may send `lang` = `uz` (Latin, default) or `ru`. All human-readable text in responses comes already in that language. The frontend never builds verdict text itself.
+- Risk colours are chosen by the frontend from `risk.level`. The backend never sends colours.
+- Source of truth for shapes: the backend's Pydantic models. FastAPI exposes `/openapi.json`; the frontend generates TypeScript types from it (`openapi-typescript`). Fixtures in `contracts/fixtures/` must validate against these models (a backend test checks this).
+- CORS: allow the web origin and the Mini App origin.
+- Errors always look like:
+```json
+{ "error": { "code": "unsupported_input", "message": "Human readable text in lang" } }
+```
+Codes: `bad_request`, `unsupported_input`, `ocr_failed`, `llm_failed`, `not_found`, `unauthorized`, `rate_limited`, `internal`.
+
+## Auth
+- `POST /check`, `GET /agencies*`, `GET /graph*`, `GET /countries/*`, `GET /stats`, `GET /datasets*`, `GET /meta` — public, no auth.
+- Everything about a person (`/trips`, `/family`, `/help`) needs the header `X-Telegram-Init-Data: <initData>` from the Mini App. The backend validates it with the bot token (HMAC, standard Telegram WebApp check) and takes `telegram_user_id` from it. The bot calls these endpoints with an internal header `X-Internal-Token` plus `telegram_user_id` in the body.
+
+## Enums
+```
+segment:      labor_agency | korea_eps | wat_usa | wat_europe | unknown
+risk.level:   red | high | medium | green | unknown
+flag.weight:  red | high | medium | warning
+fact.status:  ok | bad | missing | unknown
+agency.status: active | suspended | revoked | not_found
+graph node.type: agency | phone | card | address | director | ad
+graph edge.type: same_director | same_phone | same_address | same_card | mentioned_in
+source (client): bot | web | miniapp
+```
+
+## Endpoints
+
+### POST /check — the main one
+`multipart/form-data`:
+| field | type | required |
+|---|---|---|
+| text | string | one of text / file / url |
+| file | image (jpg, png, webp) or pdf | one of text / file / url |
+| url | string | one of text / file / url |
+| lang | `uz` / `ru` | no, default `uz` |
+| source | `bot` / `web` / `miniapp` | yes |
+
+Response `200` — `CheckResult`:
+```json
+{
+  "id": "chk_8f2a1c",
+  "created_at": "2026-12-19T17:05:00+05:00",
+  "segment": "labor_agency",
+  "country": { "code": "TH", "name": "Tailand" },
+  "risk": {
+    "level": "red",
+    "title": "Yuqori xavf: firibgarlik belgilari bor",
+    "summary": "Agentlik reestrda yo'q, qonun to'lovni taqiqlaydi, Tailand — Myanmaga olib ketish sxemasi."
+  },
+  "extracted": {
+    "agency_name": "Global Work Group",
+    "phones": ["+998901234567"],
+    "cards": ["8600 **** **** 4417"],
+    "amount": { "amount": 1500, "currency": "USD" },
+    "payment_method": "personal_card",
+    "visa_type": "tourist",
+    "sponsor": null
+  },
+  "facts": [
+    {
+      "key": "registry",
+      "status": "bad",
+      "text": "Agentlik litsenziyalangan agentliklar reestrida topilmadi",
+      "source": { "title": "Reestr — migration.gov.uz", "url": "https://..." },
+      "as_of": "2026-12-18"
+    }
+  ],
+  "law": {
+    "applies": true,
+    "article": "ZRU-501, 13-modda",
+    "text": "Xorijda ishga joylashtirish uchun fuqarodan pul olish taqiqlangan. To'lovni ish beruvchi qiladi.",
+    "source": { "title": "lex.uz", "url": "https://lex.uz/..." }
+  },
+  "honest_price": {
+    "text": "Ishga joylashtirish uchun — 0 so'm",
+    "items": [
+      { "label": "Ishga joylashtirish", "amount": { "amount": 0, "currency": "UZS" }, "refundable": false }
+    ],
+    "asked": { "amount": 1500, "currency": "USD" },
+    "source": { "title": "ZRU-501", "url": "https://lex.uz/..." }
+  },
+  "flags": [
+    { "code": "fee_for_placement", "weight": "red", "text": "Oldindan to'lov so'ralmoqda", "source": { "title": "ZRU-501", "url": "https://..." } },
+    { "code": "free_ticket", "weight": "medium", "text": "\"Bilet bepul\" — ko'p uchraydigan qopqon", "source": null }
+  ],
+  "country_warning": {
+    "text": "Tailanddagi \"ish\" e'lonlari orqali odamlarni Myanmadagi skam-markazlarga olib ketish holatlari bor",
+    "source": { "title": "kun.uz", "url": "https://..." }
+  },
+  "alternatives": [
+    { "type": "agency", "id": "ag_12", "name": "...", "rating": "a'lo", "phone": "+998...", "url": null },
+    { "type": "program", "id": null, "name": "Migratsiya agentligi vakansiyalari", "rating": null, "phone": "1282", "url": "https://..." }
+  ],
+  "payee": { "seen_count": 2, "text": "Bu karta raqami yana 2 ta e'londa uchragan" },
+  "graph": { "...": "same shape as GET /graph, or null if no links" },
+  "help": { "hotline": "1282", "mrc_url": "https://..." },
+  "data_as_of": "2026-12-18",
+  "disclaimer": "Yashil = jiddiy firibgarlik belgilari topilmadi, \"xavfsiz\" degani emas."
+}
+```
+Rules the frontend relies on:
+- `facts`, `flags`, `alternatives` are arrays, can be empty, never null.
+- `country`, `country_warning`, `graph`, `payee`, `sponsor`, `amount` can be null.
+- `cards` are always masked by the backend. Director names are never returned anywhere.
+- `risk.level = unknown` when the text is not about work/travel abroad — then `risk.summary` explains that.
+
+### GET /checks/{id}
+Returns the same `CheckResult` (for share links and for the bot "open in Mini App" button).
+
+### GET /agencies?q=&limit=10
+Fuzzy search (Latin/Cyrillic, MChJ/OOO/ООО ignored).
+```json
+[
+  { "id": "ag_12", "name": "...", "license_no": "...", "status": "active", "rating": "a'lo",
+    "address": "...", "phone": "+998...", "countries": ["DE","PL"], "match_score": 0.93 }
+]
+```
+
+### GET /agencies/{id}
+One agency + `revocations: [{ "date": "...", "reason": "...", "source": {...} }]`.
+
+### GET /graph/{agency_id} and GET /graph/demo
+```json
+{
+  "is_demo": false,
+  "nodes": [
+    { "id": "ag_12", "type": "agency", "label": "Agency A", "status": "active" },
+    { "id": "ag_31", "type": "agency", "label": "Agency B", "status": "revoked" },
+    { "id": "dir_7", "type": "director", "label": "Bir xil direktor", "status": null },
+    { "id": "ph_3", "type": "phone", "label": "+998 90 *** ** 67", "status": null }
+  ],
+  "edges": [
+    { "source": "ag_12", "target": "dir_7", "type": "same_director" },
+    { "source": "ag_31", "target": "dir_7", "type": "same_director" }
+  ],
+  "explanation": "Bu agentlikning direktori litsenziyasi qaytarib olingan agentlik bilan bir xil — aniqlang."
+}
+```
+If `is_demo` is true, the UI must show the label "Demonstratsion misol".
+
+### GET /countries/{iso2}
+```json
+{
+  "code": "PL", "name": "Polsha",
+  "embassy": { "name": "...", "address": "...", "phone": "...", "url": "..." },
+  "consular_district": ["PL", "LT"],
+  "hotline": "1282",
+  "mrc": { "name": "Migrant Resource Centre", "url": "..." },
+  "rules": ["Pasportingizni hech kimga bermang", "Ish haqi — shartnoma bo'yicha"],
+  "warnings": []
+}
+```
+
+### POST /payee/check
+```json
+{ "value": "8600123412344417", "type": "card" }
+```
+→ `{ "masked": "8600 **** **** 4417", "seen_count": 2, "risk_level": "high", "text": "..." }`
+
+### Trips (auth)
+- `POST /trips` — `{ "country_code": "PL", "segment": "labor_agency", "check_id": "chk_...", "visa_expires_on": "2027-03-01", "contract_ends_on": "2027-06-01" }` → `Trip`
+- `GET /trips/me` → `[Trip]`
+- `Trip` = `{ "id", "country_code", "segment", "check_id", "visa_expires_on", "contract_ends_on", "status": "planned|abroad|returned" }`
+
+### Family shield (auth)
+- `POST /family/invite` → `{ "deep_link": "https://t.me/AldanmaBot?start=fam_XXXX", "expires_at": "..." }`
+- `GET /family/me` → `{ "members": [{ "id", "first_name", "linked_at" }] }`
+- `POST /family/share` — `{ "check_id": "chk_..." }` → sends the verdict to all linked members through the bot → `{ "sent_to": 2 }`
+
+### Help (auth)
+`POST /help` — `{ "country_code": "PL", "lat": null, "lon": null, "message": null }`
+→ `{ "notified": 2, "country": { ...GET /countries shape }, "steps": ["...", "..."] }`
+The backend sends the family notification through the bot. Location only if the user pressed "share location".
+
+### GET /stats (landing numbers)
+```json
+{ "ads_checked": 47, "ads_asking_money": 31, "agencies_in_registry": 48, "revoked_licenses": 9, "data_as_of": "2026-12-18" }
+```
+Numbers are real counts from the DB, never hardcoded.
+
+### GET /datasets and GET /datasets/{name}?format=json|csv
+```json
+[
+  { "name": "agencies", "title": "Litsenziyalangan agentliklar", "rows": 48, "updated_at": "2026-12-18",
+    "formats": ["json","csv"], "url": "/api/v1/datasets/agencies" }
+]
+```
+Datasets: `agencies` (without director names), `revocations`, `ratings`, `consulates`, `honest_prices`, `j1_sponsors`.
+
+### GET /meta
+`{ "version": "0.1.0", "data_as_of": "2026-12-18", "llm": "ok", "ocr": "ok" }` — the frontend shows "data as of" from here.
+
+## Fixtures (commit these first)
+`contracts/fixtures/`:
+- `check_thailand_red.json` — demo step 1 (with `graph`, `payee.seen_count = 2`)
+- `check_wat_usa_red.json` — demo step 2 (sponsor not in State Dept list, honest price ≈ $470)
+- `check_licensed_green.json` — demo step 3
+- `help_poland.json` — demo step 4 (`POST /help` response)
+- `graph_demo.json`, `country_PL.json`, `stats.json`, `agencies_search.json`, `datasets.json`
+
+The frontend runs on these with `VITE_USE_MOCKS=true` until the real endpoints are live. When the backend is up, the same screens must work with mocks off without UI changes.
+
+## Demo safety (shared)
+- `POST /check` caches results by a hash of the input. The 4 demo ads are pre-run, so on stage they answer from cache.
+- `GET /graph/demo` always works even if the DB is empty.
