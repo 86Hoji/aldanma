@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { createQueryClient } from '@/api/queryClient';
 import App from './App';
 import './i18n';
+import './styles/fonts';
 import './index.css';
 
 const queryClient = createQueryClient();

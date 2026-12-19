@@ -3,57 +3,310 @@
   "nav": {
     "home": "Bosh sahifa",
     "check": "Tekshirish",
-    "graph": "Bog'lanishlar",
-    "data": "Ochiq ma'lumotlar"
+    "graph": "Bogʻlanishlar",
+    "data": "Ochiq maʼlumotlar",
+    "api": "API",
+    "menu": "Menyu",
+    "close": "Menyuni yopish",
+    "primary": "Asosiy menyu"
   },
-  "lang": { "uz": "O'zbekcha", "ru": "Русский", "switch": "Til" },
+  "cta": {
+    "check": "Eʼlonni tekshirish",
+    "bot": "Botni ochish"
+  },
+  "a11y": { "skip": "Asosiy qismga oʻtish" },
+  "lang": { "uz": "Oʻzbekcha", "ru": "Русский", "switch": "Til" },
   "pages": {
-    "landing": "Aldanma — xorijda ish e'lonini tekshiring",
-    "check": "E'lonni tekshirish",
+    "landing": "Aldanma — xorijda ish eʼlonini tekshiring",
+    "check": "Eʼlonni tekshirish",
     "result": "Tekshiruv natijasi",
-    "graph": "Bog'lanishlar grafi",
-    "data": "Ochiq ma'lumotlar va API",
+    "graph": "Bogʻlanishlar grafi",
+    "data": "Ochiq maʼlumotlar va API",
     "tma": "Aldanma Mini App",
     "notFound": "Sahifa topilmadi"
   },
   "risk": {
     "red": "Yuqori xavf",
     "high": "Xavfli",
-    "medium": "Ehtiyot bo'ling",
+    "medium": "Ehtiyot boʻling",
     "green": "Jiddiy belgilar topilmadi",
-    "unknown": "Aniqlab bo'lmadi"
+    "unknown": "Aniqlab boʻlmadi"
   },
   "flag": {
     "red": "Jiddiy",
     "high": "Xavfli",
-    "medium": "O'rtacha",
+    "medium": "Oʻrtacha",
     "warning": "Ogohlantirish"
   },
-  "fact": { "ok": "Tasdiqlandi", "bad": "Muammo", "missing": "Topilmadi", "unknown": "Noma'lum" },
+  "fact": { "ok": "Tasdiqlandi", "bad": "Muammo", "missing": "Topilmadi", "unknown": "Nomaʼlum" },
   "loading": {
     "default": "Yuklanmoqda…",
     "checking": "Tekshirilmoqda…",
     "steps": [
-      "E'lon o'qilmoqda",
+      "Eʼlon oʻqilmoqda",
       "Reestr tekshirilmoqda",
       "Qonun bilan solishtirilmoqda",
-      "Bog'lanishlar qidirilmoqda"
+      "Bogʻlanishlar qidirilmoqda"
     ]
   },
   "errors": {
     "title": "Xatolik yuz berdi",
     "retry": "Qayta urinish",
-    "bad_request": "So'rov noto'g'ri. Kiritilgan ma'lumotni tekshiring.",
+    "bad_request": "Soʻrov notoʻgʻri. Kiritilgan maʼlumotni tekshiring.",
     "unsupported_input": "Bu turdagi faylni yoki matnni tekshira olmaymiz. Matn, rasm (jpg, png, webp), PDF yoki havola yuboring.",
-    "ocr_failed": "Rasmdagi matnni o'qib bo'lmadi. Aniqroq skrinshot yuboring yoki matnni nusxalang.",
-    "llm_failed": "Tahlil vaqtincha ishlamayapti. Birozdan so'ng qayta urinib ko'ring.",
+    "ocr_failed": "Rasmdagi matnni oʻqib boʻlmadi. Aniqroq skrinshot yuboring yoki matnni nusxalang.",
+    "llm_failed": "Tahlil vaqtincha ishlamayapti. Birozdan soʻng qayta urinib koʻring.",
     "not_found": "Hech narsa topilmadi.",
     "unauthorized": "Kirish uchun ilovani Telegram orqali oching.",
-    "rate_limited": "So'rovlar juda ko'p. Bir daqiqadan so'ng qayta urinib ko'ring.",
-    "internal": "Serverda xatolik. Birozdan so'ng qayta urinib ko'ring.",
-    "network_error": "Internet aloqasi yo'q yoki server javob bermayapti."
+    "rate_limited": "Soʻrovlar juda koʻp. Bir daqiqadan soʻng qayta urinib koʻring.",
+    "internal": "Serverda xatolik. Birozdan soʻng qayta urinib koʻring.",
+    "network_error": "Internet aloqasi yoʻq yoki server javob bermayapti."
   },
-  "empty": { "title": "Hozircha hech narsa yo'q" },
-  "dataAsOf": "Ma'lumotlar holati: {{date}}",
-  "demo": "Demonstratsion misol"
+  "empty": { "title": "Hozircha hech narsa yoʻq" },
+  "dataAsOf": "Maʼlumotlar holati: {{date}}",
+  "demo": "Demonstratsion misol",
+
+  "landing": {
+    "hero": {
+      "eyebrow": "Xorijda ish va Work and Travel eʼlonlari tekshiruvi",
+      "title": "Biz “ketmang” demaymiz. Xavfsiz ketishni — <em>va uyga qaytishni</em> koʻrsatamiz.",
+      "lede": "Eʼlonni yuboring — soniyalar ichida agentlikni litsenziyalar reestri bilan, soʻralgan pulni esa qonun va halol narx bilan solishtiramiz. Bepul, saytda va Telegramʼda.",
+      "trust": ["ZRU-501, 13-modda", "migration.gov.uz reestri", "Ishonch telefoni 1282"],
+      "trustLabel": "Tekshiruv nimaga tayanadi"
+    },
+    "scene": {
+      "label": "Namunaviy tekshiruv: Tailanddagi ish haqidagi eʼlon",
+      "caption": "Namuna · Tailand eʼloni",
+      "pause": "Animatsiyani toʻxtatish",
+      "play": "Animatsiyani davom ettirish",
+      "channel": "Xorijda Ish | Vakansiyalar",
+      "channelMeta": "kanal · 24,8 ming obunachi",
+      "time": "17:05",
+      "views": "3 412",
+      "ad": [
+        "<b>TAILANDDA ISH!</b> Pattayadagi mehmonxonaga xodimlar kerak.",
+        "Oylik 1200$ dan, yotoqxona beriladi. <m>Bilet bepul!</m>",
+        "Rasmiylashtirish uchun <m>oldindan to'lov — 1500$</m>, kartaga.",
+        "Viza: <m>turistik</m>, joyida ishga o'tkazamiz.",
+        "Joylar soni cheklangan — 3 kun ichida yozing.",
+        "<m>Global Work Group</m> · +998 90 123 45 67"
+      ],
+      "scanning": "Tekshirilmoqda",
+      "checked": "Tekshirildi",
+      "strip": "Global Work Group · Tailand · $1 500",
+      "facts": {
+        "title": "Faktlar",
+        "items": ["Reestrda yoʻq", "Karta yana 2 eʼlonda"]
+      },
+      "law": {
+        "title": "Qonun va halol narx",
+        "article": "ZRU-501, 13-modda",
+        "honest": "0 soʻm",
+        "asked": "$1 500"
+      },
+      "flags": {
+        "title": "Xavf belgilari",
+        "count": "7 ta belgi",
+        "top": "Oldindan toʻlov — taqiqlangan"
+      },
+      "legal": {
+        "title": "Qonuniy yoʻl",
+        "name": "Migratsiya agentligi vakansiyalari",
+        "phone": "Ishonch telefoni 1282"
+      },
+      "route": "TAS → BKK"
+    },
+    "map": {
+      "tashkent": "Toshkent",
+      "warsaw": "Varshava",
+      "seoul": "Seul",
+      "bangkok": "Bangkok",
+      "newYork": "Nyu-York"
+    },
+    "numbers": {
+      "index": "01",
+      "eyebrow": "Jonli raqamlar",
+      "title": "Har bir raqam — bazadagi yozuv. Qoʻlda yozilmaydi.",
+      "lede": "Raqamlar har bir tekshiruv va reestr yangilanishi bilan oʻzgaradi.",
+      "ads": "Eʼlonlar",
+      "registry": "Reestr",
+      "adsChecked": "eʼlon tekshirildi",
+      "adsAskingMoney": "tasida oldindan pul soʻralgan",
+      "share": "pul soʻragan eʼlonlar ulushi",
+      "agencies": "agentlik litsenziyalar reestrida",
+      "revoked": "litsenziya qaytarib olingan",
+      "registryNote": "Litsenziyasi qaytarib olingan agentlik bilan bir xil telefon yoki direktor — tekshiruvda alohida belgi.",
+      "source": "Manba: Aldanma eʼlonlar bazasi va migration.gov.uz reestri"
+    },
+    "how": {
+      "index": "02",
+      "eyebrow": "Qanday ishlaydi",
+      "title": "Eʼlondan xavfsiz yoʻlgacha — uch bekat",
+      "lede": "Hech narsa oʻrnatish shart emas: sayt yoki Telegram bot yetarli.",
+      "steps": [
+        {
+          "code": "Yuborish",
+          "title": "Eʼlonni yuboring",
+          "text": "Matnni nusxalang, skrinshot yoki kanal havolasini tashlang. Botga forward qilsangiz ham boʻladi."
+        },
+        {
+          "code": "Xulosa",
+          "title": "Xulosa: qonun va halol narx bilan",
+          "text": "Agentlikni reestrdan topamiz, soʻralgan pulni qonun va rasmiy tariflar bilan solishtiramiz. Har bir xavf belgisi manbasi bilan."
+        },
+        {
+          "code": "Himoya",
+          "title": "Ketgandan keyin ham yoningizda",
+          "text": "Davlat kartasi, elchixona manzili va “Menga yordam kerak” tugmasi: bossangiz, oilangiz darhol xabar oladi."
+        }
+      ],
+      "inputs": ["Matn", "Skrinshot", "Havola"],
+      "sampleLink": "t.me/xorijda_ish/4821",
+      "asked": "Soʻralgan",
+      "honest": "Halol narx",
+      "after": ["Davlat kartasi", "Yordam tugmasi", "Oila qalqoni"]
+    },
+    "segments": {
+      "index": "03",
+      "eyebrow": "Yoʻnalishlar",
+      "title": "Toʻrt yoʻl — har birining oʻz rasmiy eshigi bor",
+      "lede": "Har bir yoʻnalishning rasmiy yoʻli, halol narxi va eng koʻp uchraydigan tuzoqlari bor. Biz ularni bilamiz.",
+      "pass": "Bort talon",
+      "from": "Toshkent",
+      "route": "Rasmiy yoʻl",
+      "price": "Halol narx",
+      "flags": "Xavf belgilari",
+      "check": "Tekshirish",
+      "items": [
+        {
+          "code": "LAB",
+          "title": "Agentlik orqali mehnat migratsiyasi",
+          "dest": "Istalgan davlat",
+          "destCode": "···",
+          "route": "Faqat reestrdagi litsenziyali agentlik yoki Migratsiya agentligi orqali",
+          "price": "0 soʻm",
+          "priceNote": "ishga joylashtirish uchun · ZRU-501, 13-modda",
+          "flags": ["Oldindan toʻlov", "Pul shaxsiy kartaga", "Turistik viza bilan ish"]
+        },
+        {
+          "code": "EPS",
+          "title": "Koreya, EPS dasturi",
+          "dest": "Seul",
+          "destCode": "ICN",
+          "route": "Faqat EPS-TOPIK imtihoni orqali — uni Migratsiya agentligi oʻtkazadi",
+          "price": "$28",
+          "priceNote": "EPS-TOPIK imtihon yigʻimi",
+          "flags": [
+            "Pullik “tanlov” va “kafolatli joy”",
+            "Imtihonsiz olib ketish vaʼdasi",
+            "Vositachiga pul"
+          ]
+        },
+        {
+          "code": "J-1",
+          "title": "Work and Travel, AQSh",
+          "dest": "Nyu-York",
+          "destCode": "JFK",
+          "route": "Homiy (sponsor) AQSh Davlat departamentining J-1 roʻyxatida boʻlishi shart",
+          "price": "≈ $470",
+          "priceNote": "viza $185 + SEVIS $35 + $250 (qaytariladi)",
+          "flags": [
+            "Homiy roʻyxatda yoʻq",
+            "Narx rasmiydan bir necha barobar yuqori",
+            "Pul shaxsiy kartaga"
+          ]
+        },
+        {
+          "code": "W&T",
+          "title": "Work and Travel, Yevropa",
+          "dest": "Yevropa",
+          "destCode": "EU",
+          "route": "Migratsiya agentligi yoki reestrdagi litsenziyali agentlik orqali",
+          "price": "0 soʻm",
+          "priceNote": "ishga joylashtirish uchun · viza yigʻimi alohida",
+          "flags": [
+            "Turistik viza bilan ish",
+            "Talaba boʻlmasangiz ham “talabalar dasturi”",
+            "Oldindan toʻlov"
+          ]
+        }
+      ]
+    },
+    "protection": {
+      "index": "04",
+      "eyebrow": "Ketgandan keyin",
+      "title": "Bir tugma — va oilangiz darhol biladi",
+      "lede": "Aldanma yoʻlda ham yoningizda: davlatingiz qoidalari, elchixona manzili va favqulodda tugma — bitta ekranda.",
+      "points": [
+        {
+          "title": "Oila darhol xabardor",
+          "text": "Tugmani bossangiz, bogʻlangan oila aʼzolariga davlatingiz, elchixona kontakti va — ruxsat bersangiz — joylashuvingiz boradi."
+        },
+        {
+          "title": "Qayerga murojaat qilish — aniq",
+          "text": "Konsullik manzili va telefoni, birinchi qadamlar: avval nima qilish va kimga qoʻngʻiroq qilish."
+        },
+        {
+          "title": "1282 — ishonch telefoni",
+          "text": "24/7 va bepul. Pasportingizni olib qoʻyishsa yoki ish haqi toʻlanmasa ham — shu raqamga."
+        }
+      ],
+      "phone": {
+        "time": "9:41",
+        "app": "Aldanma",
+        "abroad": "Siz xorijdasiz",
+        "country": "Polsha",
+        "city": "Varshava",
+        "embassy": "Elchixona",
+        "embassyValue": "Varshava, Polsha",
+        "hotline": "Ishonch telefoni",
+        "hotlineValue": "1282 · 24/7",
+        "rules": ["Pasportingizni hech kimga bermang", "Ish haqi — shartnoma boʻyicha"],
+        "help": "Menga yordam kerak",
+        "sent": "Soʻrov yuborildi",
+        "steps": [
+          "1282 ga qoʻngʻiroq qiling — 24/7 bepul",
+          "Varshavadagi elchixonaga murojaat qiling"
+        ]
+      },
+      "lock": {
+        "time": "14:32",
+        "date": "Shanba, 19-dekabr",
+        "app": "Aldanma",
+        "now": "hozir",
+        "title": "Onangizga xabar yuborildi",
+        "body": "Davlat, elchixona kontakti va joylashuvingiz ulashildi."
+      },
+      "captionApp": "Telegram Mini App",
+      "captionLock": "Telegram xabarnomasi"
+    },
+    "data": {
+      "index": "05",
+      "eyebrow": "Ochiq maʼlumotlar",
+      "title": "Reestr — mashina oʻqiy oladigan holatda",
+      "text": "Reestr, reyting, qaytarib olingan litsenziyalar va konsulliklarni bitta mashina oʻqiy oladigan datasetga yigʻdik — ochiq API bilan.",
+      "cta": "Datasetlar va API",
+      "rows": "qator",
+      "updated": "yangilangan",
+      "more": "Yana {{count}} ta dataset"
+    },
+    "final": {
+      "eyebrow": "Yoʻlga chiqishdan oldin",
+      "lede": "Pul toʻlashdan oldin bir daqiqa ajrating. Eʼlonni yuboring — qolganini biz solishtiramiz.",
+      "note": "Yashil — jiddiy firibgarlik belgilari topilmadi degani, “xavfsiz” degani emas."
+    }
+  },
+
+  "footer": {
+    "about": "Aldanma xorijda ish va Work and Travel eʼlonlarini ochiq maʼlumotlar va qonun bilan tekshiradi.",
+    "service": "Xizmat",
+    "data": "Maʼlumotlar",
+    "graph": "Bogʻlanishlar grafi",
+    "bot": "Telegram bot",
+    "registry": "Agentliklar reestri",
+    "hotline": "Ishonch telefoni",
+    "hotlineNote": "24/7, bepul",
+    "rights": "© 2026 Aldanma",
+    "tagline": "Maʼlumotlar ochiq, tekshiruv bepul."
+  }
 }

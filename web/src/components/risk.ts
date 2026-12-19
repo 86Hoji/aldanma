@@ -3,8 +3,21 @@
  * icon and label. The backend never sends colours (contract: "General rules").
  *
  * Class strings are written out in full so Tailwind can see them.
- * Icon names follow lucide (https://lucide.dev); the icon set is wired in a later step.
+ * Icons are lucide (https://lucide.dev): `icon` is the name, RISK_ICON maps it to the component.
+ * Glow: put `cssVar` into the `--risk` custom property and use the `risk-glow` utility
+ * (see RiskBadge); styles never name a risk colour directly.
  */
+import {
+  CircleAlert,
+  CircleCheck,
+  CircleHelp,
+  CircleMinus,
+  ShieldAlert,
+  ShieldCheck,
+  ShieldX,
+  TriangleAlert,
+  type LucideIcon,
+} from 'lucide-react';
 import type { FactStatus, FlagWeight, RiskLevel } from '@/api/types';
 
 export type RiskToken = 'red' | 'high' | 'medium' | 'warning' | 'green' | 'unknown';
@@ -18,6 +31,17 @@ export type RiskIconName =
   | 'circle-check'
   | 'circle-help'
   | 'circle-minus';
+
+export const RISK_ICON: Record<RiskIconName, LucideIcon> = {
+  'shield-x': ShieldX,
+  'shield-alert': ShieldAlert,
+  'triangle-alert': TriangleAlert,
+  'circle-alert': CircleAlert,
+  'shield-check': ShieldCheck,
+  'circle-check': CircleCheck,
+  'circle-help': CircleHelp,
+  'circle-minus': CircleMinus,
+};
 
 export interface RiskMeta {
   token: RiskToken;

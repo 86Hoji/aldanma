@@ -1,49 +1,46 @@
+import { Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { NavLink, Outlet } from 'react-router-dom';
-import { DataAsOf } from '@/components/DataAsOf';
-import { LanguageSwitch } from '@/components/LanguageSwitch';
-import { cn } from '@/components/cn';
+import { Outlet, useLocation } from 'react-router-dom';
+import { SiteFooter } from './site/SiteFooter';
+import { SiteHeader } from './site/SiteHeader';
 
-const NAV = [
-  { to: '/', key: 'nav.home', end: true },
-  { to: '/check', key: 'nav.check', end: false },
-  { to: '/graph/demo', key: 'nav.graph', end: false },
-  { to: '/data', key: 'nav.data', end: false },
-] as const;
+/** On navigation: go to the #hash target if there is one, else to the top. */
+function useScrollOnNavigate() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      // Wait a frame so lazily rendered targets have mounted.
+      const id = requestAnimationFrame(() => {
+        document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+      });
+      return () => cancelAnimationFrame(id);
+    }
+    window.scrollTo({ top: 0 });
+  }, [pathname, hash]);
+}
 
-/** Website chrome: header + footer. The Mini App uses TmaLayout instead. */
+/** Website chrome: night backdrop, floating header, footer. The Mini App uses TmaLayout. */
 export function SiteLayout() {
   const { t } = useTranslation();
+  useScrollOnNavigate();
+
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-5xl items-center gap-6 px-4 py-3">
-          <NavLink to="/" className="font-semibold">
-            {t('app.name')}
-          </NavLink>
-          <nav className="flex flex-1 gap-4 text-sm">
-            {NAV.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) => cn(isActive ? 'text-ink' : 'text-ink-muted')}
-              >
-                {t(item.key)}
-              </NavLink>
-            ))}
-          </nav>
-          <LanguageSwitch />
-        </div>
-      </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
-        <Outlet />
+    <div className="relative flex min-h-screen flex-col">
+      <div aria-hidden className="page-backdrop" />
+      <a
+        href="#main"
+        className="glass-chip fixed top-3 left-3 z-[60] -translate-y-20 px-4 py-2 text-sm font-semibold text-ink transition-transform focus:translate-y-0"
+      >
+        {t('a11y.skip')}
+      </a>
+      <SiteHeader />
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
+        {/* Header and footer stay put while a page chunk loads. */}
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <Outlet />
+        </Suspense>
       </main>
-      <footer className="border-t border-border">
-        <div className="mx-auto max-w-5xl px-4 py-4">
-          <DataAsOf />
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

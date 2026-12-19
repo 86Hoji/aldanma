@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { LoadingState } from '@/components/LoadingState';
@@ -18,26 +19,29 @@ const DevFixturesPage = import.meta.env.DEV
 export default function App() {
   return (
     <BrowserRouter>
-      <Suspense fallback={<LoadingState />}>
-        <Routes>
-          <Route element={<SiteLayout />}>
-            <Route index element={<LandingPage />} />
-            <Route path="check" element={<CheckPage />} />
-            <Route path="result/:id" element={<ResultPage />} />
-            <Route path="graph/demo" element={<GraphPage demo />} />
-            <Route path="graph/:agencyId" element={<GraphPage />} />
-            <Route path="data" element={<DataPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Route>
+      {/* Framer skips transform animations when the OS asks for reduced motion. */}
+      <MotionConfig reducedMotion="user">
+        <Suspense fallback={<LoadingState />}>
+          <Routes>
+            <Route element={<SiteLayout />}>
+              <Route index element={<LandingPage />} />
+              <Route path="check" element={<CheckPage />} />
+              <Route path="result/:id" element={<ResultPage />} />
+              <Route path="graph/demo" element={<GraphPage demo />} />
+              <Route path="graph/:agencyId" element={<GraphPage />} />
+              <Route path="data" element={<DataPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
 
-          <Route path="tma" element={<TmaLayout />}>
-            <Route index element={<TmaHomePage />} />
-            <Route path="*" element={<TmaHomePage />} />
-          </Route>
+            <Route path="tma" element={<TmaLayout />}>
+              <Route index element={<TmaHomePage />} />
+              <Route path="*" element={<TmaHomePage />} />
+            </Route>
 
-          {DevFixturesPage && <Route path="dev/fixtures" element={<DevFixturesPage />} />}
-        </Routes>
-      </Suspense>
+            {DevFixturesPage && <Route path="dev/fixtures" element={<DevFixturesPage />} />}
+          </Routes>
+        </Suspense>
+      </MotionConfig>
     </BrowserRouter>
   );
 }

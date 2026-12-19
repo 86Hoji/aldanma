@@ -1,0 +1,74 @@
+/*
+ * Glass surfaces, three levels:
+ *   glass-panel — large containers (section panels, phone bodies), blur 24px
+ *   glass-card  — floating cards over content (hero scene, passes, header), blur 20px
+ *   glass-chip  — pills, small labels, icon buttons, blur 16px
+ *
+ * Each: translucent night fill, 1px light border, inner highlight on the top edge, fine noise.
+ * Animate only transform/opacity on top of these; never animate the blur itself.
+ */
+
+@utility glass-panel {
+  background-color: rgb(13 37 42 / 0.4);
+  background-image:
+    var(--noise), linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.012) 45%);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-glass);
+  -webkit-backdrop-filter: blur(var(--blur-glass-panel)) saturate(135%);
+  backdrop-filter: blur(var(--blur-glass-panel)) saturate(135%);
+}
+
+@utility glass-card {
+  background-color: rgb(17 44 50 / 0.5);
+  background-image:
+    var(--noise), linear-gradient(180deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.018) 50%);
+  border: 1px solid rgb(255 255 255 / 0.13);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lift);
+  -webkit-backdrop-filter: blur(var(--blur-glass-card)) saturate(140%);
+  backdrop-filter: blur(var(--blur-glass-card)) saturate(140%);
+}
+
+@utility glass-chip {
+  background-color: rgb(255 255 255 / 0.055);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.08);
+  -webkit-backdrop-filter: blur(var(--blur-glass-chip));
+  backdrop-filter: blur(var(--blur-glass-chip));
+}
+
+/* Without backdrop-filter the fill carries the whole effect, so make it denser. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel {
+    background-color: rgb(13 37 42 / 0.88);
+  }
+  .glass-card {
+    background-color: rgb(17 44 50 / 0.92);
+  }
+  .glass-chip {
+    background-color: rgb(24 54 61 / 0.9);
+  }
+}
+
+/*
+ * Verdict glow, departures-board style. The colour comes from risk.ts via --risk
+ * (RiskBadge sets it inline); nothing here names a risk colour.
+ */
+@utility risk-glow {
+  color: var(--risk);
+  background-color: color-mix(in oklab, var(--risk) 13%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--risk) 50%, transparent),
+    0 0 28px -6px color-mix(in oklab, var(--risk) 65%, transparent),
+    inset 0 0 18px -8px color-mix(in oklab, var(--risk) 70%, transparent);
+  text-shadow: 0 0 14px color-mix(in oklab, var(--risk) 75%, transparent);
+}
+
+@utility risk-dim {
+  color: color-mix(in oklab, var(--risk) 45%, var(--color-ink-muted));
+  background-color: rgb(255 255 255 / 0.03);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}

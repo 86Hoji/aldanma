@@ -1,0 +1,44 @@
+/*
+ * Boarding pass: two round notches cut where the stub tears off.
+ * Mobile: the stub sits under the body (horizontal perforation, notches on the sides).
+ * ≥640px: the stub sits on the right (vertical perforation, notches top and bottom).
+ */
+.pass {
+  --notch: 0.75rem;
+  --stub-h: 8.25rem;
+  --stub-w: 11.5rem;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 calc(100% - var(--stub-h)), #0000 98%, #000) left / 51%
+      100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% calc(100% - var(--stub-h)), #0000 98%, #000) right /
+      51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 calc(100% - var(--stub-h)), #0000 98%, #000) left / 51%
+      100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% calc(100% - var(--stub-h)), #0000 98%, #000) right /
+      51% 100% no-repeat;
+}
+
+.pass-stub {
+  height: var(--stub-h);
+}
+
+@media (min-width: 640px) {
+  .pass {
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at calc(100% - var(--stub-w)) 0, #0000 98%, #000) top /
+        100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at calc(100% - var(--stub-w)) 100%, #0000 98%, #000)
+        bottom / 100% 51% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at calc(100% - var(--stub-w)) 0, #0000 98%, #000) top /
+        100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at calc(100% - var(--stub-w)) 100%, #0000 98%, #000)
+        bottom / 100% 51% no-repeat;
+  }
+
+  .pass-stub {
+    height: auto;
+    width: var(--stub-w);
+  }
+}
