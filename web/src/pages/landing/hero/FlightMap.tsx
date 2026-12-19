@@ -99,11 +99,28 @@ export function FlightMap({ still, anchorRef, copyRef, x, y }: FlightMapProps) {
       frame.style.setProperty('--fade-from', `${fadeFrom}px`);
       frame.style.setProperty('--fade-to', `${fadeTo}px`);
 
+      // A label that would sit under the live check (the map is behind it) is hidden whole,
+      // rather than shown cut off at the card's edge.
+      const card = {
+        x0: anchor.offsetLeft,
+        y0: anchor.offsetTop - 4,
+        x1: anchor.offsetLeft + anchor.offsetWidth,
+        y1: anchor.offsetTop + anchor.offsetHeight,
+      };
       for (const label of map.querySelectorAll<SVGTextElement>('[data-label]')) {
         const sx = left + Number(label.dataset.x) * k;
         const sy = top + Number(label.dataset.y) * k;
         const fits = sy > LABEL_TOP_CLEARANCE && sx > 24 && sx < width - 24;
-        label.style.visibility = fits ? 'visible' : 'hidden';
+        const box = label.getBBox(); // map units; zero while hidden on phones
+        const lx0 = left + box.x * k;
+        const ly0 = top + box.y * k;
+        const underCard =
+          box.width > 0 &&
+          lx0 + box.width * k > card.x0 &&
+          lx0 < card.x1 &&
+          ly0 + box.height * k > card.y0 &&
+          ly0 < card.y1;
+        label.style.visibility = fits && !underCard ? 'visible' : 'hidden';
       }
     };
 
