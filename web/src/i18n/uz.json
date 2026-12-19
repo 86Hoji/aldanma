@@ -1,0 +1,59 @@
+{
+  "app": { "name": "Aldanma" },
+  "nav": {
+    "home": "Bosh sahifa",
+    "check": "Tekshirish",
+    "graph": "Bog'lanishlar",
+    "data": "Ochiq ma'lumotlar"
+  },
+  "lang": { "uz": "O'zbekcha", "ru": "Русский", "switch": "Til" },
+  "pages": {
+    "landing": "Aldanma — xorijda ish e'lonini tekshiring",
+    "check": "E'lonni tekshirish",
+    "result": "Tekshiruv natijasi",
+    "graph": "Bog'lanishlar grafi",
+    "data": "Ochiq ma'lumotlar va API",
+    "tma": "Aldanma Mini App",
+    "notFound": "Sahifa topilmadi"
+  },
+  "risk": {
+    "red": "Yuqori xavf",
+    "high": "Xavfli",
+    "medium": "Ehtiyot bo'ling",
+    "green": "Jiddiy belgilar topilmadi",
+    "unknown": "Aniqlab bo'lmadi"
+  },
+  "flag": {
+    "red": "Jiddiy",
+    "high": "Xavfli",
+    "medium": "O'rtacha",
+    "warning": "Ogohlantirish"
+  },
+  "fact": { "ok": "Tasdiqlandi", "bad": "Muammo", "missing": "Topilmadi", "unknown": "Noma'lum" },
+  "loading": {
+    "default": "Yuklanmoqda…",
+    "checking": "Tekshirilmoqda…",
+    "steps": [
+      "E'lon o'qilmoqda",
+      "Reestr tekshirilmoqda",
+      "Qonun bilan solishtirilmoqda",
+      "Bog'lanishlar qidirilmoqda"
+    ]
+  },
+  "errors": {
+    "title": "Xatolik yuz berdi",
+    "retry": "Qayta urinish",
+    "bad_request": "So'rov noto'g'ri. Kiritilgan ma'lumotni tekshiring.",
+    "unsupported_input": "Bu turdagi faylni yoki matnni tekshira olmaymiz. Matn, rasm (jpg, png, webp), PDF yoki havola yuboring.",
+    "ocr_failed": "Rasmdagi matnni o'qib bo'lmadi. Aniqroq skrinshot yuboring yoki matnni nusxalang.",
+    "llm_failed": "Tahlil vaqtincha ishlamayapti. Birozdan so'ng qayta urinib ko'ring.",
+    "not_found": "Hech narsa topilmadi.",
+    "unauthorized": "Kirish uchun ilovani Telegram orqali oching.",
+    "rate_limited": "So'rovlar juda ko'p. Bir daqiqadan so'ng qayta urinib ko'ring.",
+    "internal": "Serverda xatolik. Birozdan so'ng qayta urinib ko'ring.",
+    "network": "Internet aloqasi yo'q yoki server javob bermayapti."
+  },
+  "empty": { "title": "Hozircha hech narsa yo'q" },
+  "dataAsOf": "Ma'lumotlar holati: {{date}}",
+  "demo": "Demonstratsion misol"
+}

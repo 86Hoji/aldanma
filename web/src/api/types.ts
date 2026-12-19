@@ -1,0 +1,373 @@
+/**
+ * Hand-written types for contracts/API_CONTRACT.md.
+ *
+ * Temporary: once the backend is up these will be replaced by types generated from
+ * its /openapi.json (`npm run gen:types` → src/api/schema.gen.ts). Keep names and
+ * shapes 1:1 with the contract; do not add fields that are not in it.
+ */
+
+// ---------- Enums ----------
+
+export type Lang = 'uz' | 'ru';
+
+export type Segment = 'labor_agency' | 'korea_eps' | 'wat_usa' | 'wat_europe' | 'unknown';
+
+export type RiskLevel = 'red' | 'high' | 'medium' | 'green' | 'unknown';
+
+export type FlagWeight = 'red' | 'high' | 'medium' | 'warning';
+
+export type FactStatus = 'ok' | 'bad' | 'missing' | 'unknown';
+
+export type AgencyStatus = 'active' | 'suspended' | 'revoked' | 'not_found';
+
+export type GraphNodeType = 'agency' | 'phone' | 'card' | 'address' | 'director' | 'ad';
+
+export type GraphEdgeType =
+  'same_director' | 'same_phone' | 'same_address' | 'same_card' | 'mentioned_in';
+
+export type ClientSource = 'bot' | 'web' | 'miniapp';
+
+export type TripStatus = 'planned' | 'abroad' | 'returned';
+
+export type ErrorCode =
+  | 'bad_request'
+  | 'unsupported_input'
+  | 'ocr_failed'
+  | 'llm_failed'
+  | 'not_found'
+  | 'unauthorized'
+  | 'rate_limited'
+  | 'internal';
+
+/** Only the two values shown in the contract examples. */
+export type AlternativeType = 'agency' | 'program';
+
+/** Only the value shown in the contract example. */
+export type PayeeType = 'card';
+
+export type DatasetName =
+  'agencies' | 'revocations' | 'ratings' | 'consulates' | 'honest_prices' | 'j1_sponsors';
+
+export type DatasetFormat = 'json' | 'csv';
+
+// ---------- Shared shapes ----------
+
+/** Dates are ISO 8601 strings, e.g. "2026-12-19". */
+export type IsoDate = string;
+/** Date-times are ISO 8601 strings, e.g. "2026-12-19T17:05:00+05:00". */
+export type IsoDateTime = string;
+
+export interface Money {
+  amount: number;
+  currency: string;
+}
+
+export interface Source {
+  title: string;
+  url: string;
+}
+
+export interface ApiErrorBody {
+  error: {
+    code: ErrorCode;
+    message: string;
+  };
+}
+
+// ---------- POST /check, GET /checks/{id} ----------
+
+interface CheckRequestBase {
+  source: ClientSource;
+}
+
+/** Exactly one of text / file / url. `lang` is added by the client. */
+export type CheckRequest = CheckRequestBase &
+  (
+    | { text: string; file?: never; url?: never }
+    | { file: Blob; text?: never; url?: never }
+    | { url: string; text?: never; file?: never }
+  );
+
+export interface CheckCountry {
+  code: string;
+  name: string;
+}
+
+export interface Risk {
+  level: RiskLevel;
+  title: string;
+  summary: string;
+}
+
+export interface Extracted {
+  agency_name: string | null;
+  phones: string[];
+  /** Always masked by the backend. */
+  cards: string[];
+  amount: Money | null;
+  payment_method: string | null;
+  visa_type: string | null;
+  sponsor: string | null;
+}
+
+export interface Fact {
+  key: string;
+  status: FactStatus;
+  text: string;
+  source: Source;
+  as_of: IsoDate;
+}
+
+export interface Law {
+  applies: boolean;
+  article: string;
+  text: string;
+  source: Source;
+}
+
+export interface HonestPriceItem {
+  label: string;
+  amount: Money;
+  refundable: boolean;
+}
+
+export interface HonestPrice {
+  text: string;
+  items: HonestPriceItem[];
+  asked: Money | null;
+  source: Source;
+}
+
+export interface Flag {
+  code: string;
+  weight: FlagWeight;
+  text: string;
+  source: Source | null;
+}
+
+export interface CountryWarning {
+  text: string;
+  source: Source;
+}
+
+export interface Alternative {
+  type: AlternativeType;
+  id: string | null;
+  name: string;
+  rating: string | null;
+  phone: string | null;
+  url: string | null;
+}
+
+export interface Payee {
+  seen_count: number;
+  text: string;
+}
+
+export interface CheckHelp {
+  hotline: string;
+  mrc_url: string;
+}
+
+export interface CheckResult {
+  id: string;
+  created_at: IsoDateTime;
+  segment: Segment;
+  country: CheckCountry | null;
+  risk: Risk;
+  extracted: Extracted;
+  facts: Fact[];
+  law: Law;
+  honest_price: HonestPrice;
+  flags: Flag[];
+  country_warning: CountryWarning | null;
+  alternatives: Alternative[];
+  payee: Payee | null;
+  graph: Graph | null;
+  help: CheckHelp;
+  data_as_of: IsoDate;
+  disclaimer: string;
+}
+
+// ---------- Agencies ----------
+
+export interface AgencyBase {
+  id: string;
+  name: string;
+  license_no: string;
+  status: AgencyStatus;
+  rating: string | null;
+  address: string;
+  phone: string;
+  /** ISO 3166-1 alpha-2 codes. */
+  countries: string[];
+}
+
+/** Item of GET /agencies?q=&limit= */
+export interface AgencySearchItem extends AgencyBase {
+  match_score: number;
+}
+
+export interface Revocation {
+  date: IsoDate;
+  reason: string;
+  source: Source;
+}
+
+/** GET /agencies/{id} */
+export interface Agency extends AgencyBase {
+  revocations: Revocation[];
+}
+
+export interface AgencySearchParams {
+  q: string;
+  limit?: number;
+}
+
+// ---------- Graph ----------
+
+export interface GraphNode {
+  id: string;
+  type: GraphNodeType;
+  label: string;
+  /** Agency status for `agency` nodes, null otherwise. */
+  status: AgencyStatus | null;
+}
+
+export interface GraphEdge {
+  source: string;
+  target: string;
+  type: GraphEdgeType;
+}
+
+export interface Graph {
+  is_demo: boolean;
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+  explanation: string;
+}
+
+// ---------- Countries ----------
+
+export interface Embassy {
+  name: string;
+  address: string;
+  phone: string;
+  url: string;
+}
+
+export interface Mrc {
+  name: string;
+  url: string;
+}
+
+export interface CountryCard {
+  code: string;
+  name: string;
+  embassy: Embassy;
+  consular_district: string[];
+  hotline: string;
+  mrc: Mrc;
+  rules: string[];
+  warnings: string[];
+}
+
+// ---------- Payee ----------
+
+export interface PayeeCheckRequest {
+  value: string;
+  type: PayeeType;
+}
+
+export interface PayeeCheckResponse {
+  masked: string;
+  seen_count: number;
+  risk_level: RiskLevel;
+  text: string;
+}
+
+// ---------- Trips (auth) ----------
+
+export interface TripCreateRequest {
+  country_code: string;
+  segment: Segment;
+  check_id: string;
+  visa_expires_on: IsoDate;
+  contract_ends_on: IsoDate;
+}
+
+export interface Trip {
+  id: string;
+  country_code: string;
+  segment: Segment;
+  check_id: string;
+  visa_expires_on: IsoDate;
+  contract_ends_on: IsoDate;
+  status: TripStatus;
+}
+
+// ---------- Family shield (auth) ----------
+
+export interface FamilyInvite {
+  deep_link: string;
+  expires_at: IsoDateTime;
+}
+
+export interface FamilyMember {
+  id: string;
+  first_name: string;
+  linked_at: IsoDateTime;
+}
+
+export interface FamilyMe {
+  members: FamilyMember[];
+}
+
+export interface FamilyShareRequest {
+  check_id: string;
+}
+
+export interface FamilyShareResponse {
+  sent_to: number;
+}
+
+// ---------- Help (auth) ----------
+
+export interface HelpRequest {
+  country_code: string;
+  lat: number | null;
+  lon: number | null;
+  message: string | null;
+}
+
+export interface HelpResponse {
+  notified: number;
+  country: CountryCard;
+  steps: string[];
+}
+
+// ---------- Landing / open data / meta ----------
+
+export interface Stats {
+  ads_checked: number;
+  ads_asking_money: number;
+  agencies_in_registry: number;
+  revoked_licenses: number;
+  data_as_of: IsoDate;
+}
+
+export interface Dataset {
+  name: DatasetName;
+  title: string;
+  rows: number;
+  updated_at: IsoDate;
+  formats: DatasetFormat[];
+  url: string;
+}
+
+export interface Meta {
+  version: string;
+  data_as_of: IsoDate;
+  llm: string;
+  ocr: string;
+}
