@@ -50,10 +50,11 @@ function BoardingPass({ item }: { item: SegmentCopy }) {
   return (
     <motion.li
       variants={reveal}
+      // Lifts a little on hover; the shadow deepens with it (reduced motion: shadow only).
       whileHover={{ y: -4 }}
       transition={spring.gentle}
       // The pass is masked (notches), which would clip a box-shadow: the shadow follows the mask.
-      className="drop-shadow-[0_8px_18px_rgb(28_37_48/0.08)]"
+      className="drop-shadow-[0_8px_18px_rgb(28_37_48/0.08)] transition-[filter] duration-300 ease-standard hover:drop-shadow-[0_18px_30px_rgb(28_37_48/0.14)]"
     >
       <article className="pass card flex h-full flex-col overflow-hidden sm:flex-row">
         <div className="flex-1 p-6 sm:p-7">

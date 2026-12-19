@@ -62,7 +62,7 @@ export default function LiveNumbers() {
   const s = stats.data;
 
   return (
-    <section aria-labelledby="numbers-title" className="relative bg-band text-on-band">
+    <section aria-labelledby="numbers-title" className="band relative">
       <Container className="py-14 sm:py-16">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
           <h2 id="numbers-title" className="text-lg font-semibold text-on-band sm:text-xl">

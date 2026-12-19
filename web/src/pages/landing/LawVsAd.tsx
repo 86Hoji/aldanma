@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowUp, ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Container } from '@/components/ui/Container';
 import { reveal, staggerChildren, viewportOnce } from '@/styles/motion';
@@ -31,7 +31,8 @@ export default function LawVsAd() {
   return (
     <section
       aria-labelledby="law-title"
-      className="relative overflow-hidden border-y border-line bg-paper py-(--space-section) text-paper-ink"
+      // Less air on top: the numbers band right above already closes the previous block.
+      className="relative overflow-hidden border-y border-line bg-paper pt-[calc(var(--space-section)*0.55)] pb-(--space-section) text-paper-ink"
     >
       <Container className="relative grid items-center gap-x-10 gap-y-14 lg:grid-cols-12">
         <motion.figure
@@ -54,7 +55,8 @@ export default function LawVsAd() {
           </figcaption>
         </motion.figure>
 
-        {/* Below xl the sentence and the post stack beside the sheet; at xl they become columns. */}
+        {/* Below xl the sentence and the post stack beside the sheet; at xl they become columns,
+            the post settling at the foot of the sheet so its caption lines up with the law's. */}
         <div className="flex flex-col gap-14 lg:col-span-6 xl:contents">
           <motion.h2
             id="law-title"
@@ -72,7 +74,7 @@ export default function LawVsAd() {
             <motion.span variants={reveal} className="mt-6 block text-paper-muted lg:mt-10">
               {t('landing.law.adLine')}
               <ArrowDown aria-hidden className="mt-2 block size-7 xl:hidden" strokeWidth={1.75} />
-              <ArrowRight
+              <ArrowDownRight
                 aria-hidden
                 className="mt-3 ml-auto hidden size-8 xl:block"
                 strokeWidth={1.75}
@@ -81,7 +83,7 @@ export default function LawVsAd() {
           </motion.h2>
 
           <motion.figure
-            className="mx-auto w-full max-w-[25rem] lg:mx-0 xl:col-span-4 xl:max-w-none"
+            className="mx-auto w-full max-w-[25rem] lg:mx-0 xl:col-span-4 xl:max-w-none xl:self-end"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportOnce}

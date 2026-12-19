@@ -9,9 +9,10 @@
  * hairline border, dark ink, one primary colour. Contrast is AA or better for every text pair.
  *
  * Page / surface / line: the light base.
- * Primary (deep blue-green): buttons, links, focus, routes. The only accent colour.
+ * Ink: the strong colour — primary buttons and the dark bands.
+ * Primary (deep blue-green): links, prices, small accents, focus, routes.
  * Turquoise: a rare, small decorative accent (a status dot, the logo ring). Never text.
- * Band: ink-coloured sections for rhythm (numbers, final call), with white text.
+ * Band: ink-coloured sections for rhythm (numbers, final call, footer), with white text.
  * Risk: ONLY for verdicts, and only through src/components/risk.ts.
  */
 @theme static {
@@ -48,6 +49,8 @@
 
   /* ---------- Text ---------- */
   --color-ink: #1c2530;
+  /* Hover on ink buttons: a step lighter (white text 11.9:1). */
+  --color-ink-hover: #2c3846;
   --color-ink-muted: #5b6672;
   /* Decorative strokes and non-text only. */
   --color-ink-faint: #a9afb6;

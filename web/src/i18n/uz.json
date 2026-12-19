@@ -85,7 +85,14 @@
   "landing": {
     "hero": {
       "title": "“Ketmang” demaymiz. Xavfsiz ketishni koʻrsatamiz.",
-      "lede": "Eʼlonni tashlang — agentlikni reestr bilan, toʻlovni qonun bilan solishtiramiz. Bepul."
+      "lede": "Eʼlonni tashlang — agentlikni reestr bilan, toʻlovni qonun bilan solishtiramiz. Bepul.",
+      "sourcesLabel": "Tekshiruv tayanadigan ochiq manbalar",
+      "sources": [
+        "Migratsiya agentligi reestri",
+        "lex.uz",
+        "AQSh Davlat departamenti J-1 roʻyxati",
+        "Ishonch telefoni 1282"
+      ]
     },
     "check": {
       "label": "Eʼlonni shu yerga tashlang",
@@ -95,6 +102,7 @@
       "removeFile": "Faylni olib tashlash",
       "drop": "Faylni shu yerga qoʻying",
       "unsupported": "Bu faylni oʻqiy olmaymiz: jpg, png, webp yoki PDF yuboring.",
+      "empty": "Avval eʼlon matnini, havolani yoki skrinshotni qoʻshing.",
       "submit": "Tekshirish",
       "examples": "Yoki namunani tekshirib koʻring:",
       "samples": [

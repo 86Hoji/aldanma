@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, FileText, ImagePlus, Link2, RotateCcw, X } from 'lucide-react';
+import { ArrowRight, FileText, ImagePlus, Info, Link2, RotateCcw, X } from 'lucide-react';
 import {
   type ChangeEvent,
   type ClipboardEvent,
@@ -138,6 +138,9 @@ export function LiveCheck() {
   const { t } = useTranslation();
   const fieldId = useId();
   const hintId = useId();
+  const emptyId = useId();
+  const still = Boolean(useReducedMotion());
+  const fieldRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -145,6 +148,8 @@ export function LiveCheck() {
   const [draft, setDraft] = useState('');
   const [file, setFile] = useState<{ file: File; preview: string | null } | null>(null);
   const [fileError, setFileError] = useState(false);
+  /** Submitted with nothing in it: the field is highlighted and a hint says what goes there. */
+  const [empty, setEmpty] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [submission, setSubmission] = useState<Submission | null>(null);
 
@@ -180,6 +185,7 @@ export function LiveCheck() {
       return;
     }
     setFileError(false);
+    setEmpty(false);
     setFile({ file: f, preview: f.type.startsWith('image/') ? URL.createObjectURL(f) : null });
   };
 
@@ -187,7 +193,18 @@ export function LiveCheck() {
     e.preventDefault();
     if (file) return run({ kind: 'file', ...file });
     const text = draft.trim();
-    if (!text) return;
+    if (!text) {
+      // The button is never disabled: an empty submit points at the field instead.
+      setEmpty(true);
+      textRef.current?.focus();
+      if (!still) {
+        fieldRef.current?.animate(
+          [0, -6, 6, -3, 0].map((x) => ({ transform: `translateX(${x}px)` })),
+          { duration: 320, easing: 'ease-out' },
+        );
+      }
+      return;
+    }
     run(LINK_ONLY.test(text) ? { kind: 'url', url: text } : { kind: 'text', text });
   };
 
@@ -217,6 +234,7 @@ export function LiveCheck() {
     setDraft('');
     setFile(null);
     setFileError(false);
+    setEmpty(false);
     requestAnimationFrame(() => textRef.current?.focus());
   };
 
@@ -259,7 +277,7 @@ export function LiveCheck() {
                 {t('landing.check.hint')}
               </p>
 
-              <div className="mt-4 px-2">
+              <div ref={fieldRef} className="mt-4 px-2">
                 {file ? (
                   <div className="flex items-center gap-3 rounded-2xl bg-well p-3 ring-1 ring-line ring-inset">
                     {file.preview ? (
@@ -289,9 +307,13 @@ export function LiveCheck() {
                   <textarea
                     ref={textRef}
                     id={fieldId}
-                    aria-describedby={hintId}
+                    aria-describedby={empty ? `${hintId} ${emptyId}` : hintId}
+                    aria-invalid={empty || undefined}
                     value={draft}
-                    onChange={(e) => setDraft(e.target.value)}
+                    onChange={(e) => {
+                      setDraft(e.target.value);
+                      if (e.target.value.trim()) setEmpty(false);
+                    }}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
                         e.preventDefault();
@@ -300,7 +322,12 @@ export function LiveCheck() {
                     }}
                     rows={5}
                     placeholder={t('landing.check.placeholder')}
-                    className="block w-full resize-none rounded-2xl bg-well px-4 py-3.5 text-[1.0625rem] leading-relaxed text-ink ring-1 ring-line-strong transition-shadow ring-inset placeholder:text-ink-muted focus:ring-2 focus:ring-primary focus:outline-none"
+                    className={cn(
+                      'block w-full resize-none rounded-2xl px-4 py-3.5 text-[1.0625rem] leading-relaxed text-ink transition-[box-shadow,background-color] ring-inset placeholder:text-ink-muted focus:outline-none',
+                      empty
+                        ? 'bg-primary-soft/50 ring-2 ring-primary'
+                        : 'bg-well ring-1 ring-line-strong focus:ring-2 focus:ring-primary',
+                    )}
                   />
                 )}
                 {dragging && (
@@ -312,6 +339,17 @@ export function LiveCheck() {
                   </div>
                 )}
               </div>
+
+              {empty && (
+                <p
+                  id={emptyId}
+                  role="alert"
+                  className="mt-2 flex items-center gap-1.5 px-4 text-sm font-medium text-primary"
+                >
+                  <Info aria-hidden size={15} className="shrink-0" />
+                  {t('landing.check.empty')}
+                </p>
+              )}
 
               {fileError && (
                 <p role="alert" className="mt-2 px-4 text-sm font-medium text-ink">
@@ -340,12 +378,7 @@ export function LiveCheck() {
                   <ImagePlus aria-hidden size={18} />
                   {t('landing.check.attach')}
                 </button>
-                <Button
-                  type="submit"
-                  iconEnd={ArrowRight}
-                  disabled={!file && !draft.trim()}
-                  className="max-sm:w-full"
-                >
+                <Button type="submit" iconEnd={ArrowRight} className="max-sm:w-full">
                   {t('landing.check.submit')}
                 </Button>
               </div>
@@ -360,10 +393,11 @@ export function LiveCheck() {
                       type="button"
                       onClick={() => {
                         setDraft(s.text);
+                        setEmpty(false);
                         setFile(null);
                         run({ kind: 'text', text: s.text });
                       }}
-                      className="chip inline-flex h-10 items-center px-4 text-[0.9375rem] text-ink transition-colors hover:border-primary/40 hover:bg-primary-soft"
+                      className="chip inline-flex h-10 items-center px-4 text-[0.9375rem] text-ink transition-[color,background-color,border-color,transform] duration-150 hover:border-primary/40 hover:bg-primary-soft active:scale-[0.97] active:border-primary/60 active:bg-primary/15 motion-reduce:active:scale-100"
                     >
                       {s.label}
                     </button>

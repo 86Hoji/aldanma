@@ -48,7 +48,7 @@ interface NativeProps extends BaseProps {
 export type ButtonProps = ToProps | HrefProps | NativeProps;
 
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: 'bg-primary text-white shadow-card hover:bg-primary-hover',
+  primary: 'bg-ink text-white shadow-card hover:bg-ink-hover',
   ghost: 'chip text-ink hover:border-primary/40 hover:bg-primary-soft hover:text-primary-hover',
   inverse: 'bg-surface text-ink hover:bg-page',
   inverseGhost: 'border border-band-line text-on-band hover:border-on-band-muted',
@@ -62,7 +62,7 @@ const SIZE: Record<ButtonSize, string> = {
 
 const ICON_SIZE: Record<ButtonSize, number> = { sm: 16, md: 18, lg: 19 };
 
-/** Primary (solid blue-green) or ghost (white, outlined) action. Lifts on hover, presses on tap. */
+/** Primary (solid ink) or ghost (white, outlined) action. Lifts on hover, presses on tap. */
 export function Button(props: ButtonProps) {
   const {
     variant = 'primary',

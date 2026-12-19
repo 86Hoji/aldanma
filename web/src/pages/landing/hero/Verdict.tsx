@@ -9,19 +9,22 @@ import { cn } from '@/components/cn';
 import { flagWeightMeta, riskLevelMeta } from '@/components/risk';
 import { RiskBadge } from '@/components/ui/RiskBadge';
 import { formatNumber, formatPhone } from '@/lib/format';
-import { spring } from '@/styles/motion';
+import { ease } from '@/styles/motion';
 
 /** How many flags the hero lists before sending the reader to the full result. */
 const FLAGS_SHOWN = 4;
 
-/** Blocks arrive in reading order: board → law and price → flags → legal alternative. */
+/**
+ * Blocks arrive in reading order, in a short stagger: badge and title → law and price → flags →
+ * legal alternative → footer. Reduced motion: everything is there at once (initial={false}).
+ */
 const assemble: Variants = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.16, delayChildren: 0.05 } },
+  visible: { transition: { staggerChildren: 0.11, delayChildren: 0.04 } },
 };
 const block: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: { opacity: 1, y: 0, transition: spring.gentle },
+  hidden: { opacity: 0, y: 12 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.42, ease: ease.outExpo } },
 };
 
 function formatMoney(m: Money, lang: 'uz' | 'ru'): string {
@@ -253,7 +256,7 @@ export function Verdict({ result }: { result: CheckResult }) {
           <DataAsOf value={result.data_as_of} />
           <Link
             to={detailsUrl}
-            className="group inline-flex h-11 items-center gap-2 rounded-pill bg-primary px-5 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-primary-hover"
+            className="group inline-flex h-11 items-center gap-2 rounded-pill bg-ink px-5 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-ink-hover"
           >
             {t('landing.check.more')}
             <ArrowRight

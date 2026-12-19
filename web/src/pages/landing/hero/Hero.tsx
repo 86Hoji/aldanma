@@ -1,6 +1,7 @@
 import { useReducedMotion } from 'framer-motion';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { DataAsOf } from '@/components/DataAsOf';
 import { Container } from '@/components/ui/Container';
 import { FlightMap } from './FlightMap';
 import { LiveCheck } from './LiveCheck';
@@ -11,6 +12,7 @@ export function Hero() {
   const still = Boolean(useReducedMotion());
   const checkRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
+  const sources = t('landing.hero.sources', { returnObjects: true }) as unknown as string[];
 
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-clip">
@@ -25,6 +27,23 @@ export function Hero() {
             {t('landing.hero.title')}
           </h1>
           <p className="mt-6 max-w-[34rem] text-lede text-ink-muted">{t('landing.hero.lede')}</p>
+
+          {/* The open sources every check is compared against, and how fresh they are. */}
+          <div className="mt-8 max-w-[34rem] border-t border-line pt-5">
+            <ul
+              aria-label={t('landing.hero.sourcesLabel')}
+              className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-relaxed text-ink-muted"
+            >
+              {/* The dot ends an item, so a wrapped line never starts with one. */}
+              {sources.map((source, i) => (
+                <li key={source} className="flex items-center gap-2">
+                  {source}
+                  {i < sources.length - 1 && <span aria-hidden>·</span>}
+                </li>
+              ))}
+            </ul>
+            <DataAsOf className="mt-2.5" />
+          </div>
         </div>
 
         <div ref={checkRef} id="check" className="lg:col-span-6">

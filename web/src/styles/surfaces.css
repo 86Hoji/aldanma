@@ -3,7 +3,18 @@
  *   card   — white, hairline border, soft shadow (passes, phones, the check, the verdict)
  *   chip   — white pill with a hairline border (sample buttons, small labels, icon buttons)
  *   header-glass — the sticky header's light frosted bar (the only glass on the site)
+ *   band   — an ink section with white text (numbers, final call, footer)
  */
+
+@utility band {
+  background-color: var(--color-band);
+  color: var(--color-on-band);
+
+  /* The blue-green focus ring is 2:1 on ink: white instead. */
+  & :focus-visible {
+    outline-color: var(--color-on-band);
+  }
+}
 
 @utility card {
   background-color: var(--color-surface);

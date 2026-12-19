@@ -72,7 +72,7 @@ export default function FinalCta() {
   return (
     <section
       aria-labelledby="final-title"
-      className="relative overflow-hidden bg-band pt-(--space-section) pb-[calc(var(--space-section)*0.8)] text-on-band"
+      className="band relative overflow-hidden pt-(--space-section) pb-[calc(var(--space-section)*0.8)]"
     >
       <div
         aria-hidden
