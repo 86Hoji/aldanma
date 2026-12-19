@@ -114,6 +114,8 @@ class CountryWarning(Base):
     country_code: Mapped[str] = mapped_column(String, index=True)
     text_uz: Mapped[str] = mapped_column(Text)
     text_ru: Mapped[str] = mapped_column(Text)
+    short_uz: Mapped[str] = mapped_column(String)  # a few words for risk.summary
+    short_ru: Mapped[str] = mapped_column(String)
     related_countries: Mapped[list[str]] = mapped_column(JSON, default=list)
     source_title: Mapped[str] = mapped_column(String)
     source_url: Mapped[str] = mapped_column(String)

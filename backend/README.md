@@ -80,7 +80,7 @@ cached by input hash in the `checks` table, so the pre-run demo ads answer even 
 | `GET /countries/{iso2}` | DB: MFA embassy / consulate, hotline 1282, rules, warnings; 404 for countries without a mission |
 | `POST /payee/check` | DB: complaint ads (`ads` table; empty until the collected ads are loaded) |
 | `/trips`, `/family/*`, `/help` | DB (`users`, `trips`, `family_invites`, `family_links`); share and help are delivered to relatives through the Bot API, each in their own language; `/help` uses the MFA data and defaults to the current trip's country |
-| `/stats`, `/datasets*`, `/meta` | DB: real counts (demo pre-runs are not counted) |
+| `/stats`, `/datasets*`, `/meta` | DB: real counts (demo pre-runs are not counted). `ads_asking_money` counts checks that ask for money before departure. Pitch wording: "in M of N ads money is asked outside the legal path (personal card / cash / no registered contract)", never "the law bans it" |
 
 Rule weights (`app/engine/rules.py`): `not_in_registry`, `license_revoked`, `fee_for_placement`,
 `personal_card`, `eps_paid_selection`, `sponsor_not_listed` (named sponsor) = red; missing agency
@@ -88,6 +88,10 @@ name / sponsor, `linked_to_revoked`, `price_above_official` (EPS only), `payee_i
 `tourist_visa`, `no_contract` = high; `low_rating`, `time_pressure`, `free_ticket` = medium;
 `trap_country` = warning. Verdict: any red or two high → red; one high → high; medium → medium;
 else green ("no serious signs found", never "safe").
+`risk.title` is the level's label (red "Jiddiy xavf" / "Серьёзный риск", high "Yuqori xavf" / "Высокий риск",
+medium "Oʻrtacha xavf" / "Средний риск", green "Jiddiy belgi topilmadi" / "Серьёзных признаков нет",
+unknown "Aniqlanmadi" / "Не определено"); `risk.summary` lists the two most serious signs plus the country scheme,
+built from `rules.SHORT`.
 
 ## Auth for personal endpoints
 

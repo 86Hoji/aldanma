@@ -42,14 +42,6 @@ from app.services.payee import seen_count
 log = logging.getLogger("aldanma.check")
 
 T = {
-    "title": {
-        "red": {"uz": "Jiddiy xavf belgilari bor", "ru": "Есть серьёзные признаки риска"},
-        "high": {"uz": "Xavf belgilari bor", "ru": "Есть признаки риска"},
-        "medium": {"uz": "Ehtiyot bo'ling", "ru": "Будьте осторожны"},
-        "green": {"uz": "Jiddiy firibgarlik belgilari topilmadi", "ru": "Серьёзных признаков мошенничества не найдено"},
-        "unknown": {"uz": "Bu e'lon chet elda ishlashga oid emasga o'xshaydi",
-                    "ru": "Похоже, это объявление не о работе за рубежом"},
-    },
     "green_summary": {
         "uz": "Bu kafolat emas: shartnomani ketishdan oldin o'qing, pulni faqat shartnoma bo'yicha bank orqali to'lang.",
         "ru": "Это не гарантия: прочитайте договор до отъезда, платите только по договору через банк.",
@@ -130,6 +122,14 @@ def _sponsor_listed(db: Session, ex: Extraction) -> bool | None:
         return None
     sponsors = {str(s.id): s.name_norm for s in db.query(J1Sponsor).all()}
     return best_match(ex.sponsor, sponsors) is not None
+
+
+def _warning_row(db: Session, code: str | None) -> CountryWarning | None:
+    if not code:
+        return None
+    rows = db.query(CountryWarning).all()
+    return next((w for w in rows if w.country_code == code), None) or next(
+        (w for w in rows if code in (w.related_countries or [])), None)
 
 
 def _warning(db: Session, code: str | None, lang: Lang) -> tuple[str, Source] | None:
@@ -249,6 +249,9 @@ def build_result(db: Session, ex: Extraction, lang: Lang, check_id: str) -> Chec
         rating_source=Source(title=rating_row.source_title, url=rating_row.source_url) if rating_row else None,
         warning=_warning(db, ex.country_code, lang),
     )
+    wrow = _warning_row(db, ex.country_code)
+    if wrow:
+        ctx.warning_short = wrow.short_ru if lang == "ru" else wrow.short_uz
     flags = rules.evaluate(ctx, lang)
     level = rules.verdict(flags, seg != "unknown")
     as_of = data_as_of(db)
@@ -257,13 +260,13 @@ def build_result(db: Session, ex: Extraction, lang: Lang, check_id: str) -> Chec
     elif level == "unknown":
         summary = T["unknown_summary"][lang]
     else:
-        summary = " ".join(f.text.rstrip(".") + "." for f in flags[:2])
+        summary = rules.summary(flags, ctx, lang)
     return CheckResult(
         id=check_id,
         created_at=datetime.now(UTC),
         segment=seg,
         country=CountryRef(code=ex.country_code, name=country_name(ex.country_code, lang)) if ex.country_code else None,
-        risk=Risk(level=level, title=T["title"][level][lang], summary=summary),
+        risk=Risk(level=level, title=rules.LABELS[level][lang], summary=summary),
         extracted=Extracted(
             agency_name=ex.agency_name, phones=ex.phones, cards=[mask_card(c) for c in ex.cards],
             amount=_money(ex.amount, ex.currency), payment_method=ex.payment_method, visa_type=ex.visa_type,

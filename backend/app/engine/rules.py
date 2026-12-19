@@ -47,6 +47,7 @@ class Context:
     official_total_usd: float | None = None  # required official fees for the segment
     rating_source: Source | None = None
     warning: tuple[str, Source] | None = None
+    warning_short: str | None = None  # e.g. "Tailand — Myanmaga olib ketish sxemasi"
 
     @property
     def licensed(self) -> bool:
@@ -221,6 +222,65 @@ def evaluate(c: Context, lang: str) -> list[Flag]:
         flags.append(Flag(code=rule.code, weight=rule.weight, text=text, source=localize(rule.source(c), lang)))
     order = {"red": 0, "high": 1, "medium": 2, "warning": 3}
     return sorted(flags, key=lambda f: order[f.weight])
+
+
+# risk.title is exactly the label of its level (contract: the title starts with it)
+LABELS = {
+    "red": {"uz": "Jiddiy xavf", "ru": "Серьёзный риск"},
+    "high": {"uz": "Yuqori xavf", "ru": "Высокий риск"},
+    "medium": {"uz": "Oʻrtacha xavf", "ru": "Средний риск"},
+    "green": {"uz": "Jiddiy belgi topilmadi", "ru": "Серьёзных признаков нет"},
+    "unknown": {"uz": "Aniqlanmadi", "ru": "Не определено"},
+}
+
+# A few words per flag for risk.summary. Facts only: no "the law bans it", no "fraudsters".
+SHORT = {
+    "not_in_registry": {"uz": "agentlik reestrda yoʻq", "ru": "агентства нет в реестре"},
+    "license_revoked": {"uz": "agentlik litsenziyasi bekor qilingan yoki toʻxtatilgan",
+                        "ru": "лицензия агентства отозвана или приостановлена"},
+    "personal_card": {"uz": "pul depozit va shartnomasiz shaxsiy kartaga soʻralmoqda",
+                      "ru": "деньги просят на личную карту без депозита и договора"},
+    "payment_outside_deposit": {"uz": "pul depozit va roʻyxatdan oʻtgan shartnomasiz soʻralmoqda",
+                                "ru": "деньги просят без депозита и зарегистрированного договора"},
+    "eps_paid_selection": {"uz": "EPS tanlovi uchun pul soʻralmoqda", "ru": "просят деньги за отбор по EPS"},
+    "sponsor_not_listed": {"uz": "homiy J-1 rasmiy roʻyxatida yoʻq", "ru": "спонсора нет в официальном списке J-1"},
+    "linked_to_revoked": {"uz": "litsenziyasi bekor qilingan agentlik bilan bogʻliq",
+                          "ru": "связь с агентством с отозванной лицензией"},
+    "price_above_official": {"uz": "summa rasmiy toʻlovlardan bir necha barobar koʻp",
+                             "ru": "сумма в разы больше официальных сборов"},
+    "payee_in_complaints": {"uz": "karta yoki raqam shikoyatlarda uchragan", "ru": "карта или номер есть в жалобах"},
+    "tourist_visa": {"uz": "ishga turistik viza bilan yuborilmoqda", "ru": "на работу отправляют по туристической визе"},
+    "no_contract": {"uz": "shartnoma ketishdan oldin berilmaydi", "ru": "договор не дают до отъезда"},
+    "low_rating": {"uz": "agentlik reytingi qoniqarsiz", "ru": "рейтинг агентства неудовлетворительный"},
+    "contract_not_registered": {"uz": "shartnoma haqida aytilmagan", "ru": "о договоре не сказано"},
+    "time_pressure": {"uz": "shoshiltirish bor", "ru": "есть давление сроками"},
+    "free_ticket": {"uz": "«bilet bepul» vaʼdasi", "ru": "обещают «бесплатный билет»"},
+}
+MISSING_NAME = {"uz": "agentlik nomi koʻrsatilmagan", "ru": "название агентства не указано"}
+
+
+def summary(flags: list[Flag], c: Context, lang: str) -> str:
+    """Two most serious signs, plus the country scheme: "Agentlik reestrda yoʻq, pul …, Tailand — …"."""
+    codes = [f.code for f in flags]
+    top = [f for f in flags if f.weight in ("red", "high")] or [f for f in flags if f.weight == "medium"]
+    parts: list[str] = []
+    for f in top:
+        if f.code == "payment_outside_deposit" and "personal_card" in codes:
+            continue  # the card phrase says it more precisely
+        if f.code == "not_in_registry" and f.weight == "high":
+            text = MISSING_NAME[lang]
+        else:
+            text = SHORT.get(f.code, {}).get(lang)
+        if text and text not in parts:
+            parts.append(text)
+        if len(parts) == 2:
+            break
+    if "trap_country" in codes and c.warning_short:
+        parts.append(c.warning_short)
+    if not parts:
+        return ""
+    out = ", ".join(parts)
+    return out[0].upper() + out[1:] + "."
 
 
 def verdict(flags: list[Flag], about_work_abroad: bool) -> str:

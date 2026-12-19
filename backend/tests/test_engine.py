@@ -31,6 +31,9 @@ def test_thailand_ad_is_red_with_sources(client, fake_llm):
                                      "payment_method": "personal_card"}
     body = post(client, THAILAND).json()
     assert body["risk"]["level"] == "red" and body["segment"] == "labor_agency"
+    assert body["risk"]["title"].startswith("Jiddiy xavf")
+    assert body["risk"]["summary"] == ("Agentlik reestrda yoʻq, pul depozit va shartnomasiz shaxsiy kartaga "
+                                       "soʻralmoqda, Tailand — Myanmaga olib ketish sxemasi.")
     codes = {f["code"] for f in body["flags"]}
     assert {"not_in_registry", "payment_outside_deposit", "personal_card", "tourist_visa", "trap_country"} <= codes
     assert body["extracted"]["cards"] == ["8600 **** **** 4417"]  # never unmasked
@@ -62,7 +65,7 @@ def test_licensed_agency_is_green_never_safe(client, fake_llm):
                                          "asks_payment_before_departure": False}
     body = post(client, LICENSED, lang="ru").json()
     assert body["risk"]["level"] == "green"
-    assert "безопас" not in body["risk"]["title"].lower()
+    assert "безопас" not in body["risk"]["title"].lower() and body["risk"]["title"] == "Серьёзных признаков нет"
     assert body["facts"][0]["key"] == "registry" and body["facts"][0]["status"] == "ok"
     assert all(a["id"] != body["facts"][0].get("id") for a in body["alternatives"])
     assert body["country"] == {"code": "PL", "name": "Польша"}
@@ -172,3 +175,11 @@ def test_law_source_follows_language(client, fake_llm):
                                      "payment_method": "personal_card"}
     body = post(client, THAILAND, lang="ru").json()
     assert body["law"]["source"]["url"] == rules.ZRU_501_RU and "ЗРУ-1095" in body["law"]["article"]
+
+
+def test_titles_start_with_level_label_and_no_ban_wording():
+    for level, label in rules.LABELS.items():
+        assert label["uz"] and label["ru"], level
+    for phrase in rules.SHORT.values():
+        joined = (phrase["uz"] + phrase["ru"]).lower()
+        assert "taqiq" not in joined and "запрещ" not in joined and "мошенни" not in joined
