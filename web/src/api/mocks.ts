@@ -153,18 +153,29 @@ export async function getCountry(iso2: string): Promise<CountryCard> {
 export async function checkPayee(body: PayeeCheckRequest): Promise<PayeeCheckResponse> {
   await latency();
   const digits = body.value.replace(/\D/g, '');
-  if (digits.length < 12) throw new ApiError('bad_request', "Karta raqami noto'g'ri", 400);
-  const masked = `${digits.slice(0, 4)} **** **** ${digits.slice(-4)}`;
-  // The Thailand demo card (…4417) is the one "seen" in other ads.
-  const seen = digits.endsWith('4417') ? 2 : 0;
+  const isCard = body.type === 'card';
+  if (isCard ? digits.length < 12 : digits.length < 9) {
+    throw new ApiError(
+      'bad_request',
+      isCard ? "Karta raqami noto'g'ri" : "Telefon raqami noto'g'ri",
+      400,
+    );
+  }
+  // Same masking style as the fixtures: "8600 **** **** 4417", "+998 90 *** ** 67".
+  const masked = isCard
+    ? `${digits.slice(0, 4)} **** **** ${digits.slice(-4)}`
+    : `+${digits.slice(0, -9)} ${digits.slice(-9, -7)} *** ** ${digits.slice(-2)}`;
+  // The Thailand demo card (…4417) and phone (…4567) are the ones seen in other ads.
+  const seen = digits.endsWith(isCard ? '4417' : '901234567') ? 2 : 0;
+  const what = isCard ? 'karta' : 'telefon';
   return {
     masked,
     seen_count: seen,
     risk_level: seen > 0 ? 'high' : 'unknown',
     text:
       seen > 0
-        ? `Bu karta raqami yana ${seen} ta e'londa uchragan`
-        : 'Bu karta raqami bazada uchramadi',
+        ? `Bu ${what} raqami yana ${seen} ta e'londa uchragan`
+        : `Bu ${what} raqami bazada uchramadi`,
   };
 }
 

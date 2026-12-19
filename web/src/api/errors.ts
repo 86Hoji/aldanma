@@ -1,10 +1,10 @@
 import type { ApiErrorBody, ErrorCode } from './types';
 
 /**
- * `network` is client-side only: the request never reached the API (offline, CORS, DNS).
+ * `network_error` is client-side only (named in the contract; the backend never sends it): the request never reached the API (offline, CORS, DNS).
  * Every other code comes from the contract.
  */
-export type ApiErrorCode = ErrorCode | 'network';
+export type ApiErrorCode = ErrorCode | 'network_error';
 
 const CONTRACT_CODES: readonly ErrorCode[] = [
   'bad_request',

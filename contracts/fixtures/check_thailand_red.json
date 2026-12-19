@@ -2,7 +2,10 @@
   "id": "chk_8f2a1c",
   "created_at": "2026-12-19T17:05:00+05:00",
   "segment": "labor_agency",
-  "country": { "code": "TH", "name": "Tailand" },
+  "country": {
+    "code": "TH",
+    "name": "Tailand"
+  },
   "risk": {
     "level": "red",
     "title": "Yuqori xavf: firibgarlik belgilari bor",
@@ -10,9 +13,16 @@
   },
   "extracted": {
     "agency_name": "Global Work Group",
-    "phones": ["+998901234567"],
-    "cards": ["8600 **** **** 4417"],
-    "amount": { "amount": 1500, "currency": "USD" },
+    "phones": [
+      "+998901234567"
+    ],
+    "cards": [
+      "8600 **** **** 4417"
+    ],
+    "amount": {
+      "amount": 1500,
+      "currency": "USD"
+    },
     "payment_method": "personal_card",
     "visa_type": "tourist",
     "sponsor": null
@@ -22,21 +32,20 @@
       "key": "registry",
       "status": "bad",
       "text": "Agentlik litsenziyalangan agentliklar reestrida topilmadi",
-      "source": { "title": "Reestr — migration.gov.uz", "url": "https://migration.gov.uz" },
+      "source": {
+        "title": "Reestr — migration.gov.uz",
+        "url": "https://migration.gov.uz"
+      },
       "as_of": "2026-12-18"
     },
     {
-      "key": "phone_links",
+      "key": "payee",
       "status": "bad",
-      "text": "E'londagi telefon raqami litsenziyasi qaytarib olingan agentlik bilan bog'langan",
-      "source": { "title": "Aldanma bog'lanishlar grafi", "url": "https://aldanma.uz/graph/ag_31" },
-      "as_of": "2026-12-18"
-    },
-    {
-      "key": "visa",
-      "status": "bad",
-      "text": "Turistik viza bilan ishlash Tailandda taqiqlangan — ish uchun ish vizasi va ruxsatnoma kerak",
-      "source": { "title": "Tailand Mehnat vazirligi", "url": "https://www.doe.go.th" },
+      "text": "Bu karta raqami yana 2 ta e'londa uchragan",
+      "source": {
+        "title": "Aldanma — e'lonlar bazasi",
+        "url": "/api/v1/datasets"
+      },
       "as_of": "2026-12-18"
     }
   ],
@@ -44,34 +53,77 @@
     "applies": true,
     "article": "ZRU-501, 13-modda",
     "text": "Xorijda ishga joylashtirish uchun fuqarodan pul olish taqiqlangan. To'lovni ish beruvchi qiladi.",
-    "source": { "title": "lex.uz", "url": "https://lex.uz" }
+    "source": {
+      "title": "lex.uz",
+      "url": "https://lex.uz"
+    }
   },
   "honest_price": {
     "text": "Ishga joylashtirish uchun — 0 so'm",
     "items": [
-      { "label": "Ishga joylashtirish", "amount": { "amount": 0, "currency": "UZS" }, "refundable": false }
+      {
+        "label": "Ishga joylashtirish",
+        "amount": {
+          "amount": 0,
+          "currency": "UZS"
+        },
+        "refundable": false
+      }
     ],
-    "asked": { "amount": 1500, "currency": "USD" },
-    "source": { "title": "ZRU-501", "url": "https://lex.uz" }
+    "asked": {
+      "amount": 1500,
+      "currency": "USD"
+    },
+    "source": {
+      "title": "ZRU-501",
+      "url": "https://lex.uz"
+    }
   },
   "flags": [
     {
       "code": "fee_for_placement",
       "weight": "red",
       "text": "Oldindan to'lov so'ralmoqda — qonun bo'yicha taqiqlangan",
-      "source": { "title": "ZRU-501, 13-modda", "url": "https://lex.uz" }
+      "source": {
+        "title": "ZRU-501, 13-modda",
+        "url": "https://lex.uz"
+      }
     },
     {
-      "code": "personal_card_payment",
+      "code": "not_in_registry",
+      "weight": "red",
+      "text": "Agentlik litsenziyalangan agentliklar reestrida yo'q",
+      "source": {
+        "title": "Reestr — migration.gov.uz",
+        "url": "https://migration.gov.uz"
+      }
+    },
+    {
+      "code": "personal_card",
       "weight": "red",
       "text": "Pul shaxsiy kartaga so'ralmoqda, agentlik hisob raqamiga emas",
       "source": null
     },
     {
-      "code": "tourist_visa_for_work",
+      "code": "linked_to_revoked",
+      "weight": "high",
+      "text": "Telefon raqami litsenziyasi qaytarib olingan agentlik bilan bog'langan",
+      "source": null
+    },
+    {
+      "code": "tourist_visa",
       "weight": "high",
       "text": "Ishga turistik viza bilan yuborish va'da qilinmoqda",
       "source": null
+    },
+    {
+      "code": "trap_country",
+      "weight": "high",
+      "text": "Tailand — Myanmadagi skam-markazlarga olib ketish yo'li",
+      "source": {
+        "title": "kun.uz",
+        "url": "https://kun.uz"
+      }
     },
     {
       "code": "free_ticket",
@@ -82,7 +134,10 @@
   ],
   "country_warning": {
     "text": "Tailanddagi \"ish\" e'lonlari orqali odamlarni Myanmadagi skam-markazlarga olib ketish holatlari bor",
-    "source": { "title": "kun.uz", "url": "https://kun.uz" }
+    "source": {
+      "title": "kun.uz",
+      "url": "https://kun.uz"
+    }
   },
   "alternatives": [
     {
@@ -102,23 +157,61 @@
       "url": "https://migration.gov.uz"
     }
   ],
-  "payee": { "seen_count": 2, "text": "Bu karta raqami yana 2 ta e'londa uchragan" },
+  "payee": {
+    "seen_count": 2,
+    "text": "Bu karta raqami yana 2 ta e'londa uchragan"
+  },
   "graph": {
     "is_demo": false,
     "nodes": [
-      { "id": "ad_8f2a1c", "type": "ad", "label": "Global Work Group e'loni", "status": null },
-      { "id": "ph_3", "type": "phone", "label": "+998 90 *** ** 67", "status": null },
-      { "id": "cd_9", "type": "card", "label": "8600 **** **** 4417", "status": null },
-      { "id": "ag_31", "type": "agency", "label": "Asia Star Recruitment", "status": "revoked" }
+      {
+        "id": "ad_8f2a1c",
+        "type": "ad",
+        "label": "Global Work Group e'loni",
+        "status": null
+      },
+      {
+        "id": "ph_3",
+        "type": "phone",
+        "label": "+998 90 *** ** 67",
+        "status": null
+      },
+      {
+        "id": "cd_9",
+        "type": "card",
+        "label": "8600 **** **** 4417",
+        "status": null
+      },
+      {
+        "id": "ag_31",
+        "type": "agency",
+        "label": "Asia Star Recruitment",
+        "status": "revoked"
+      }
     ],
     "edges": [
-      { "source": "ad_8f2a1c", "target": "ph_3", "type": "mentioned_in" },
-      { "source": "ad_8f2a1c", "target": "cd_9", "type": "mentioned_in" },
-      { "source": "ag_31", "target": "ph_3", "type": "same_phone" }
+      {
+        "source": "ad_8f2a1c",
+        "target": "ph_3",
+        "type": "mentioned_in"
+      },
+      {
+        "source": "ad_8f2a1c",
+        "target": "cd_9",
+        "type": "mentioned_in"
+      },
+      {
+        "source": "ag_31",
+        "target": "ph_3",
+        "type": "same_phone"
+      }
     ],
     "explanation": "E'londagi telefon raqami litsenziyasi qaytarib olingan \"Asia Star Recruitment\" agentligi raqami bilan bir xil."
   },
-  "help": { "hotline": "1282", "mrc_url": "https://migration.gov.uz" },
+  "help": {
+    "hotline": "1282",
+    "mrc_url": "https://migration.gov.uz"
+  },
   "data_as_of": "2026-12-18",
   "disclaimer": "Yashil = jiddiy firibgarlik belgilari topilmadi, \"xavfsiz\" degani emas."
 }

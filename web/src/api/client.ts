@@ -89,7 +89,7 @@ async function request<T>(
     response = await fetch(buildUrl(path, query), { method, headers, body, signal: opts.signal });
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') throw err;
-    throw new ApiError('network', err instanceof Error ? err.message : 'Network error');
+    throw new ApiError('network_error', err instanceof Error ? err.message : 'Network error');
   }
 
   const text = await response.text();

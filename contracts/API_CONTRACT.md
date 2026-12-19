@@ -1,6 +1,6 @@
 # Aldanma — API Contract (backend ↔ frontend)
 
-This file is the single agreement between Akmal (backend, bot, Mini App setup) and Hojiakbar (web, Mini App UI, integration). Both sides build against it in parallel. Any change to a field, endpoint or enum is made in this file first, in a PR both people approve.
+Lives in the repo as `contracts/API_CONTRACT.md` (fixtures in `contracts/fixtures/`). This file is the single agreement between Akmal (backend, bot, Mini App setup) and Hojiakbar (web, Mini App UI, integration). Both sides build against it in parallel. Any change to a field, endpoint or enum is made in this file first, in a PR both people approve.
 
 ## Product in one line
 Aldanma checks a job-abroad / Work and Travel ad (text, screenshot, link) against open data and the law, returns a risk verdict with reasons and a legal alternative, and stays with the person after departure (country card, "I need help" button, family shield).
@@ -13,7 +13,7 @@ Aldanma checks a job-abroad / Work and Travel ad (text, screenshot, link) agains
 ## General rules
 - Base URL: `/api/v1`. Frontend reads it from `VITE_API_URL`.
 - JSON, `snake_case`, dates in ISO 8601 (`2026-12-19`), money as `{ "amount": 1500, "currency": "USD" }`.
-- Language: every request may send `lang` = `uz` (Latin, default) or `ru`. All human-readable text in responses comes already in that language. The frontend never builds verdict text itself.
+- Language: every request may send `lang` = `uz` (Latin, default) or `ru` — as a query parameter `?lang=` on GET and JSON requests, as a form field on `POST /check`. All human-readable text in responses comes already in that language. The frontend never builds verdict text itself.
 - Risk colours are chosen by the frontend from `risk.level`. The backend never sends colours.
 - Source of truth for shapes: the backend's Pydantic models. FastAPI exposes `/openapi.json`; the frontend generates TypeScript types from it (`openapi-typescript`). Fixtures in `contracts/fixtures/` must validate against these models (a backend test checks this).
 - CORS: allow the web origin and the Mini App origin.
@@ -21,7 +21,7 @@ Aldanma checks a job-abroad / Work and Travel ad (text, screenshot, link) agains
 ```json
 { "error": { "code": "unsupported_input", "message": "Human readable text in lang" } }
 ```
-Codes: `bad_request`, `unsupported_input`, `ocr_failed`, `llm_failed`, `not_found`, `unauthorized`, `rate_limited`, `internal`.
+Codes: `bad_request`, `unsupported_input`, `ocr_failed`, `llm_failed`, `not_found`, `unauthorized`, `rate_limited`, `internal`. (The frontend also has a client-only `network_error` for requests that never reach the server; the backend never sends it.)
 
 ## Auth
 - `POST /check`, `GET /agencies*`, `GET /graph*`, `GET /countries/*`, `GET /stats`, `GET /datasets*`, `GET /meta` — public, no auth.
@@ -37,7 +37,16 @@ agency.status: active | suspended | revoked | not_found
 graph node.type: agency | phone | card | address | director | ad
 graph edge.type: same_director | same_phone | same_address | same_card | mentioned_in
 source (client): bot | web | miniapp
+alternative.type: agency | program | sponsor
+payee.type:     card | phone
+payment_method: personal_card | company_account | cash | crypto | unknown
+visa_type:      work | tourist | student | j1 | e9 | unknown
+meta.llm / meta.ocr: ok | degraded | down
 ```
+Open strings (not strict enums; known values listed so both sides use the same spelling):
+- `rating`: official wording from the quarterly rating, e.g. `a'lo`, `yaxshi`, `qoniqarli`, `qoniqarsiz`
+- `fact.key`: `registry`, `license`, `rating`, `company_age`, `sponsor_list`, `payee`
+- `flag.code`: `fee_for_placement`, `not_in_registry`, `license_revoked`, `eps_paid_selection`, `sponsor_not_listed`, `linked_to_revoked`, `price_above_official`, `payee_in_complaints`, `tourist_visa`, `no_contract`, `low_rating`, `young_company`, `time_pressure`, `free_ticket`, `personal_card`, `trap_country`
 
 ## Endpoints
 
@@ -116,7 +125,10 @@ Response `200` — `CheckResult`:
 ```
 Rules the frontend relies on:
 - `facts`, `flags`, `alternatives` are arrays, can be empty, never null.
-- `country`, `country_warning`, `graph`, `payee`, `sponsor`, `amount` can be null.
+- Can be null: `country`, `country_warning`, `graph`, `payee`, `law`, `honest_price`, and inside `extracted`: `agency_name`, `amount`, `payment_method`, `visa_type`, `sponsor`; `honest_price.asked`.
+- `law` is null when the law does not apply (e.g. Work and Travel). When `law` is present, `applies` is always `true`.
+- When `risk.level = unknown`, `law` and `honest_price` are null.
+- `extracted.sponsor` is a string (sponsor name as written in the ad).
 - `cards` are always masked by the backend. Director names are never returned anywhere.
 - `risk.level = unknown` when the text is not about work/travel abroad — then `risk.summary` explains that.
 
@@ -133,7 +145,7 @@ Fuzzy search (Latin/Cyrillic, MChJ/OOO/ООО ignored).
 ```
 
 ### GET /agencies/{id}
-One agency + `revocations: [{ "date": "...", "reason": "...", "source": {...} }]`.
+One agency (same fields as search, without `match_score`) + `revocations: [{ "date": "...", "reason": "...", "source": {...} }]`.
 
 ### GET /graph/{agency_id} and GET /graph/demo
 ```json
@@ -166,6 +178,7 @@ If `is_demo` is true, the UI must show the label "Demonstratsion misol".
   "warnings": []
 }
 ```
+`rules` and `warnings` are `string[]`.
 
 ### POST /payee/check
 ```json
@@ -176,6 +189,7 @@ If `is_demo` is true, the UI must show the label "Demonstratsion misol".
 ### Trips (auth)
 - `POST /trips` — `{ "country_code": "PL", "segment": "labor_agency", "check_id": "chk_...", "visa_expires_on": "2027-03-01", "contract_ends_on": "2027-06-01" }` → `Trip`
 - `GET /trips/me` → `[Trip]`
+- `check_id` is optional.
 - `Trip` = `{ "id", "country_code", "segment", "check_id", "visa_expires_on", "contract_ends_on", "status": "planned|abroad|returned" }`
 
 ### Family shield (auth)
@@ -201,10 +215,13 @@ Numbers are real counts from the DB, never hardcoded.
     "formats": ["json","csv"], "url": "/api/v1/datasets/agencies" }
 ]
 ```
-Datasets: `agencies` (without director names), `revocations`, `ratings`, `consulates`, `honest_prices`, `j1_sponsors`.
+`url` is relative to the API host. Datasets: `agencies` (without director names), `revocations`, `ratings`, `consulates`, `honest_prices`, `j1_sponsors`.
 
 ### GET /meta
 `{ "version": "0.1.0", "data_as_of": "2026-12-18", "llm": "ok", "ocr": "ok" }` — the frontend shows "data as of" from here.
+
+### OpenAPI
+FastAPI serves the schema at the server root: `/openapi.json` (not under `/api/v1`).
 
 ## Fixtures (commit these first)
 `contracts/fixtures/`:
@@ -212,7 +229,7 @@ Datasets: `agencies` (without director names), `revocations`, `ratings`, `consul
 - `check_wat_usa_red.json` — demo step 2 (sponsor not in State Dept list, honest price ≈ $470)
 - `check_licensed_green.json` — demo step 3
 - `help_poland.json` — demo step 4 (`POST /help` response)
-- `graph_demo.json`, `country_PL.json`, `stats.json`, `agencies_search.json`, `datasets.json`
+- `graph_demo.json`, `country_PL.json`, `stats.json`, `agencies_search.json`, `datasets.json`, `meta.json`
 
 The frontend runs on these with `VITE_USE_MOCKS=true` until the real endpoints are live. When the backend is up, the same screens must work with mocks off without UI changes.
 

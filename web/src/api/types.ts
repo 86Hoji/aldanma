@@ -39,11 +39,48 @@ export type ErrorCode =
   | 'rate_limited'
   | 'internal';
 
-/** Only the two values shown in the contract examples. */
-export type AlternativeType = 'agency' | 'program';
+export type AlternativeType = 'agency' | 'program' | 'sponsor';
 
-/** Only the value shown in the contract example. */
-export type PayeeType = 'card';
+export type PayeeType = 'card' | 'phone';
+
+export type PaymentMethod = 'personal_card' | 'company_account' | 'cash' | 'crypto' | 'unknown';
+
+export type VisaType = 'work' | 'tourist' | 'student' | 'j1' | 'e9' | 'unknown';
+
+/** meta.llm / meta.ocr */
+export type ServiceStatus = 'ok' | 'degraded' | 'down';
+
+// ---------- Open strings ----------
+// Not strict enums: the backend may send other values. The known values are listed so
+// both sides use the same spelling; `(string & {})` keeps autocomplete without rejecting others.
+
+type OpenString<Known extends string> = Known | (string & {});
+
+/** Official wording from the quarterly rating. */
+export type Rating = OpenString<"a'lo" | 'yaxshi' | 'qoniqarli' | 'qoniqarsiz'>;
+
+export type FactKey = OpenString<
+  'registry' | 'license' | 'rating' | 'company_age' | 'sponsor_list' | 'payee'
+>;
+
+export type FlagCode = OpenString<
+  | 'fee_for_placement'
+  | 'not_in_registry'
+  | 'license_revoked'
+  | 'eps_paid_selection'
+  | 'sponsor_not_listed'
+  | 'linked_to_revoked'
+  | 'price_above_official'
+  | 'payee_in_complaints'
+  | 'tourist_visa'
+  | 'no_contract'
+  | 'low_rating'
+  | 'young_company'
+  | 'time_pressure'
+  | 'free_ticket'
+  | 'personal_card'
+  | 'trap_country'
+>;
 
 export type DatasetName =
   'agencies' | 'revocations' | 'ratings' | 'consulates' | 'honest_prices' | 'j1_sponsors';
@@ -105,21 +142,23 @@ export interface Extracted {
   /** Always masked by the backend. */
   cards: string[];
   amount: Money | null;
-  payment_method: string | null;
-  visa_type: string | null;
+  payment_method: PaymentMethod | null;
+  visa_type: VisaType | null;
+  /** Sponsor name as written in the ad. */
   sponsor: string | null;
 }
 
 export interface Fact {
-  key: string;
+  key: FactKey;
   status: FactStatus;
   text: string;
   source: Source;
   as_of: IsoDate;
 }
 
+/** CheckResult.law is null when the law does not apply; when present, applies is always true. */
 export interface Law {
-  applies: boolean;
+  applies: true;
   article: string;
   text: string;
   source: Source;
@@ -139,7 +178,7 @@ export interface HonestPrice {
 }
 
 export interface Flag {
-  code: string;
+  code: FlagCode;
   weight: FlagWeight;
   text: string;
   source: Source | null;
@@ -154,7 +193,7 @@ export interface Alternative {
   type: AlternativeType;
   id: string | null;
   name: string;
-  rating: string | null;
+  rating: Rating | null;
   phone: string | null;
   url: string | null;
 }
@@ -177,8 +216,10 @@ export interface CheckResult {
   risk: Risk;
   extracted: Extracted;
   facts: Fact[];
-  law: Law;
-  honest_price: HonestPrice;
+  /** Null when the law does not apply (e.g. Work and Travel) and when risk.level is unknown. */
+  law: Law | null;
+  /** Null when risk.level is unknown. */
+  honest_price: HonestPrice | null;
   flags: Flag[];
   country_warning: CountryWarning | null;
   alternatives: Alternative[];
@@ -196,7 +237,7 @@ export interface AgencyBase {
   name: string;
   license_no: string;
   status: AgencyStatus;
-  rating: string | null;
+  rating: Rating | null;
   address: string;
   phone: string;
   /** ISO 3166-1 alpha-2 codes. */
@@ -214,7 +255,7 @@ export interface Revocation {
   source: Source;
 }
 
-/** GET /agencies/{id} */
+/** GET /agencies/{id}: same fields as search, without match_score. */
 export interface Agency extends AgencyBase {
   revocations: Revocation[];
 }
@@ -291,7 +332,7 @@ export interface PayeeCheckResponse {
 export interface TripCreateRequest {
   country_code: string;
   segment: Segment;
-  check_id: string;
+  check_id?: string;
   visa_expires_on: IsoDate;
   contract_ends_on: IsoDate;
 }
@@ -300,7 +341,8 @@ export interface Trip {
   id: string;
   country_code: string;
   segment: Segment;
-  check_id: string;
+  /** Optional on create, so it may be absent or null on the trip. */
+  check_id?: string | null;
   visa_expires_on: IsoDate;
   contract_ends_on: IsoDate;
   status: TripStatus;
@@ -362,12 +404,13 @@ export interface Dataset {
   rows: number;
   updated_at: IsoDate;
   formats: DatasetFormat[];
+  /** Relative to the API host, e.g. "/api/v1/datasets/agencies". */
   url: string;
 }
 
 export interface Meta {
   version: string;
   data_as_of: IsoDate;
-  llm: string;
-  ocr: string;
+  llm: ServiceStatus;
+  ocr: ServiceStatus;
 }

@@ -2,7 +2,10 @@
   "id": "chk_3b7e90",
   "created_at": "2026-12-19T17:12:00+05:00",
   "segment": "wat_usa",
-  "country": { "code": "US", "name": "AQSH" },
+  "country": {
+    "code": "US",
+    "name": "AQSH"
+  },
   "risk": {
     "level": "red",
     "title": "Yuqori xavf: homiy rasmiy ro'yxatda yo'q",
@@ -10,69 +13,107 @@
   },
   "extracted": {
     "agency_name": "Ameri Dream Travel",
-    "phones": ["+998935551203"],
-    "cards": ["9860 **** **** 2210"],
-    "amount": { "amount": 1500, "currency": "USD" },
+    "phones": [
+      "+998935551203"
+    ],
+    "cards": [
+      "9860 **** **** 2210"
+    ],
+    "amount": {
+      "amount": 1500,
+      "currency": "USD"
+    },
     "payment_method": "personal_card",
     "visa_type": "j1",
     "sponsor": "Global Exchange Partners Inc."
   },
   "facts": [
     {
-      "key": "j1_sponsor",
+      "key": "sponsor_list",
       "status": "bad",
       "text": "\"Global Exchange Partners Inc.\" J-1 Summer Work Travel homiylari ro'yxatida topilmadi",
-      "source": { "title": "J-1 Visa — U.S. Department of State", "url": "https://j1visa.state.gov/participants/how-to-apply/sponsor-search/" },
+      "source": {
+        "title": "J-1 Visa — U.S. Department of State",
+        "url": "https://j1visa.state.gov/participants/how-to-apply/sponsor-search/"
+      },
       "as_of": "2026-12-18"
     },
     {
       "key": "registry",
       "status": "missing",
       "text": "Vositachi kompaniya reestrda topilmadi",
-      "source": { "title": "Reestr — migration.gov.uz", "url": "https://migration.gov.uz" },
+      "source": {
+        "title": "Reestr — migration.gov.uz",
+        "url": "https://migration.gov.uz"
+      },
       "as_of": "2026-12-18"
     }
   ],
-  "law": {
-    "applies": false,
-    "article": "22 CFR 62.32",
-    "text": "Work and Travel — talabalar almashinuv dasturi. Ishtirokchini faqat Davlat departamenti tasdiqlagan homiy qabul qila oladi.",
-    "source": { "title": "eCFR", "url": "https://www.ecfr.gov/current/title-22/chapter-I/subchapter-A/part-62" }
-  },
+  "law": null,
   "honest_price": {
     "text": "Rasmiy majburiy to'lovlar — taxminan $470, shundan $250 qaytariladi",
     "items": [
-      { "label": "Viza yig'imi (J-1)", "amount": { "amount": 185, "currency": "USD" }, "refundable": false },
-      { "label": "SEVIS to'lovi", "amount": { "amount": 35, "currency": "USD" }, "refundable": false },
-      { "label": "Visa Integrity Fee", "amount": { "amount": 250, "currency": "USD" }, "refundable": true }
+      {
+        "label": "Viza yig'imi (J-1)",
+        "amount": {
+          "amount": 185,
+          "currency": "USD"
+        },
+        "refundable": false
+      },
+      {
+        "label": "SEVIS to'lovi",
+        "amount": {
+          "amount": 35,
+          "currency": "USD"
+        },
+        "refundable": false
+      },
+      {
+        "label": "Visa Integrity Fee",
+        "amount": {
+          "amount": 250,
+          "currency": "USD"
+        },
+        "refundable": true
+      }
     ],
-    "asked": { "amount": 1500, "currency": "USD" },
-    "source": { "title": "U.S. Embassy Tashkent", "url": "https://uz.usembassy.gov" }
+    "asked": {
+      "amount": 1500,
+      "currency": "USD"
+    },
+    "source": {
+      "title": "U.S. Embassy Tashkent",
+      "url": "https://uz.usembassy.gov"
+    }
   },
   "flags": [
     {
-      "code": "sponsor_not_designated",
+      "code": "sponsor_not_listed",
       "weight": "red",
       "text": "Homiy J-1 rasmiy ro'yxatida yo'q",
-      "source": { "title": "J-1 Visa — U.S. Department of State", "url": "https://j1visa.state.gov/participants/how-to-apply/sponsor-search/" }
+      "source": {
+        "title": "J-1 Visa — U.S. Department of State",
+        "url": "https://j1visa.state.gov/participants/how-to-apply/sponsor-search/"
+      }
+    },
+    {
+      "code": "personal_card",
+      "weight": "red",
+      "text": "Pul shaxsiy kartaga so'ralmoqda",
+      "source": null
     },
     {
       "code": "price_above_official",
       "weight": "high",
       "text": "So'ralgan summa rasmiy to'lovlardan ancha yuqori",
       "source": null
-    },
-    {
-      "code": "guaranteed_visa",
-      "weight": "medium",
-      "text": "\"Viza 100% kafolatlangan\" — vizani faqat konsul beradi",
-      "source": null
     }
   ],
   "country_warning": null,
   "alternatives": [
     {
-      "type": "program",
+      "type": "sponsor",
       "id": null,
       "name": "CIEE — rasmiy J-1 homiy",
       "rating": null,
@@ -80,7 +121,7 @@
       "url": "https://www.ciee.org"
     },
     {
-      "type": "program",
+      "type": "sponsor",
       "id": null,
       "name": "InterExchange — rasmiy J-1 homiy",
       "rating": null,
@@ -98,7 +139,10 @@
   ],
   "payee": null,
   "graph": null,
-  "help": { "hotline": "1282", "mrc_url": "https://migration.gov.uz" },
+  "help": {
+    "hotline": "1282",
+    "mrc_url": "https://migration.gov.uz"
+  },
   "data_as_of": "2026-12-18",
   "disclaimer": "Yashil = jiddiy firibgarlik belgilari topilmadi, \"xavfsiz\" degani emas."
 }

@@ -51,7 +51,7 @@
     "unauthorized": "Kirish uchun ilovani Telegram orqali oching.",
     "rate_limited": "So'rovlar juda ko'p. Bir daqiqadan so'ng qayta urinib ko'ring.",
     "internal": "Serverda xatolik. Birozdan so'ng qayta urinib ko'ring.",
-    "network": "Internet aloqasi yo'q yoki server javob bermayapti."
+    "network_error": "Internet aloqasi yo'q yoki server javob bermayapti."
   },
   "empty": { "title": "Hozircha hech narsa yo'q" },
   "dataAsOf": "Ma'lumotlar holati: {{date}}",
