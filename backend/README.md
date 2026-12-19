@@ -95,6 +95,10 @@ else green ("no serious signs found", never "safe").
 - Bot: `X-Internal-Token: <INTERNAL_TOKEN>` plus `telegram_user_id` in the JSON body
   (on `GET /trips/me` and `GET /family/me`: as a `?telegram_user_id=` query parameter).
 
+## Deploy
+
+One server with Docker Compose (API + bot + web behind Caddy with automatic HTTPS): see [`deploy/README.md`](deploy/README.md).
+
 ## Bot-only endpoints
 
 Not in the public contract and hidden from `/openapi.json`; need `X-Internal-Token`.

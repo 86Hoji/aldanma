@@ -6,7 +6,7 @@ import logging
 from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
-from aiogram.types import BotCommand
+from aiogram.types import BotCommand, MenuButtonDefault, MenuButtonWebApp, WebAppInfo
 
 from aldanma_bot.config import get_settings
 from aldanma_bot.handlers import build_router
@@ -35,6 +35,12 @@ async def setup_profile(bot: Bot) -> None:
         cmds = [BotCommand(command=c, description=d) for c, d in items]
         await bot.set_my_commands(cmds, language_code=None if lang == "uz" else lang)
         await bot.set_my_description(DESCRIPTION[lang], language_code=None if lang == "uz" else lang)
+    # the Mini App opens from the menu button next to the input field (needs an https URL)
+    url = get_settings().miniapp_url
+    if url.startswith("https://"):
+        await bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text="Aldanma", web_app=WebAppInfo(url=url)))
+    else:
+        await bot.set_chat_menu_button(menu_button=MenuButtonDefault())
 
 
 async def main() -> None:
