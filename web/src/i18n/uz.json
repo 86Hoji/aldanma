@@ -407,5 +407,49 @@
       "same_card": "bir xil karta",
       "mentioned_in": "eʼlonda"
     }
+  },
+  "dataPage": {
+    "lede": "Migratsiya agentligi reestri, reyting, qaytarib olingan litsenziyalar, J-1 homiylari va konsulliklar — bitta mashina oʻqiy oladigan datasetda. Bepul, ochiq API bilan.",
+    "stats": {
+      "agencies": "Reestrdagi agentliklar",
+      "revoked": "Qaytarib olingan litsenziyalar",
+      "datasets": "Ochiq datasetlar",
+      "checked": "Tekshirilgan eʼlonlar"
+    },
+    "registry": {
+      "title": "Agentlikni reestrdan qidiring",
+      "text": "Nomini lotin yoki kirill yozuvida kiriting — MChJ, OOO kabi qoʻshimchalar shart emas.",
+      "placeholder": "Masalan: Turon World",
+      "none": "Bu nom bilan agentlik topilmadi.",
+      "license": "Litsenziya",
+      "rating": "Reyting",
+      "links": "Bogʻlanishlar",
+      "privacy": "Direktorlarning ismi saqlanmaydi va koʻrsatilmaydi."
+    },
+    "datasets": {
+      "title": "Datasetlar",
+      "text": "Har bir qatorda manba va sana bor. JSON yoki CSV koʻrinishida yuklab oling."
+    },
+    "api": {
+      "title": "Ochiq API",
+      "text": "Bot, sayt va Mini App bir xil API bilan ishlaydi. Undan istalgan xizmat foydalanishi mumkin.",
+      "docs": "API hujjatlari",
+      "free": "Kalit talab qilinmaydi. Shaxsiy maʼlumotlar API orqali berilmaydi.",
+      "endpoints": {
+        "check": "Eʼlonni tekshirish: matn, skrinshot yoki havola",
+        "agencies": "Reestr boʻyicha qidiruv",
+        "graph": "Agentlik bogʻlanishlari",
+        "countries": "Davlat kartasi: elchixona, qoidalar",
+        "datasets": "Datasetni yuklab olish",
+        "stats": "Umumiy raqamlar"
+      }
+    },
+    "sources": {
+      "title": "Manbalar",
+      "registry": "Migratsiya agentligi — xususiy bandlik agentliklari reestri",
+      "law": "lex.uz — Xususiy bandlik agentliklari toʻgʻrisidagi qonun",
+      "j1": "AQSh Davlat departamenti — J-1 homiylari roʻyxati",
+      "mfa": "Tashqi ishlar vazirligi — elchixonalar va konsulliklar"
+    }
   }
 }
