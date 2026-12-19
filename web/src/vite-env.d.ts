@@ -14,7 +14,13 @@ interface Window {
   Telegram?: {
     WebApp?: {
       initData?: string;
+      initDataUnsafe?: { user?: { first_name?: string }; start_param?: string };
       ready?: () => void;
+      expand?: () => void;
+      setHeaderColor?: (color: string) => void;
+      setBackgroundColor?: (color: string) => void;
+      openTelegramLink?: (url: string) => void;
+      HapticFeedback?: { notificationOccurred?: (type: 'error' | 'success' | 'warning') => void };
     };
   };
 }

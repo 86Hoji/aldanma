@@ -451,5 +451,73 @@
       "j1": "AQSh Davlat departamenti — J-1 homiylari roʻyxati",
       "mfa": "Tashqi ishlar vazirligi — elchixonalar va konsulliklar"
     }
+  },
+  "tma": {
+    "hello": "Salom, {{name}}!",
+    "helloAnon": "Salom!",
+    "outside": "Bu boʻlim Telegram ichida ishlaydi: safar, oila va yordam tugmasi sizning akkauntingizga bogʻlangan.",
+    "openBot": "Botni ochish",
+    "hotline": "Ishonch telefoni",
+    "tabs": {
+      "trip": "Safar",
+      "help": "Yordam",
+      "family": "Oila"
+    },
+    "trip": {
+      "newTitle": "Safaringizni qoʻshing",
+      "newText": "Davlat va sanalarni kiriting — elchixona kontaktlari, qoidalar va eslatmalar shu yerda boʻladi.",
+      "country": "Davlat",
+      "segment": "Yoʻnalish",
+      "visa": "Viza tugaydi",
+      "contract": "Shartnoma tugaydi",
+      "save": "Safarni saqlash",
+      "abroad": "Siz xorijdasiz",
+      "daysLeft": "{{count}} kun qoldi",
+      "reminders": "30, 7 va 1 kun oldin eslatamiz",
+      "contacts": "Kimga murojaat qilish",
+      "rules": "Bu davlatda yodda tuting"
+    },
+    "help": {
+      "title": "Yordam kerakmi?",
+      "text": "Tugmani bosing — bogʻlangan oilangiz darhol xabar oladi, sizga esa elchixona kontaktlari va birinchi qadamlar chiqadi.",
+      "location": "Joylashuvimni ham yuborish",
+      "button": "Menga yordam kerak",
+      "confirm": "Ha, oilamga xabar yuborish",
+      "cancel": "Bekor qilish",
+      "sent": "Xabar {{count}} ta yaqiningizga yuborildi",
+      "sentNoFamily": "Soʻrov qabul qilindi. Oilangiz hali bogʻlanmagan — «Oila» boʻlimidan qoʻshing."
+    },
+    "family": {
+      "title": "Oila qalqoni",
+      "text": "Yaqinlaringizni bogʻlang: tekshiruv natijasi va yordam soʻrovi ularga ham boradi.",
+      "empty": "Hali hech kim bogʻlanmagan.",
+      "invite": "Taklif havolasini olish",
+      "linkReady": "Havolani onangiz yoki akangizga yuboring — ular botni ochishi bilan bogʻlanasiz.",
+      "share": "Telegram orqali yuborish",
+      "shareText": "Aldanma: safarim haqida xabar olib turish uchun bosing",
+      "sentTo": "Natija {{count}} ta yaqiningizga yuborildi"
+    },
+    "segments": {
+      "labor_agency": "Agentlik orqali mehnat migratsiyasi",
+      "korea_eps": "Koreya, EPS",
+      "wat_usa": "Work and Travel, AQSh",
+      "wat_europe": "Work and Travel, Yevropa"
+    },
+    "countries": {
+      "PL": "Polsha",
+      "DE": "Germaniya",
+      "KR": "Janubiy Koreya",
+      "RU": "Rossiya",
+      "TR": "Turkiya",
+      "AE": "BAA",
+      "GB": "Buyuk Britaniya",
+      "LV": "Latviya",
+      "LT": "Litva",
+      "BG": "Bolgariya",
+      "SK": "Slovakiya",
+      "HR": "Xorvatiya",
+      "JP": "Yaponiya",
+      "US": "AQSh"
+    }
   }
 }
