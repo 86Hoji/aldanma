@@ -26,11 +26,11 @@
     "notFound": "Sahifa topilmadi"
   },
   "risk": {
-    "red": "Yuqori xavf",
-    "high": "Xavfli",
-    "medium": "Ehtiyot boʻling",
-    "green": "Jiddiy belgilar topilmadi",
-    "unknown": "Aniqlab boʻlmadi"
+    "red": "Jiddiy xavf",
+    "high": "Yuqori xavf",
+    "medium": "Oʻrtacha xavf",
+    "green": "Jiddiy belgi topilmadi",
+    "unknown": "Aniqlanmadi"
   },
   "flag": {
     "red": "Jiddiy",
@@ -60,7 +60,9 @@
     "unauthorized": "Kirish uchun ilovani Telegram orqali oching.",
     "rate_limited": "Soʻrovlar juda koʻp. Bir daqiqadan soʻng qayta urinib koʻring.",
     "internal": "Serverda xatolik. Birozdan soʻng qayta urinib koʻring.",
-    "network_error": "Internet aloqasi yoʻq yoki server javob bermayapti."
+    "network_error": "Internet aloqasi yoʻq yoki server javob bermayapti.",
+    "section": "Bu boʻlimni koʻrsatib boʻlmadi. Sahifani yangilab koʻring.",
+    "reload": "Sahifani yangilash"
   },
   "empty": { "title": "Hozircha hech narsa yoʻq" },
   "dataAsOf": "Maʼlumotlar holati: {{date}}",
@@ -69,7 +71,7 @@
   "landing": {
     "hero": {
       "eyebrow": "Xorijda ish va Work and Travel eʼlonlari tekshiruvi",
-      "title": "Biz “ketmang” demaymiz. Xavfsiz ketishni — <em>va uyga qaytishni</em> koʻrsatamiz.",
+      "title": "Biz “ketmang” demaymiz. Xavfsiz ketishni\u00a0— <em>va uyga qaytishni</em> koʻrsatamiz.",
       "lede": "Eʼlonni yuboring — soniyalar ichida agentlikni litsenziyalar reestri bilan, soʻralgan pulni esa qonun va halol narx bilan solishtiramiz. Bepul, saytda va Telegramʼda.",
       "trust": ["ZRU-501, 13-modda", "migration.gov.uz reestri", "Ishonch telefoni 1282"],
       "trustLabel": "Tekshiruv nimaga tayanadi"
@@ -222,8 +224,8 @@
           "dest": "Yevropa",
           "destCode": "EU",
           "route": "Migratsiya agentligi yoki reestrdagi litsenziyali agentlik orqali",
-          "price": "0 soʻm",
-          "priceNote": "ishga joylashtirish uchun · viza yigʻimi alohida",
+          "priceTerms": "Shartnoma boʻyicha dastur xarajatlari",
+          "priceNote": "viza yigʻimi alohida",
           "flags": [
             "Turistik viza bilan ish",
             "Talaba boʻlmasangiz ham “talabalar dasturi”",

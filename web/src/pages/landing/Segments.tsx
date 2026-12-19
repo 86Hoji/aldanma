@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { reveal, spring, staggerChildren } from '@/styles/motion';
+import { reveal, spring, staggerChildren, viewportOnce } from '@/styles/motion';
 import './boardingPass.css';
 
 interface SegmentCopy {
@@ -14,7 +14,10 @@ interface SegmentCopy {
   dest: string;
   destCode: string;
   route: string;
-  price: string;
+  /** A figure, shown large. */
+  price?: string;
+  /** Instead of a figure, when the honest cost isn't one number (set by the program contract). */
+  priceTerms?: string;
   priceNote: string;
   flags: string[];
 }
@@ -107,7 +110,15 @@ function BoardingPass({ item }: { item: SegmentCopy }) {
         <div className="pass-stub flex shrink-0 items-center justify-between gap-4 border-t border-dashed border-white/20 px-6 py-5 sm:flex-col sm:items-start sm:border-t-0 sm:border-l sm:py-7">
           <div>
             <p className="eyebrow text-[0.6875rem] text-ink-muted">{t('landing.segments.price')}</p>
-            <p className="figures mt-2 text-3xl leading-none font-medium text-gold">{item.price}</p>
+            {item.priceTerms ? (
+              <p className="mt-2 max-w-[12rem] text-base leading-snug font-semibold text-gold">
+                {item.priceTerms}
+              </p>
+            ) : (
+              <p className="figures mt-2 text-3xl leading-none font-medium text-gold">
+                {item.price}
+              </p>
+            )}
             <p className="mt-2 max-w-[11rem] text-xs leading-snug text-ink-muted">
               {item.priceNote}
             </p>
@@ -151,7 +162,7 @@ export default function Segments() {
           variants={staggerChildren(0.1)}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={viewportOnce}
         >
           {items.map((item) => (
             <BoardingPass key={item.code} item={item} />

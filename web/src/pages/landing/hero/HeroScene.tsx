@@ -22,7 +22,7 @@ import { ease, spring } from '@/styles/motion';
 /**
  * The hero demo, looping calmly:
  *   ad → scan (a line reads the ad, findings get marked) → split (the ad becomes four verdict
- *   cards) → verdict (the departures board lights up "Yuqori xavf") → ad …
+ *   cards) → verdict (the departures board lights up "Jiddiy xavf") → ad …
  * Content mirrors contracts/fixtures/check_thailand_red.json.
  * Pauses off-screen, in background tabs and on request; reduced motion shows the verdict only.
  */

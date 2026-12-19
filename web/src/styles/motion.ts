@@ -42,5 +42,9 @@ export const staggerChildren = (stagger = 0.08, delayChildren = 0): Variants => 
   visible: { transition: { staggerChildren: stagger, delayChildren } },
 });
 
-/** Shared viewport options for reveal-once. */
-export const viewportOnce = { once: true, amount: 0.25 } as const;
+/**
+ * Shared viewport options for reveal-once: fires as soon as the element's top passes the
+ * lower tenth of the screen. Margin-based rather than a share of the element, so a block
+ * taller than the screen (common once a phone stacks a section) still reveals.
+ */
+export const viewportOnce = { once: true, margin: '0px 0px -10% 0px' } as const;
