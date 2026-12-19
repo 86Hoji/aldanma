@@ -1,0 +1,521 @@
+{
+  "app": {
+    "name": "Aldanma"
+  },
+  "nav": {
+    "home": "Home",
+    "check": "Check",
+    "graph": "Links",
+    "data": "Open data",
+    "api": "API",
+    "menu": "Menu",
+    "close": "Close menu",
+    "primary": "Main menu"
+  },
+  "cta": {
+    "check": "Check an ad",
+    "bot": "Open the bot"
+  },
+  "a11y": {
+    "skip": "Skip to content"
+  },
+  "lang": {
+    "uz": "Oʻzbekcha",
+    "ru": "Русский",
+    "en": "English",
+    "switch": "Language"
+  },
+  "pages": {
+    "landing": "Aldanma — check a job-abroad ad",
+    "check": "Check an ad",
+    "result": "Check result",
+    "graph": "Link graph",
+    "data": "Open data and API",
+    "tma": "Aldanma Mini App",
+    "notFound": "Page not found"
+  },
+  "risk": {
+    "red": "Serious risk",
+    "high": "High risk",
+    "medium": "Medium risk",
+    "green": "No serious signs",
+    "unknown": "Not determined"
+  },
+  "flag": {
+    "red": "Serious",
+    "high": "Dangerous",
+    "medium": "Medium",
+    "warning": "Warning"
+  },
+  "fact": {
+    "ok": "Confirmed",
+    "bad": "Problem",
+    "missing": "Not found",
+    "unknown": "Unknown"
+  },
+  "loading": {
+    "default": "Loading…",
+    "checking": "Checking…",
+    "steps": [
+      "Reading the ad",
+      "Checking the registry",
+      "Comparing with the law",
+      "Looking for links"
+    ]
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "retry": "Try again",
+    "bad_request": "Invalid request. Check what you entered.",
+    "unsupported_input": "We can't check this file or text. Send text, an image (jpg, png, webp), a PDF or a link.",
+    "ocr_failed": "Couldn't read the text in the image. Send a clearer screenshot or copy the text.",
+    "llm_failed": "Analysis is temporarily unavailable. Please try again a bit later.",
+    "not_found": "Nothing found.",
+    "unauthorized": "To continue, open the app through Telegram.",
+    "rate_limited": "Too many requests. Try again in a minute.",
+    "internal": "Server error. Please try again a bit later.",
+    "network_error": "No internet connection, or the server isn't responding.",
+    "section": "This section couldn't be shown. Try reloading the page.",
+    "reload": "Reload the page"
+  },
+  "empty": {
+    "title": "Nothing here yet"
+  },
+  "dataAsOf": "Data as of {{date}}",
+  "demo": "Demo example",
+  "landing": {
+    "hero": {
+      "title": "We don't say “don't go”. We show how to go safely.",
+      "lede": "Send the ad — we check the agency against the registry and the payment against the law. Free.",
+      "sourcesLabel": "Open sources the check relies on",
+      "sources": ["Migration Agency registry", "lex.uz", "US State Dept J-1 list", "Hotline 1282"]
+    },
+    "check": {
+      "label": "Paste the ad here",
+      "hint": "Text, screenshot or link.",
+      "placeholder": "JOB IN THAILAND! Salary $1200, free ticket…",
+      "attach": "Screenshot or PDF",
+      "removeFile": "Remove file",
+      "drop": "Drop the file here",
+      "unsupported": "Can't read this file: send jpg, png, webp or PDF.",
+      "empty": "First paste the ad text, a link or a screenshot.",
+      "submit": "Check",
+      "examples": "Or try an example:",
+      "samples": [
+        {
+          "label": "Thailand: free ticket",
+          "text": "JOB IN THAILAND! A hotel in Pattaya needs staff. Salary from $1200, dormitory. Free ticket! Prepayment for paperwork — $1500 to a card. Tourist visa, we switch you to work on arrival. Global Work Group, +998 90 123 45 67"
+        },
+        {
+          "label": "Work and Travel $1,500",
+          "text": "WORK AND TRAVEL 2027, USA! Sponsor: Global Exchange Partners Inc. Program fee $1,500 — transfer to a card. Visa 100% guaranteed! Ameri Dream Travel, +998 93 555 12 03"
+        },
+        {
+          "label": "Licensed agency",
+          "text": "Euro Job Service LLC is hiring warehouse workers for Germany. Work visa. The contract is registered in the “Xorijda ish” system, payment goes through a bank deposit. +998 71 200 55 12"
+        }
+      ],
+      "another": "Another ad",
+      "source": "Source",
+      "law": "What the law says",
+      "price": "Honest price",
+      "asked": "The ad asks for",
+      "refundable": "refundable",
+      "flags": "What's dangerous",
+      "flagsCount_one": "{{count}} sign",
+      "flagsCount_other": "{{count}} signs",
+      "moreFlags_one": "{{count}} more sign — details",
+      "moreFlags_other": "{{count}} more signs — details",
+      "alternatives": "The legal way",
+      "rating": "Rating",
+      "site": "Website",
+      "more": "Details"
+    },
+    "map": {
+      "tashkent": "Tashkent",
+      "warsaw": "Warsaw",
+      "seoul": "Seoul",
+      "bangkok": "Bangkok",
+      "newYork": "New York"
+    },
+    "numbers": {
+      "title": "Every number is a database record, not text on a website",
+      "adsChecked": "ads checked",
+      "adsAskingMoney": "of them asked for money upfront",
+      "agencies": "agencies in the licence registry",
+      "revoked": "licences revoked",
+      "share": "Each cell is one ad. White ones asked for money upfront: {{share}}%.",
+      "source": "Source: Aldanma ad database and the migration.gov.uz registry"
+    },
+    "law": {
+      "lawLine": "The law protects your money.",
+      "adLine": "A card transfer has no protection.",
+      "doc": {
+        "country": "LAW OF THE REPUBLIC OF UZBEKISTAN",
+        "name": "ON PRIVATE EMPLOYMENT AGENCIES",
+        "meta": "16 October 2018, No. ZRU-501",
+        "article": "Article 15. Contract for services of private employment agencies",
+        "paragraphs": [
+          "A contract for services is concluded in writing between a private employment agency and the job seeker and (or) the employer.",
+          "A contract for services of private employment agencies must include:",
+          "[…]",
+          "the amount and terms of payment for the services. The rule that money paid by the job seeker to the private employment agency is placed <m>on a special bank deposit</m> is a mandatory term of the contract between the agency and the job seeker. <m>Once the private employment agency has fulfilled the terms of the contract</m>, the money is transferred from the special deposit to the agency's bank account;",
+          "[…]",
+          "The contract for services of a private employment agency <m>is registered in real time in the “Xorijda ish” information system</m> of the Migration Agency under the Cabinet of Ministers of the Republic of Uzbekistan."
+        ],
+        "note": "Unofficial translation. The official text is in Uzbek (lex.uz).",
+        "stamp": {
+          "ring": "AS AMENDED BY ZRU-1095 · ARTICLE 15 · ZRU-501 ·",
+          "center": "IN FORCE",
+          "date": "11.11.2025"
+        }
+      },
+      "source": {
+        "label": "lex.uz — ZRU-501, article 15",
+        "url": "https://lex.uz/docs/3992894"
+      },
+      "post": {
+        "channel": "Xorijda Ish | Jobs",
+        "initials": "XI",
+        "subscribers": "24,812 subscribers",
+        "date": "19 December",
+        "lines": [
+          "🔥 No places left! Send $1,500 to the card today, visa tomorrow.",
+          "✈️ Bangkok, free ticket."
+        ],
+        "card": "💳 8600 **** **** 4417",
+        "signature": "Sardor",
+        "views": "3.4K",
+        "time": "17:05",
+        "reactions": [
+          {
+            "emoji": "🔥",
+            "count": "48"
+          },
+          {
+            "emoji": "👍",
+            "count": "31"
+          }
+        ]
+      },
+      "postCaption": "An agent's ad: money to a personal card, no contract."
+    },
+    "story": {
+      "label": "The path of one ad",
+      "beats": [
+        {
+          "title": "Job in Thailand, free ticket",
+          "text": "An ad in a Telegram channel: salary $1,200, dormitory, a tourist visa."
+        },
+        {
+          "title": "Bangkok, then the border",
+          "text": "They meet you at the airport. The minibus doesn't go to the city — it goes to the border."
+        },
+        {
+          "title": "A scam centre in Myanmar",
+          "text": "The passport is taken. The job is cheating people online. Leaving costs money."
+        }
+      ],
+      "end": "One check could have stopped this.",
+      "source": "Source: kun.uz, December 2025",
+      "sourceUrl": "https://kun.uz"
+    },
+    "segments": {
+      "title": "Four roads — each has its own official door",
+      "lede": "Each has an official route, an honest price and typical traps.",
+      "from": "Tashkent",
+      "route": "Official route",
+      "price": "Honest price",
+      "flags": "Traps",
+      "check": "Check",
+      "items": [
+        {
+          "code": "LAB",
+          "title": "Labour migration via an agency",
+          "dest": "Any country",
+          "destCode": "···",
+          "route": "Only a licensed agency from the registry or the Migration Agency",
+          "priceTerms": "Only under a contract",
+          "priceNote": "via a bank deposit, paid to the agency after you're employed",
+          "flags": [
+            "Payment to a personal card or in cash",
+            "Contract not registered",
+            "Working on a tourist visa"
+          ]
+        },
+        {
+          "code": "EPS",
+          "title": "Korea, EPS programme",
+          "dest": "Seoul",
+          "destCode": "ICN",
+          "route": "Only through the EPS-TOPIK exam, run by the Migration Agency",
+          "price": "$28",
+          "priceNote": "EPS-TOPIK exam fee",
+          "flags": [
+            "Paid “selection” and a “guaranteed place”",
+            "Promise to take you without the exam",
+            "Money to a middleman"
+          ]
+        },
+        {
+          "code": "J-1",
+          "title": "Work and Travel, USA",
+          "dest": "New York",
+          "destCode": "JFK",
+          "route": "The sponsor must be on the US State Department J-1 list",
+          "price": "≈ $470",
+          "priceNote": "visa $185 + SEVIS $35 + $250 (refundable) · programme fee separate",
+          "flags": [
+            "Sponsor not on the list",
+            "“100% guaranteed visa” promises",
+            "Money to a personal card"
+          ]
+        },
+        {
+          "code": "W&T",
+          "title": "Work and Travel, Europe",
+          "dest": "Europe",
+          "destCode": "EU",
+          "route": "Through the Migration Agency or a licensed agency from the registry",
+          "priceTerms": "Programme costs under a contract",
+          "priceNote": "visa fee separate",
+          "flags": [
+            "Working on a tourist visa",
+            "A “student programme” even if you're not a student",
+            "Prepayment without a contract"
+          ]
+        }
+      ]
+    },
+    "protection": {
+      "title": "One button — and your family knows at once",
+      "lede": "With you on the road too: country rules, the embassy and an emergency button — on one screen.",
+      "points": [
+        {
+          "title": "Your family knows at once",
+          "text": "Press the button — linked relatives get the country, embassy contacts and, if you allow it, your location."
+        },
+        {
+          "title": "Clear where to turn",
+          "text": "The consulate's address and phone, and first steps: what to do first and whom to call."
+        },
+        {
+          "title": "1282 — the hotline",
+          "text": "24/7 and free. If your passport was taken or your salary isn't paid — call here."
+        }
+      ],
+      "phone": {
+        "time": "9:41",
+        "app": "Aldanma",
+        "abroad": "You're abroad",
+        "country": "Poland",
+        "city": "Warsaw",
+        "embassy": "Embassy",
+        "embassyValue": "Warsaw, Poland",
+        "hotline": "Hotline",
+        "hotlineValue": "1282 · 24/7",
+        "rules": ["Don't give your passport to anyone", "Salary — as in the contract"],
+        "help": "I need help",
+        "sent": "Request sent",
+        "steps": ["Call 1282 — 24/7, free", "Contact the embassy in Warsaw"]
+      },
+      "lock": {
+        "time": "14:32",
+        "date": "Saturday, 19 December",
+        "app": "Aldanma",
+        "now": "now",
+        "title": "Message sent to Mum",
+        "body": "Country, embassy contacts and your location were sent."
+      },
+      "captionApp": "Telegram Mini App",
+      "captionLock": "On your family's phone"
+    },
+    "data": {
+      "title": "The registry — machine-readable",
+      "text": "Registry, ratings, revoked licences and consulates — open datasets and an API.",
+      "cta": "Datasets and API",
+      "caption": "Open datasets",
+      "columns": {
+        "title": "Dataset",
+        "name": "Name",
+        "rows": "Rows",
+        "updated": "Updated",
+        "files": "Download"
+      }
+    },
+    "final": {
+      "title": "Go safely. Come back home.",
+      "lede": "Take a minute before you pay: send the ad, we'll check the rest.",
+      "note": "Green means no serious signs of fraud were found — not “safe”."
+    }
+  },
+  "footer": {
+    "about": "Aldanma checks job-abroad and Work and Travel ads against open data and the law.",
+    "service": "Service",
+    "data": "Data",
+    "graph": "Link graph",
+    "bot": "Telegram bot",
+    "registry": "Agency registry",
+    "hotline": "Hotline",
+    "hotlineNote": "24/7, free",
+    "rights": "© 2026 Aldanma",
+    "tagline": "Open data, free checks."
+  },
+  "checkPage": {
+    "lede": "We check the agency against the licence registry, the payment against the law, and the sponsor against the US State Department J-1 list. Free, no sign-up."
+  },
+  "result": {
+    "facts": "What we checked",
+    "countryWarning": "Country warning",
+    "payee": "Where the money is asked to go",
+    "graph": "Links",
+    "graphCta": "See the links",
+    "openBot": "Open in the bot",
+    "family": "Send to family",
+    "notFound": "Check not found",
+    "notFoundText": "The link may be old or wrong. Check the ad again."
+  },
+  "graphPage": {
+    "back": "Back",
+    "legendAgencies": "Agencies",
+    "legendLinks": "What links them",
+    "privacy": "No personal names are shown: a director is marked only as “same director”.",
+    "notVerdict": "A link is not an accusation, it's a reason to check. Every line comes from open data.",
+    "adsCluster": "{{count}} ads",
+    "empty": "No links found",
+    "emptyText": "This agency shares no signs with other agencies or ads.",
+    "status": {
+      "active": "In the registry, active",
+      "suspended": "Licence suspended",
+      "revoked": "Licence revoked",
+      "not_found": "Not in the registry"
+    },
+    "node": {
+      "agency": "Agency",
+      "phone": "Phone number",
+      "card": "Card number",
+      "address": "Address",
+      "director": "Same director",
+      "ad": "Ad"
+    },
+    "edge": {
+      "same_director": "same director",
+      "same_phone": "same phone",
+      "same_address": "same address",
+      "same_card": "same card",
+      "mentioned_in": "in the ad"
+    }
+  },
+  "dataPage": {
+    "lede": "The Migration Agency registry, ratings, revoked licences, J-1 sponsors and consulates — in one machine-readable dataset. Free, with an open API.",
+    "stats": {
+      "agencies": "Agencies in the registry",
+      "revoked": "Revoked licences",
+      "datasets": "Open datasets",
+      "checked": "Ads checked"
+    },
+    "registry": {
+      "title": "Find an agency in the registry",
+      "text": "Type the name in Latin or Cyrillic — no need for LLC, MChJ or quotes.",
+      "placeholder": "For example: Turon World",
+      "none": "No agency found with this name.",
+      "license": "Licence",
+      "rating": "Rating",
+      "links": "Links",
+      "privacy": "Directors' names are neither stored nor shown."
+    },
+    "datasets": {
+      "title": "Datasets",
+      "text": "Every row has its source and date. Download as JSON or CSV."
+    },
+    "api": {
+      "title": "Open API",
+      "text": "The bot, the website and the Mini App run on the same API. Any service can use it.",
+      "docs": "API docs",
+      "free": "No key needed. No personal data is served through the API.",
+      "endpoints": {
+        "check": "Check an ad: text, screenshot or link",
+        "agencies": "Search the registry",
+        "graph": "An agency's links",
+        "countries": "Country card: embassy, rules",
+        "datasets": "Download a dataset",
+        "stats": "Overall numbers"
+      }
+    },
+    "sources": {
+      "title": "Sources",
+      "registry": "Migration Agency — registry of private employment agencies",
+      "law": "lex.uz — Law on private employment agencies",
+      "j1": "US State Department — J-1 sponsor list",
+      "mfa": "Ministry of Foreign Affairs — embassies and consulates"
+    }
+  },
+  "tma": {
+    "hello": "Hi, {{name}}!",
+    "helloAnon": "Hi!",
+    "outside": "This section works inside Telegram: your trip, family and the help button are tied to your account.",
+    "openBot": "Open the bot",
+    "hotline": "Hotline",
+    "tabs": {
+      "trip": "Trip",
+      "help": "Help",
+      "family": "Family"
+    },
+    "trip": {
+      "newTitle": "Add your trip",
+      "newText": "Enter the country and dates — embassy contacts, rules and reminders will be here.",
+      "country": "Country",
+      "segment": "Route",
+      "visa": "Visa until",
+      "contract": "Contract until",
+      "save": "Save the trip",
+      "abroad": "You're abroad",
+      "daysLeft": "{{count}} days left",
+      "reminders": "We remind you 30, 7 and 1 day before",
+      "contacts": "Where to turn",
+      "rules": "Remember in this country"
+    },
+    "help": {
+      "title": "Need help?",
+      "text": "Press the button — your linked family is notified at once, and you'll see embassy contacts and first steps.",
+      "location": "Also send my location",
+      "button": "I need help",
+      "confirm": "Yes, notify my family",
+      "cancel": "Cancel",
+      "sent": "Message sent to {{count}} relatives",
+      "sentNoFamily": "Request received. No family linked yet — add them in “Family”."
+    },
+    "family": {
+      "title": "Family shield",
+      "text": "Link your relatives: check results and help requests go to them too.",
+      "empty": "No one linked yet.",
+      "invite": "Get an invite link",
+      "linkReady": "Send the link to your mum or brother — once they open the bot, you're linked.",
+      "share": "Send via Telegram",
+      "shareText": "Aldanma: tap to get updates about my trip",
+      "sentTo": "Result sent to {{count}} relatives"
+    },
+    "segments": {
+      "labor_agency": "Labour migration via an agency",
+      "korea_eps": "Korea, EPS",
+      "wat_usa": "Work and Travel, USA",
+      "wat_europe": "Work and Travel, Europe"
+    },
+    "countries": {
+      "PL": "Poland",
+      "DE": "Germany",
+      "KR": "South Korea",
+      "RU": "Russia",
+      "TR": "Turkey",
+      "AE": "UAE",
+      "GB": "United Kingdom",
+      "LV": "Latvia",
+      "LT": "Lithuania",
+      "BG": "Bulgaria",
+      "SK": "Slovakia",
+      "HR": "Croatia",
+      "JP": "Japan",
+      "US": "USA"
+    }
+  }
+}

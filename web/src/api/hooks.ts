@@ -23,7 +23,7 @@ import type { CheckRequest, CheckResult, Lang } from './types';
 
 function useLang(): Lang {
   const { i18n } = useTranslation();
-  return i18n.resolvedLanguage === 'ru' ? 'ru' : 'uz';
+  return i18n.resolvedLanguage === 'uz' ? 'uz' : 'ru';
 }
 
 export const queryKeys = {
