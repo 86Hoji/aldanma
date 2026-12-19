@@ -13,7 +13,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
     <div
       role="group"
       aria-label={t('lang.switch')}
-      className={cn('glass-chip relative inline-flex items-center p-0.5', className)}
+      className={cn('chip relative inline-flex items-center p-0.5', className)}
     >
       {LANGS.map((lang) => {
         const active = i18n.resolvedLanguage === lang;
@@ -27,14 +27,14 @@ export function LanguageSwitch({ className }: { className?: string }) {
             onClick={() => void i18n.changeLanguage(lang)}
             className={cn(
               'relative h-7 min-w-9 rounded-pill px-2.5 font-mono text-xs font-semibold tracking-wider uppercase transition-colors duration-200',
-              active ? 'text-night-950' : 'text-ink-muted hover:text-ink',
+              active ? 'text-white' : 'text-ink-muted hover:text-ink',
             )}
           >
             {active && (
               <motion.span
                 layoutId={pillId}
                 aria-hidden
-                className="absolute inset-0 rounded-pill bg-turquoise"
+                className="absolute inset-0 rounded-pill bg-primary"
                 transition={spring.snappy}
               />
             )}

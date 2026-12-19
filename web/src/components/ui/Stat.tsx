@@ -5,12 +5,13 @@ import { formatNumber } from '@/lib/format';
 import { ease } from '@/styles/motion';
 import { cn } from '../cn';
 
-export type StatTone = 'ink' | 'gold' | 'turquoise';
+export type StatTone = 'ink' | 'primary' | 'onBand';
 
 const TONE: Record<StatTone, string> = {
   ink: 'text-ink',
-  gold: 'text-gold',
-  turquoise: 'text-turquoise-bright',
+  primary: 'text-primary',
+  /** On the dark band: white figures. */
+  onBand: 'text-on-band',
 };
 
 export interface StatProps {
@@ -57,7 +58,7 @@ export function Stat({ value, label, tone = 'ink', size = 'lg', className }: Sta
     <div ref={rootRef} className={cn('flex flex-col', className)}>
       <span
         className={cn(
-          'display-figures leading-none font-medium',
+          'display-figures leading-none',
           size === 'lg'
             ? 'text-[clamp(2.75rem,1.9rem+3vw,4.25rem)]'
             : 'text-[clamp(2rem,1.6rem+1.5vw,2.75rem)]',
@@ -69,7 +70,12 @@ export function Stat({ value, label, tone = 'ink', size = 'lg', className }: Sta
         </span>
         {hasValue && <span className="sr-only">{formatNumber(value, lang)}</span>}
       </span>
-      <span className="mt-3 max-w-[15rem] text-[0.9375rem] leading-snug text-ink-muted">
+      <span
+        className={cn(
+          'mt-3 max-w-[15rem] text-[0.9375rem] leading-snug',
+          tone === 'onBand' ? 'text-on-band-muted' : 'text-ink-muted',
+        )}
+      >
         {label}
       </span>
     </div>

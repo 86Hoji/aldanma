@@ -9,13 +9,13 @@ function SectionError() {
     <Container className="py-12">
       <div
         role="alert"
-        className="glass-card flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between"
+        className="card flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between"
       >
         <p className="text-sm text-ink-muted">{t('errors.section')}</p>
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="glass-chip inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-ink transition-colors hover:text-turquoise-bright"
+          className="chip inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:text-primary"
         >
           <RotateCw aria-hidden size={14} />
           {t('errors.reload')}

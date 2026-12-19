@@ -6,10 +6,12 @@ import { cn } from './cn';
 export interface DataAsOfProps {
   /** ISO date. When omitted, data_as_of from GET /meta is used. */
   value?: string | null;
+  /** On the dark band: light text. */
+  onBand?: boolean;
   className?: string;
 }
 
-export function DataAsOf({ value, className }: DataAsOfProps) {
+export function DataAsOf({ value, onBand, className }: DataAsOfProps) {
   const { t } = useTranslation();
   const meta = useMeta();
   const date = value ?? meta.data?.data_as_of;
@@ -17,14 +19,12 @@ export function DataAsOf({ value, className }: DataAsOfProps) {
   return (
     <p
       className={cn(
-        'inline-flex items-center gap-2 text-sm text-ink-muted tabular-nums',
+        'inline-flex items-center gap-2 text-sm tabular-nums',
+        onBand ? 'text-on-band-muted' : 'text-ink-muted',
         className,
       )}
     >
-      <span
-        aria-hidden
-        className="size-1.5 rounded-full bg-turquoise shadow-[0_0_8px] shadow-turquoise"
-      />
+      <span aria-hidden className="size-1.5 rounded-full bg-turquoise" />
       {t('dataAsOf', { date: formatIsoDate(date) })}
     </p>
   );

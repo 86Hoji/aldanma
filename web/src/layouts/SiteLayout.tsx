@@ -19,17 +19,16 @@ function useScrollOnNavigate() {
   }, [pathname, hash]);
 }
 
-/** Website chrome: night backdrop, floating header, footer. The Mini App uses TmaLayout. */
+/** Website chrome: floating header, footer. The Mini App uses TmaLayout. */
 export function SiteLayout() {
   const { t } = useTranslation();
   useScrollOnNavigate();
 
   return (
     <div className="relative flex min-h-screen flex-col">
-      <div aria-hidden className="page-backdrop" />
       <a
         href="#main"
-        className="glass-chip fixed top-3 left-3 z-[60] -translate-y-20 px-4 py-2 text-sm font-semibold text-ink transition-transform focus:translate-y-0"
+        className="chip fixed top-3 left-3 z-[60] -translate-y-20 px-4 py-2 text-sm font-semibold text-ink transition-transform focus:translate-y-0"
       >
         {t('a11y.skip')}
       </a>

@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { type CSSProperties, type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import type { CheckResult, Money, Source } from '@/api/types';
@@ -49,7 +49,7 @@ function SourceLink({ source }: { source: Source }) {
       href={source.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="mt-3 inline-flex items-center gap-1 text-sm text-turquoise-bright hover:underline"
+      className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
     >
       <span className="sr-only">{t('landing.check.source')}: </span>
       {source.title}
@@ -61,7 +61,7 @@ function SourceLink({ source }: { source: Source }) {
 function BlockTitle({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
   return (
     <div className="flex items-baseline justify-between gap-4">
-      <h3 className="font-display text-[1.0625rem] font-medium text-ink">{children}</h3>
+      <h3 className="text-[1.0625rem] font-semibold text-ink">{children}</h3>
       {aside && <span className="text-sm text-ink-muted">{aside}</span>}
     </div>
   );
@@ -88,22 +88,21 @@ export function Verdict({ result }: { result: CheckResult }) {
   return (
     <motion.article
       aria-labelledby="verdict-title"
-      className="overflow-hidden rounded-[1.5rem] border border-white/12 bg-night-800/92 shadow-lift"
-      style={{ '--risk': meta.cssVar } as CSSProperties}
+      className="card overflow-hidden rounded-[1.5rem] shadow-lift"
       variants={assemble}
       initial={still ? false : 'hidden'}
       animate="visible"
     >
       {/* 1. The board */}
       <motion.div variants={block} className="relative p-5 sm:p-7">
-        <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-(--risk)" />
+        <span aria-hidden className={cn('absolute inset-x-0 top-0 h-1', meta.bg)} />
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <RiskBadge level={result.risk.level} size="lg" lit={lit} />
           {place && <span className="text-[0.9375rem] text-ink-muted">{place}</span>}
         </div>
         <h2
           id="verdict-title"
-          className="mt-5 text-[clamp(1.375rem,1.1rem+1vw,1.875rem)] leading-tight tracking-[-0.03em] text-ink"
+          className="mt-5 text-[clamp(1.375rem,1.1rem+1vw,1.875rem)] leading-tight font-semibold tracking-[-0.015em] text-ink"
         >
           {titleWithoutLabel(
             result.risk.title,
@@ -117,13 +116,13 @@ export function Verdict({ result }: { result: CheckResult }) {
       {(law || price) && (
         <motion.div
           variants={block}
-          className="grid gap-x-8 gap-y-7 border-t border-white/10 p-5 sm:grid-cols-2 sm:p-7"
+          className="grid gap-x-8 gap-y-7 border-t border-line p-5 sm:grid-cols-2 sm:p-7"
         >
           {law && (
             <section>
               <BlockTitle>{t('landing.check.law')}</BlockTitle>
-              <p className="figures mt-2 text-xs leading-snug text-gold">{law.article}</p>
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink/90">{law.text}</p>
+              <p className="figures mt-2 text-xs leading-snug text-primary">{law.article}</p>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink">{law.text}</p>
               <SourceLink source={law.source} />
             </section>
           )}
@@ -141,15 +140,15 @@ export function Verdict({ result }: { result: CheckResult }) {
                   )}
                 </p>
               )}
-              <p className="mt-3 text-[0.9375rem] leading-relaxed font-medium text-gold-soft">
+              <p className="mt-3 text-[0.9375rem] leading-relaxed font-semibold text-ink">
                 {price.text}
               </p>
               {price.items.length > 0 && (
                 <table className="mt-4 w-full text-sm">
-                  <tbody className="divide-y divide-white/8 border-y border-white/8">
+                  <tbody className="divide-y divide-line border-y border-line">
                     {price.items.map((item) => (
                       <tr key={item.label}>
-                        <td className="py-2 pr-3 text-ink/90">
+                        <td className="py-2 pr-3 text-ink">
                           {item.label}
                           {item.refundable && (
                             <span className="ml-1.5 text-ink-muted">
@@ -173,7 +172,7 @@ export function Verdict({ result }: { result: CheckResult }) {
 
       {/* 3. Red flags */}
       {flags.length > 0 && (
-        <motion.section variants={block} className="border-t border-white/10 p-5 sm:p-7">
+        <motion.section variants={block} className="border-t border-line p-5 sm:p-7">
           <BlockTitle aside={t('landing.check.flagsCount', { count: flags.length })}>
             {t('landing.check.flags')}
           </BlockTitle>
@@ -197,7 +196,7 @@ export function Verdict({ result }: { result: CheckResult }) {
           {restFlags > 0 && (
             <Link
               to={detailsUrl}
-              className="mt-4 inline-flex text-sm font-semibold text-turquoise-bright hover:underline"
+              className="mt-4 inline-flex text-sm font-semibold text-primary hover:underline"
             >
               {t('landing.check.moreFlags', { count: restFlags })}
             </Link>
@@ -207,9 +206,9 @@ export function Verdict({ result }: { result: CheckResult }) {
 
       {/* 4. The legal alternative, as rows of a registry */}
       {alternatives.length > 0 && (
-        <motion.section variants={block} className="border-t border-white/10 p-5 sm:p-7">
+        <motion.section variants={block} className="border-t border-line p-5 sm:p-7">
           <BlockTitle>{t('landing.check.alternatives')}</BlockTitle>
-          <ul className="mt-4 divide-y divide-white/8 border-y border-white/8">
+          <ul className="mt-4 divide-y divide-line border-y border-line">
             {alternatives.map((alt) => (
               <li
                 key={`${alt.type}-${alt.name}`}
@@ -219,14 +218,14 @@ export function Verdict({ result }: { result: CheckResult }) {
                   {alt.name}
                 </span>
                 {alt.rating && (
-                  <span className="text-sm text-gold-soft">
+                  <span className="text-sm text-ink-muted">
                     {t('landing.check.rating')}: {alt.rating}
                   </span>
                 )}
                 {alt.phone && (
                   <a
                     href={`tel:${alt.phone.replace(/[^\d+]/g, '')}`}
-                    className="figures text-sm text-ink hover:text-turquoise-bright"
+                    className="figures text-sm text-ink hover:text-primary"
                   >
                     {formatPhone(alt.phone)}
                   </a>
@@ -237,7 +236,7 @@ export function Verdict({ result }: { result: CheckResult }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${alt.name} — ${t('landing.check.site')}`}
-                    className="inline-flex items-center gap-1 text-sm text-turquoise-bright hover:underline"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
                   >
                     {t('landing.check.site')}
                     <ArrowUpRight aria-hidden size={14} />
@@ -249,12 +248,12 @@ export function Verdict({ result }: { result: CheckResult }) {
         </motion.section>
       )}
 
-      <motion.div variants={block} className="border-t border-white/10 px-5 py-4 sm:px-7">
+      <motion.div variants={block} className="border-t border-line bg-well px-5 py-4 sm:px-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <DataAsOf value={result.data_as_of} />
           <Link
             to={detailsUrl}
-            className="group inline-flex h-11 items-center gap-2 rounded-pill bg-turquoise px-5 text-[0.9375rem] font-semibold text-night-950 transition-colors hover:bg-turquoise-bright"
+            className="group inline-flex h-11 items-center gap-2 rounded-pill bg-primary px-5 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-primary-hover"
           >
             {t('landing.check.more')}
             <ArrowRight

@@ -2,12 +2,11 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '../cn';
 
-export type BadgeTone = 'gold' | 'turquoise' | 'neutral';
+export type BadgeTone = 'primary' | 'neutral';
 
 const TONE: Record<BadgeTone, string> = {
-  gold: 'bg-gold/12 text-gold-soft ring-1 ring-inset ring-gold/30',
-  turquoise: 'bg-turquoise/12 text-turquoise-bright ring-1 ring-inset ring-turquoise/30',
-  neutral: 'glass-chip text-ink-muted',
+  primary: 'bg-primary-soft text-primary-hover ring-1 ring-inset ring-primary/20',
+  neutral: 'chip text-ink-muted',
 };
 
 export interface BadgeProps {

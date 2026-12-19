@@ -22,7 +22,7 @@ export function ErrorState({ error, onRetry, className }: ErrorStateProps) {
         <button
           type="button"
           onClick={onRetry}
-          className="mt-2 rounded-pill border border-border px-4 py-1.5 text-sm"
+          className="mt-2 rounded-pill border border-line-strong bg-surface px-4 py-1.5 text-sm"
         >
           {t('errors.retry')}
         </button>

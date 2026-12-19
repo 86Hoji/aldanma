@@ -64,7 +64,7 @@ function Scanning({ submission }: { submission: Submission }) {
     <div
       role="status"
       aria-live="polite"
-      className="relative overflow-hidden rounded-[1.5rem] border border-white/12 bg-night-800/90 shadow-lift"
+      className="card relative overflow-hidden rounded-[1.5rem] shadow-lift"
     >
       <div className="max-h-[19rem] overflow-hidden p-5 sm:p-6">
         {submission.kind === 'file' ? (
@@ -76,23 +76,23 @@ function Scanning({ submission }: { submission: Submission }) {
             />
           ) : (
             <p className="flex items-center gap-2 text-ink">
-              <FileText aria-hidden size={18} className="text-turquoise" />
+              <FileText aria-hidden size={18} className="text-primary" />
               {submission.file.name}
             </p>
           )
         ) : submission.kind === 'url' ? (
           <p className="figures flex items-center gap-2 text-sm break-all text-ink">
-            <Link2 aria-hidden size={16} className="shrink-0 text-turquoise" />
+            <Link2 aria-hidden size={16} className="shrink-0 text-primary" />
             {submission.url}
           </p>
         ) : (
-          <p className="line-clamp-[9] text-[0.9375rem] leading-relaxed whitespace-pre-line text-ink/85">
+          <p className="line-clamp-[9] text-[0.9375rem] leading-relaxed whitespace-pre-line text-ink">
             {submission.text}
           </p>
         )}
       </div>
 
-      {/* The scan: a line travels down what was sent, leaving a faint turquoise wake. */}
+      {/* The scan: a thin line travels down what was sent, leaving a faint wake. */}
       {!still && (
         <motion.div
           aria-hidden
@@ -101,15 +101,15 @@ function Scanning({ submission }: { submission: Submission }) {
           animate={{ y: '0%' }}
           transition={{ duration: 1.5, ease: ease.inOutSoft, repeat: Infinity, repeatDelay: 0.15 }}
         >
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-linear-to-b from-transparent to-turquoise/16" />
-          <div className="absolute inset-x-0 bottom-0 h-px bg-turquoise-bright shadow-[0_0_14px_2px] shadow-turquoise/70" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-b from-transparent to-primary/6" />
+          <div className="absolute inset-x-0 bottom-0 h-px bg-primary/50" />
         </motion.div>
       )}
 
-      <div className="flex items-center gap-3 border-t border-white/10 px-5 py-3.5 sm:px-6">
+      <div className="flex items-center gap-3 border-t border-line px-5 py-3.5 sm:px-6">
         <span aria-hidden className="relative flex size-2.5">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-turquoise/60" />
-          <span className="relative inline-flex size-2.5 rounded-full bg-turquoise" />
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary/40" />
+          <span className="relative inline-flex size-2.5 rounded-full bg-primary" />
         </span>
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
@@ -248,11 +248,11 @@ export function LiveCheck() {
               }}
               onDrop={onDrop}
               className={cn(
-                'glass-card relative p-2 transition-shadow duration-200',
-                dragging && 'shadow-glow-turquoise',
+                'card relative p-2 shadow-lift transition-shadow duration-200',
+                dragging && 'ring-2 ring-primary/40',
               )}
             >
-              <label htmlFor={fieldId} className="block px-4 pt-4 font-display text-xl text-ink">
+              <label htmlFor={fieldId} className="block px-4 pt-4 text-xl font-semibold text-ink">
                 {t('landing.check.label')}
               </label>
               <p id={hintId} className="mt-1.5 px-4 text-[0.9375rem] text-ink-muted">
@@ -261,7 +261,7 @@ export function LiveCheck() {
 
               <div className="mt-4 px-2">
                 {file ? (
-                  <div className="flex items-center gap-3 rounded-2xl bg-night-950/55 p-3 ring-1 ring-white/10 ring-inset">
+                  <div className="flex items-center gap-3 rounded-2xl bg-well p-3 ring-1 ring-line ring-inset">
                     {file.preview ? (
                       <img
                         src={file.preview}
@@ -269,8 +269,8 @@ export function LiveCheck() {
                         className="size-14 shrink-0 rounded-lg object-cover"
                       />
                     ) : (
-                      <span className="grid size-14 shrink-0 place-items-center rounded-lg bg-white/6">
-                        <FileText aria-hidden size={22} className="text-turquoise" />
+                      <span className="grid size-14 shrink-0 place-items-center rounded-lg bg-primary-soft">
+                        <FileText aria-hidden size={22} className="text-primary" />
                       </span>
                     )}
                     <span className="min-w-0 flex-1 truncate text-[0.9375rem] text-ink">
@@ -280,7 +280,7 @@ export function LiveCheck() {
                       type="button"
                       onClick={() => setFile(null)}
                       aria-label={t('landing.check.removeFile')}
-                      className="grid size-9 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-white/8 hover:text-ink"
+                      className="grid size-9 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-page hover:text-ink"
                     >
                       <X aria-hidden size={17} />
                     </button>
@@ -300,13 +300,13 @@ export function LiveCheck() {
                     }}
                     rows={5}
                     placeholder={t('landing.check.placeholder')}
-                    className="block w-full resize-none rounded-2xl bg-night-950/55 px-4 py-3.5 text-base leading-relaxed text-ink ring-1 ring-white/10 transition-shadow ring-inset placeholder:text-ink-muted/70 focus:ring-turquoise/60 focus:outline-none"
+                    className="block w-full resize-none rounded-2xl bg-well px-4 py-3.5 text-[1.0625rem] leading-relaxed text-ink ring-1 ring-line-strong transition-shadow ring-inset placeholder:text-ink-muted focus:ring-2 focus:ring-primary focus:outline-none"
                   />
                 )}
                 {dragging && (
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-2 grid place-items-center rounded-[1.1rem] border-2 border-dashed border-turquoise/70 bg-night-900/85 text-lg font-semibold text-turquoise-bright"
+                    className="pointer-events-none absolute inset-2 grid place-items-center rounded-[1.1rem] border-2 border-dashed border-primary/60 bg-surface/95 text-lg font-semibold text-primary"
                   >
                     {t('landing.check.drop')}
                   </div>
@@ -314,7 +314,7 @@ export function LiveCheck() {
               </div>
 
               {fileError && (
-                <p role="alert" className="mt-2 px-4 text-sm text-gold">
+                <p role="alert" className="mt-2 px-4 text-sm font-medium text-ink">
                   {t('landing.check.unsupported')}
                 </p>
               )}
@@ -335,7 +335,7 @@ export function LiveCheck() {
                 <button
                   type="button"
                   onClick={() => fileRef.current?.click()}
-                  className="inline-flex h-11 items-center gap-2 rounded-pill px-3 text-[0.9375rem] font-medium whitespace-nowrap text-ink-muted transition-colors hover:bg-white/6 hover:text-ink sm:px-4"
+                  className="inline-flex h-11 items-center gap-2 rounded-pill px-3 text-[0.9375rem] font-medium whitespace-nowrap text-primary transition-colors hover:bg-primary-soft hover:text-primary-hover sm:px-4"
                 >
                   <ImagePlus aria-hidden size={18} />
                   {t('landing.check.attach')}
@@ -363,7 +363,7 @@ export function LiveCheck() {
                         setFile(null);
                         run({ kind: 'text', text: s.text });
                       }}
-                      className="glass-chip inline-flex h-10 items-center px-4 text-[0.9375rem] text-ink transition-colors hover:border-turquoise/50 hover:bg-white/8"
+                      className="chip inline-flex h-10 items-center px-4 text-[0.9375rem] text-ink transition-colors hover:border-primary/40 hover:bg-primary-soft"
                     >
                       {s.label}
                     </button>
@@ -388,7 +388,7 @@ export function LiveCheck() {
         {phase === 'error' && submission && (
           <motion.div
             key="error"
-            className="rounded-[1.5rem] border border-white/12 bg-night-800/90"
+            className="card rounded-[1.5rem]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -398,7 +398,7 @@ export function LiveCheck() {
               <button
                 type="button"
                 onClick={reset}
-                className="text-sm font-semibold text-turquoise-bright hover:underline"
+                className="text-sm font-semibold text-primary hover:underline"
               >
                 {t('landing.check.another')}
               </button>
@@ -413,14 +413,14 @@ export function LiveCheck() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            <div className="mb-3 flex items-center gap-3 rounded-2xl border border-white/10 bg-night-800/70 py-2 pr-2 pl-4">
+            <div className="mb-3 flex items-center gap-3 rounded-2xl border border-line bg-surface py-2 pr-2 pl-4">
               <span className="min-w-0 flex-1 truncate text-[0.9375rem] text-ink-muted">
                 {submissionSummary(submission)}
               </span>
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-pill px-3.5 text-sm font-semibold text-turquoise-bright transition-colors hover:bg-white/6"
+                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-pill px-3.5 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft"
               >
                 <RotateCcw aria-hidden size={15} />
                 {t('landing.check.another')}

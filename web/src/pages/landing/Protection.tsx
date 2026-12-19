@@ -21,13 +21,25 @@ import { ease, reveal, spring, staggerChildren, viewportOnce } from '@/styles/mo
 /** 0 idle · 1 finger on the button · 2 request sent · 3 family notified */
 type Step = 0 | 1 | 2 | 3;
 
-function PhoneFrame({ className, children }: { className?: string; children: ReactNode }) {
+function PhoneFrame({
+  className,
+  compact,
+  children,
+}: {
+  className?: string;
+  /** The small phone: a narrower camera notch, so it clears the status icons. */
+  compact?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <div className={cn('glass-panel rounded-[2.6rem] p-2', className)}>
-      <div className="relative h-full overflow-hidden rounded-[2.15rem] bg-night-950/85 ring-1 ring-white/8">
+    <div className={cn('rounded-[2.6rem] border border-line bg-surface p-2', className)}>
+      <div className="relative h-full overflow-hidden rounded-[2.15rem] bg-page ring-1 ring-line">
         <div
           aria-hidden
-          className="absolute top-2.5 left-1/2 z-10 h-[1.375rem] w-[5.5rem] -translate-x-1/2 rounded-full bg-black"
+          className={cn(
+            'absolute top-2.5 left-1/2 z-10 h-[1.375rem] -translate-x-1/2 rounded-full bg-ink',
+            compact ? 'w-[4.25rem]' : 'w-[5.5rem]',
+          )}
         />
         {children}
       </div>
@@ -35,9 +47,15 @@ function PhoneFrame({ className, children }: { className?: string; children: Rea
   );
 }
 
-function StatusBar({ time }: { time: string }) {
+function StatusBar({ time, compact }: { time: string; compact?: boolean }) {
   return (
-    <div className="flex h-11 items-center justify-between px-6 pt-1 text-ink" aria-hidden>
+    <div
+      className={cn(
+        'flex h-11 items-center justify-between pt-1 text-ink',
+        compact ? 'px-4' : 'px-6',
+      )}
+      aria-hidden
+    >
       <span className="figures text-xs font-semibold">{time}</span>
       <span className="flex items-center gap-1">
         <Signal size={12} />
@@ -55,7 +73,7 @@ function AppPhone({ step }: { step: Step }) {
   const steps = t('landing.protection.phone.steps', { returnObjects: true }) as unknown as string[];
   const sent = step >= 2;
 
-  const rows: Array<{ icon: LucideIcon; label: string; value: string; gold?: boolean }> = [
+  const rows: Array<{ icon: LucideIcon; label: string; value: string; strong?: boolean }> = [
     {
       icon: Landmark,
       label: t('landing.protection.phone.embassy'),
@@ -65,7 +83,7 @@ function AppPhone({ step }: { step: Step }) {
       icon: PhoneCall,
       label: t('landing.protection.phone.hotline'),
       value: t('landing.protection.phone.hotlineValue'),
-      gold: true,
+      strong: true,
     },
   ];
 
@@ -74,34 +92,34 @@ function AppPhone({ step }: { step: Step }) {
       <StatusBar time={t('landing.protection.phone.time')} />
       <div className="flex h-[calc(100%-2.75rem)] flex-col px-4 pb-4">
         <div className="flex items-center gap-2 py-2 text-sm text-ink">
-          <ChevronLeft aria-hidden size={18} className="text-turquoise" />
+          <ChevronLeft aria-hidden size={18} className="text-primary" />
           <span className="font-semibold">{t('landing.protection.phone.app')}</span>
-          <span className="figures ml-auto rounded-md bg-white/8 px-1.5 py-0.5 text-[0.6875rem] text-ink-muted">
+          <span className="figures ml-auto rounded-md bg-surface px-1.5 py-0.5 text-[0.6875rem] text-ink-muted ring-1 ring-line">
             PL
           </span>
         </div>
 
-        <p className="mt-3 text-xs font-semibold text-turquoise-bright">
+        <p className="mt-3 text-xs font-semibold text-primary">
           {t('landing.protection.phone.abroad')}
         </p>
-        <p className="mt-1.5 font-display text-[1.75rem] leading-none font-medium tracking-[-0.03em] text-ink">
+        <p className="mt-1.5 font-display text-[1.75rem] leading-none font-bold tracking-[-0.02em] text-ink">
           {t('landing.protection.phone.country')}
         </p>
         <p className="mt-1 text-sm text-ink-muted">{t('landing.protection.phone.city')}</p>
 
         <ul className="mt-4 space-y-2">
-          {rows.map(({ icon: Icon, label, value, gold }) => (
+          {rows.map(({ icon: Icon, label, value, strong }) => (
             <li
               key={label}
-              className="flex items-center gap-2.5 rounded-xl bg-white/[0.045] px-3 py-2.5 ring-1 ring-white/8 ring-inset"
+              className="flex items-center gap-2.5 rounded-xl bg-surface px-3 py-2.5 ring-1 ring-line ring-inset"
             >
-              <Icon aria-hidden size={15} className="shrink-0 text-turquoise" />
+              <Icon aria-hidden size={15} className="shrink-0 text-primary" />
               <span className="min-w-0 flex-1">
                 <span className="block text-[0.6875rem] text-ink-muted">{label}</span>
                 <span
                   className={cn(
                     'block truncate text-[0.8125rem]',
-                    gold ? 'figures text-gold' : 'text-ink',
+                    strong ? 'figures font-semibold text-primary' : 'text-ink',
                   )}
                 >
                   {value}
@@ -117,8 +135,8 @@ function AppPhone({ step }: { step: Step }) {
             className={cn(
               'relative flex h-14 items-center justify-center gap-2 rounded-2xl text-[0.9375rem] font-bold transition-colors duration-300',
               sent
-                ? 'bg-turquoise/14 text-turquoise-bright ring-1 ring-turquoise/45 ring-inset'
-                : 'bg-gold text-night-950 shadow-glow-gold',
+                ? 'bg-primary-soft text-primary-hover ring-1 ring-primary/25 ring-inset'
+                : 'bg-primary text-white shadow-card',
             )}
             animate={{ scale: step === 1 ? 0.94 : 1 }}
             transition={spring.snappy}
@@ -129,7 +147,7 @@ function AppPhone({ step }: { step: Step }) {
           {step === 1 && (
             <motion.span
               aria-hidden
-              className="absolute inset-0 rounded-2xl ring-2 ring-gold"
+              className="absolute inset-0 rounded-2xl ring-2 ring-primary"
               initial={{ opacity: 0.9, scale: 1 }}
               animate={{ opacity: 0, scale: 1.18 }}
               transition={{ duration: 0.6, ease: ease.outExpo }}
@@ -155,7 +173,7 @@ function AppPhone({ step }: { step: Step }) {
                   <span
                     className={cn(
                       'figures mt-px grid size-4 shrink-0 place-items-center rounded-full text-[0.5625rem]',
-                      sent ? 'bg-turquoise text-night-950' : 'bg-white/10 text-ink',
+                      sent ? 'bg-primary text-white' : 'bg-primary-soft text-primary',
                     )}
                   >
                     {sent ? i + 1 : <Check aria-hidden size={10} />}
@@ -175,11 +193,14 @@ function AppPhone({ step }: { step: Step }) {
 function LockPhone({ notified }: { notified: boolean }) {
   const { t } = useTranslation();
   return (
-    <PhoneFrame className="h-[21rem] w-[13.5rem] shrink-0 shadow-lift sm:h-[25rem] sm:w-[14.5rem]">
-      <StatusBar time="" />
+    <PhoneFrame
+      compact
+      className="h-[21rem] w-[13.5rem] shrink-0 shadow-lift sm:h-[25rem] sm:w-[14.5rem]"
+    >
+      <StatusBar time="" compact />
       <div className="px-4 text-center">
         <p className="mt-3 text-xs text-ink-muted">{t('landing.protection.lock.date')}</p>
-        <p className="mt-1 font-display text-[2.75rem] leading-none font-light tracking-[-0.04em] text-ink">
+        <p className="mt-1 font-display text-[2.75rem] leading-none font-light tracking-[-0.03em] text-ink">
           {t('landing.protection.lock.time')}
         </p>
       </div>
@@ -188,7 +209,7 @@ function LockPhone({ notified }: { notified: boolean }) {
           {notified && (
             <motion.div
               role="status"
-              className="glass-card rounded-2xl p-3 text-left shadow-glass"
+              className="card rounded-2xl p-3 text-left shadow-lift"
               initial={{ opacity: 0, y: -28, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={spring.gentle}
@@ -285,11 +306,7 @@ export default function Protection() {
             viewport={viewportOnce}
           >
             {points.map((point) => (
-              <motion.li
-                key={point.title}
-                variants={reveal}
-                className="border-t border-white/10 pt-5"
-              >
+              <motion.li key={point.title} variants={reveal} className="border-t border-line pt-5">
                 <p className="text-lg font-semibold text-ink">{point.title}</p>
                 <p className="mt-1.5 text-base leading-relaxed text-ink-muted">{point.text}</p>
               </motion.li>

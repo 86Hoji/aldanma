@@ -28,7 +28,7 @@ const navLinkClass = (active: boolean) =>
     active ? 'text-ink' : 'text-ink-muted hover:text-ink',
   );
 
-/** Transparent over the hero; turns into a floating glass bar once the page scrolls. */
+/** Transparent over the hero; turns into a floating, light frosted bar once the page scrolls. */
 export function SiteHeader() {
   const { t } = useTranslation();
   const reduce = useReducedMotion();
@@ -72,17 +72,13 @@ export function SiteHeader() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="mx-auto max-w-site px-[calc(var(--space-gutter)-0.75rem)] pt-2.5">
         <div className="relative flex h-(--header-h) items-center gap-3 rounded-[1.375rem] pr-2 pl-3 sm:pl-4">
-          {/* Glass bar fades in under the content; the blur itself is never animated. */}
+          {/* The only glass on the site. It fades in under the content; the blur is never animated. */}
           <div
             aria-hidden
             className={cn(
-              'glass-card absolute inset-0 rounded-[1.375rem] shadow-glass transition-opacity duration-300 ease-standard',
+              'header-glass absolute inset-0 rounded-[1.375rem] transition-opacity duration-300 ease-standard',
               solid ? 'opacity-100' : 'opacity-0',
             )}
-            // Denser than plain glass: the bar also passes over the light paper section.
-            style={{
-              backgroundColor: 'color-mix(in oklab, var(--color-night-900) 84%, transparent)',
-            }}
           />
 
           <Link to="/" className="relative rounded-md" aria-label="Aldanma" onClick={close}>
@@ -106,7 +102,7 @@ export function SiteHeader() {
                             <motion.span
                               layoutId="nav-active"
                               aria-hidden
-                              className="absolute inset-x-3.5 -bottom-0.5 h-px bg-turquoise"
+                              className="absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-primary"
                               transition={spring.snappy}
                             />
                           )}
@@ -133,7 +129,7 @@ export function SiteHeader() {
             <button
               ref={menuButtonRef}
               type="button"
-              className="glass-chip inline-flex size-10 items-center justify-center text-ink md:hidden"
+              className="chip inline-flex size-10 items-center justify-center text-ink md:hidden"
               aria-expanded={open}
               aria-controls={menuId}
               aria-label={open ? t('nav.close') : t('nav.menu')}
@@ -149,7 +145,7 @@ export function SiteHeader() {
             <motion.div
               ref={panelRef}
               id={menuId}
-              className="glass-card mt-2 overflow-hidden p-2 md:hidden"
+              className="card mt-2 overflow-hidden p-2 shadow-lift md:hidden"
               initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
@@ -163,7 +159,7 @@ export function SiteHeader() {
                       <Link
                         to={item.to}
                         onClick={close}
-                        className="flex h-12 items-center rounded-xl px-4 text-base font-medium text-ink hover:bg-white/6"
+                        className="flex h-12 items-center rounded-xl px-4 text-base font-medium text-ink hover:bg-primary-soft"
                       >
                         {t(item.key)}
                       </Link>
@@ -171,7 +167,7 @@ export function SiteHeader() {
                   ))}
                 </ul>
               </nav>
-              <div className="mt-2 flex items-center justify-between gap-3 border-t border-white/8 px-2 pt-3 pb-1">
+              <div className="mt-2 flex items-center justify-between gap-3 border-t border-line px-2 pt-3 pb-1">
                 <LanguageSwitch />
                 <Button href={BOT_URL} size="sm" icon={Send} onClick={close} className="sm:hidden">
                   {t('cta.bot')}

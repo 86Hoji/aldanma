@@ -34,7 +34,7 @@ const SAMPLE_TEXTS = {
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-card border border-border bg-surface p-4">
+    <section className="card p-4">
       <h2 className="mb-2 font-mono text-sm font-semibold">{title}</h2>
       {children}
     </section>
@@ -43,7 +43,7 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 
 function Json({ value }: { value: unknown }) {
   return (
-    <pre className="max-h-80 overflow-auto rounded-card bg-bg p-3 text-xs">
+    <pre className="max-h-80 overflow-auto rounded-card bg-page p-3 text-xs">
       {JSON.stringify(value, null, 2)}
     </pre>
   );
@@ -80,7 +80,7 @@ export default function DevFixturesPage() {
   const datasets = useDatasets();
   const meta = useMeta();
 
-  const input = 'rounded-card border border-border px-2 py-1 text-sm';
+  const input = 'rounded-card border border-line-strong bg-surface px-2 py-1 text-sm';
 
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-4 p-4">
@@ -97,7 +97,7 @@ export default function DevFixturesPage() {
           {(Object.keys(RISK_LEVEL) as RiskLevel[]).map((level) => (
             <span
               key={level}
-              className={`rounded-pill px-3 py-0.5 text-xs text-surface ${RISK_LEVEL[level].bg}`}
+              className={`rounded-pill px-3 py-0.5 text-xs font-semibold ${RISK_LEVEL[level].tint} ${RISK_LEVEL[level].text}`}
             >
               {level} · {RISK_LEVEL[level].icon}
             </span>
@@ -114,7 +114,7 @@ export default function DevFixturesPage() {
             <button
               key={name}
               type="button"
-              className="rounded-pill border border-border px-3 py-1 text-sm"
+              className="rounded-pill border border-line-strong bg-surface px-3 py-1 text-sm"
               onClick={() => check.mutate({ text, source: 'web' })}
             >
               {name}
@@ -122,7 +122,7 @@ export default function DevFixturesPage() {
           ))}
           <button
             type="button"
-            className="rounded-pill border border-border px-3 py-1 text-sm"
+            className="rounded-pill border border-line-strong bg-surface px-3 py-1 text-sm"
             onClick={() => check.mutate({ text: '  ', source: 'web' })}
           >
             empty → error

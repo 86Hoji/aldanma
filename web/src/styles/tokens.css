@@ -2,19 +2,23 @@
  * Aldanma design tokens.
  *
  * Every --color-* / --radius-* / --blur-* / --shadow-* / --ease-* / --font-* / --text-* token in
- * @theme is also a Tailwind utility (bg-turquoise, rounded-card, backdrop-blur-glass-card,
- * shadow-lift, ease-out-expo, font-display, text-display…). Never hard-code colours in components.
+ * @theme is also a Tailwind utility (bg-primary, rounded-card, shadow-card, ease-out-expo,
+ * font-display, text-display…). Never hard-code colours in components.
  *
- * Night: deep blue-green, never black, never purple.
- * Turquoise: Samarkand tile — actions, links, routes.
- * Gold: numbers, badges, small details.
+ * Calm and plain, like a bank or a government service: a warm off-white page, white cards with a
+ * hairline border, dark ink, one primary colour. Contrast is AA or better for every text pair.
+ *
+ * Page / surface / line: the light base.
+ * Primary (deep blue-green): buttons, links, focus, routes. The only accent colour.
+ * Turquoise: a rare, small decorative accent (a status dot, the logo ring). Never text.
+ * Band: ink-coloured sections for rhythm (numbers, final call), with white text.
  * Risk: ONLY for verdicts, and only through src/components/risk.ts.
  */
 @theme static {
   /* ---------- Type ---------- */
-  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* Unbounded covers Latin, Cyrillic and ʻ ʼ itself: the stack below is only for load failures. */
-  --font-display: 'Unbounded Variable', 'Manrope Variable', system-ui, sans-serif;
+  /* Onest covers Latin, Cyrillic and ʻ ʼ itself: the stack below is only for load failures. */
+  --font-sans: 'Onest Variable', 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-sans);
   /* The printed law page only: official Uzbek texts are set in Times. */
   --font-document: 'Times New Roman', Times, 'Noto Serif', 'Liberation Serif', serif;
   /* Telegram artifacts only: Telegram draws with the platform's UI font. */
@@ -22,77 +26,97 @@
   --font-mono:
     'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  /* Unbounded is wide: sizes sit lower than a serif's would for the same line length. */
-  --text-display: clamp(2.125rem, 1.35rem + 2.6vw, 3.625rem);
-  --text-display--line-height: 1.04;
-  --text-display--letter-spacing: -0.035em;
-  --text-title: clamp(1.75rem, 1.2rem + 1.9vw, 2.875rem);
-  --text-title--line-height: 1.1;
-  --text-title--letter-spacing: -0.03em;
-  --text-lede: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);
-  --text-lede--line-height: 1.55;
-  --text-body: 1.0625rem;
-  --text-body--line-height: 1.65;
+  --text-display: clamp(2.25rem, 1.55rem + 2.6vw, 3.625rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.022em;
+  --text-title: clamp(1.75rem, 1.3rem + 1.7vw, 2.625rem);
+  --text-title--line-height: 1.16;
+  --text-title--letter-spacing: -0.018em;
+  --text-lede: clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
+  --text-lede--line-height: 1.6;
+  --text-body: clamp(1.0625rem, 1.03rem + 0.12vw, 1.125rem);
+  --text-body--line-height: 1.6;
 
-  /* ---------- Night (backgrounds) ---------- */
-  --color-night-950: #040f13;
-  --color-night-900: #06141a;
-  --color-night-800: #0b1f24;
-  --color-night-700: #112a30;
-  --color-night-600: #18363d;
+  /* ---------- Base ---------- */
+  --color-page: #f6f4ef;
+  --color-surface: #ffffff;
+  /* Fields and quiet wells inside a card. */
+  --color-well: #faf9f6;
+  --color-line: #e4e0d8;
+  /* Form-field borders: 3.8:1 on white, enough to see where a field is. */
+  --color-line-strong: #8a8172;
 
   /* ---------- Text ---------- */
-  --color-ink: #e8f1ef;
-  --color-ink-muted: #a9bdb9;
-  /* Decorative strokes and non-text only (3.6:1 on night-800). */
-  --color-ink-faint: #5e7975;
+  --color-ink: #1c2530;
+  --color-ink-muted: #5b6672;
+  /* Decorative strokes and non-text only. */
+  --color-ink-faint: #a9afb6;
 
-  /* ---------- Paper: the one light section (law vs ad) ---------- */
-  --color-paper: #efe8da;
-  --color-paper-sheet: #fbf8f1;
+  /* ---------- Primary ---------- */
+  --color-primary: #1f5c63;
+  --color-primary-hover: #174a50;
+  /* Selected / hover tint behind primary text. */
+  --color-primary-soft: #e3eded;
+  /* The rare small accent. Decoration only, never text. */
+  --color-turquoise: #2ec4b6;
+
+  /* ---------- Band: dark sections for rhythm ---------- */
+  --color-band: #1c2530;
+  --color-on-band: #ffffff;
+  --color-on-band-muted: #b4bcc6;
+  --color-band-line: rgb(255 255 255 / 0.14);
+
+  /* ---------- Paper: the law vs ad section ---------- */
+  --color-paper: #eee9df;
+  --color-paper-sheet: #fffdf8;
   --color-paper-ink: #17201e;
   --color-paper-muted: #545d59;
   --color-paper-line: rgb(23 32 30 / 0.14);
-  /* Highlighter on paper, from the gold accent. */
-  --color-marker: rgb(240 190 80 / 0.55);
+  /* Highlighter on paper. */
+  --color-marker: rgb(247 212 102 / 0.62);
   /* Rubber-stamp ink. */
-  --color-stamp: #17877d;
+  --color-stamp: #1f5c63;
 
-  /* ---------- Telegram (light theme), for message artifacts only ---------- */
+  /* ---------- Telegram (light theme), for message artifacts only ----------
+   * Telegram's own colours, except where they miss AA: meta grey is Telegram Web's darker
+   * secondary grey, reaction counts and the avatar use deeper shades of its blue.
+   */
   --color-tg-bubble: #ffffff;
   --color-tg-text: #000000;
-  --color-tg-meta: #8a9aa9;
+  --color-tg-meta: #686c72;
   --color-tg-link: #3390ec;
+  --color-tg-reaction: #1a68b8;
   --color-tg-header: #ffffff;
   --color-tg-subtle: #707579;
   --color-tg-wall-1: #dbddbb;
   --color-tg-wall-2: #6ba587;
   --color-tg-wall-3: #d5d88d;
   --color-tg-wall-4: #88b884;
-  --color-tg-avatar-from: #72d5fd;
-  --color-tg-avatar-to: #2a9ef1;
+  --color-tg-avatar-from: #1b74c9;
+  --color-tg-avatar-to: #155ea8;
 
-  /* ---------- Accents ---------- */
-  --color-turquoise: #2ec4b6;
-  --color-turquoise-bright: #6fe3d7;
-  --color-turquoise-deep: #17877d;
-  --color-gold: #e8b04b;
-  --color-gold-soft: #f3d08e;
-
-  /* ---------- Aliases used by shared components (site and /tma) ---------- */
-  --color-bg: var(--color-night-900);
-  --color-surface: rgb(255 255 255 / 0.04);
-  --color-surface-glass: rgb(13 36 41 / 0.55);
-  --color-border: rgb(255 255 255 / 0.12);
-  --color-accent: var(--color-turquoise);
-
-  /* ---------- Risk scale — used only through src/components/risk.ts ---------- */
-  --color-risk-red: #f0565b;
-  --color-risk-high: #f59e3b;
-  --color-risk-medium: #e5c452;
-  --color-risk-warning: #c9b98a;
-  --color-risk-green: #3dd68c;
-  --color-risk-unknown: #8fa8a4;
+  /* ---------- Risk scale — used only through src/components/risk.ts ----------
+   * Each level: the colour (icons, dots, bars), a light tint (badge fill) and a dark ink of the
+   * same hue (text). High and medium are under 4.5:1 on white, so they never carry text.
+   */
+  --color-risk-red: #c0392b;
+  --color-risk-red-tint: #fbebe8;
+  --color-risk-red-ink: #9a3024;
+  --color-risk-high: #c46a00;
+  --color-risk-high-tint: #fcf0e1;
+  --color-risk-high-ink: #8a4a00;
+  --color-risk-medium: #a88400;
+  --color-risk-medium-tint: #f8f1d8;
+  --color-risk-medium-ink: #6e5700;
+  --color-risk-warning: #8c7b50;
+  --color-risk-warning-tint: #f2eee4;
+  --color-risk-warning-ink: #5e5236;
+  --color-risk-green: #2e7d4f;
+  --color-risk-green-tint: #e6f2ea;
+  --color-risk-green-ink: #1f5e3b;
+  --color-risk-unknown: #6b7680;
+  --color-risk-unknown-tint: #eef0f2;
+  --color-risk-unknown-ink: #46505a;
 
   /* ---------- Shape ---------- */
   --radius-xs: 0.375rem;
@@ -102,20 +126,12 @@
   --radius-panel: 1.75rem;
   --radius-pill: 9999px;
 
-  /* ---------- Glass: three levels ---------- */
-  --blur-glass-panel: 24px;
-  --blur-glass-card: 20px;
-  --blur-glass-chip: 16px;
-  --blur-glass: var(--blur-glass-card);
+  /* ---------- Glass: the sticky header only ---------- */
+  --blur-header: 14px;
 
-  /* ---------- Elevation ---------- */
-  --shadow-glass: inset 0 1px 0 0 rgb(255 255 255 / 0.09), 0 24px 48px -28px rgb(0 0 0 / 0.65);
-  --shadow-lift:
-    inset 0 1px 0 0 rgb(255 255 255 / 0.1), 0 40px 80px -36px rgb(0 0 0 / 0.75),
-    0 12px 24px -16px rgb(0 0 0 / 0.5);
-  --shadow-glow-turquoise:
-    0 0 0 1px rgb(46 196 182 / 0.35), 0 10px 32px -8px rgb(46 196 182 / 0.45);
-  --shadow-glow-gold: 0 0 0 1px rgb(232 176 75 / 0.35), 0 10px 32px -8px rgb(232 176 75 / 0.4);
+  /* ---------- Elevation: soft, ink-tinted ---------- */
+  --shadow-card: 0 1px 2px rgb(28 37 48 / 0.04), 0 6px 20px -10px rgb(28 37 48 / 0.1);
+  --shadow-lift: 0 2px 6px rgb(28 37 48 / 0.05), 0 22px 48px -22px rgb(28 37 48 / 0.2);
 
   /* ---------- Motion (CSS side; Framer presets live in ./motion.ts) ---------- */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -127,7 +143,7 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   /* Spacing rhythm */
   --space-gutter: clamp(1.25rem, 0.6rem + 3vw, 2.5rem);
@@ -140,10 +156,4 @@
   --duration-fast: 160ms;
   --duration-base: 260ms;
   --duration-slow: 520ms;
-
-  /* Fine grain, white at ~6% alpha; tiled on the page and on glass. */
-  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-
-  /* The same grain in ink, for the paper section. */
-  --noise-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.12 0 0 0 0 0.11 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

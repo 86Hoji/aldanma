@@ -12,7 +12,7 @@ import { Stat } from '@/components/ui/Stat';
 const MAX_CELLS = 160;
 
 /**
- * One thin cell per checked ad; the ones that asked for money light up gold, one after another,
+ * One thin cell per checked ad; the ones that asked for money light up white, one after another,
  * so the share reads as a count of real ads, not an abstract percentage.
  */
 function AdLedger({ total, asking }: { total: number; asking: number }) {
@@ -34,69 +34,74 @@ function AdLedger({ total, asking }: { total: number; asking: number }) {
               key={i}
               className={cn(
                 'h-3 rounded-[2px] transition-colors duration-500',
-                on && i < asking ? 'bg-gold' : 'bg-white/10',
+                on && i < asking ? 'bg-on-band' : 'bg-band-line',
               )}
               style={{ transitionDelay: on ? `${0.2 + i * 0.02}s` : '0s' }}
             />
           ))}
         </div>
       ) : (
-        <div aria-hidden className="h-3 overflow-hidden rounded-pill bg-white/10">
+        <div aria-hidden className="h-3 overflow-hidden rounded-pill bg-band-line">
           <div
-            className="h-full origin-left rounded-pill bg-gold transition-transform duration-1000 ease-out-expo"
+            className="h-full origin-left rounded-pill bg-on-band transition-transform duration-1000 ease-out-expo"
             style={{ transform: `scaleX(${on ? share / 100 : 0})` }}
           />
         </div>
       )}
-      <p className="text-[0.9375rem] text-ink-muted">
+      <p className="text-[0.9375rem] text-on-band-muted">
         {t('landing.numbers.share', { share, asking, total })}
       </p>
     </div>
   );
 }
 
-/** A compact band of live counts straight from GET /stats. */
+/** A compact dark band of live counts straight from GET /stats. */
 export default function LiveNumbers() {
   const { t } = useTranslation();
   const stats = useStats();
   const s = stats.data;
 
   return (
-    <section
-      aria-labelledby="numbers-title"
-      className="relative border-y border-white/8 bg-night-950/45"
-    >
+    <section aria-labelledby="numbers-title" className="relative bg-band text-on-band">
       <Container className="py-14 sm:py-16">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
-          <h2 id="numbers-title" className="text-lg font-semibold text-ink sm:text-xl">
+          <h2 id="numbers-title" className="text-lg font-semibold text-on-band sm:text-xl">
             {t('landing.numbers.title')}
           </h2>
-          <DataAsOf value={s?.data_as_of} />
+          <DataAsOf value={s?.data_as_of} onBand />
         </div>
 
         {stats.isError ? (
-          <ErrorState error={stats.error} onRetry={() => void stats.refetch()} className="mt-8" />
+          <ErrorState
+            error={stats.error}
+            onRetry={() => void stats.refetch()}
+            className="card mt-8"
+          />
         ) : (
           <>
             <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
-              <Stat value={s?.ads_checked} label={t('landing.numbers.adsChecked')} />
+              <Stat value={s?.ads_checked} label={t('landing.numbers.adsChecked')} tone="onBand" />
               <Stat
                 value={s?.ads_asking_money}
                 label={t('landing.numbers.adsAskingMoney')}
-                tone="gold"
+                tone="onBand"
               />
               <Stat
                 value={s?.agencies_in_registry}
                 label={t('landing.numbers.agencies')}
-                tone="turquoise"
+                tone="onBand"
               />
-              <Stat value={s?.revoked_licenses} label={t('landing.numbers.revoked')} />
+              <Stat
+                value={s?.revoked_licenses}
+                label={t('landing.numbers.revoked')}
+                tone="onBand"
+              />
             </div>
             {s && <AdLedger total={s.ads_checked} asking={s.ads_asking_money} />}
           </>
         )}
 
-        <p className="mt-6 text-sm text-ink-muted">{t('landing.numbers.source')}</p>
+        <p className="mt-6 text-sm text-on-band-muted">{t('landing.numbers.source')}</p>
       </Container>
     </section>
   );

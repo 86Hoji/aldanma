@@ -48,14 +48,20 @@ function Barcode({ seed }: { seed: string }) {
 function BoardingPass({ item }: { item: SegmentCopy }) {
   const { t } = useTranslation();
   return (
-    <motion.li variants={reveal} whileHover={{ y: -4 }} transition={spring.gentle}>
-      <article className="pass glass-card flex h-full flex-col overflow-hidden sm:flex-row">
+    <motion.li
+      variants={reveal}
+      whileHover={{ y: -4 }}
+      transition={spring.gentle}
+      // The pass is masked (notches), which would clip a box-shadow: the shadow follows the mask.
+      className="drop-shadow-[0_8px_18px_rgb(28_37_48/0.08)]"
+    >
+      <article className="pass card flex h-full flex-col overflow-hidden sm:flex-row">
         <div className="flex-1 p-6 sm:p-7">
           <div className="flex items-start justify-between gap-4">
-            <h3 className="text-[1.375rem] leading-tight tracking-[-0.03em] text-ink sm:text-2xl">
+            <h3 className="text-[1.375rem] leading-tight tracking-[-0.015em] text-ink sm:text-2xl">
               {item.title}
             </h3>
-            <span className="figures shrink-0 pt-1 text-sm font-semibold text-gold">
+            <span className="figures shrink-0 pt-1 text-sm font-semibold text-primary">
               {item.code}
             </span>
           </div>
@@ -68,11 +74,11 @@ function BoardingPass({ item }: { item: SegmentCopy }) {
             </div>
             <div
               aria-hidden
-              className="relative h-px flex-1 border-t border-dashed border-turquoise/45"
+              className="relative h-px flex-1 border-t border-dashed border-primary/40"
             >
               <Plane
                 size={15}
-                className="absolute -top-2 left-1/2 -translate-x-1/2 rotate-45 bg-transparent text-turquoise"
+                className="absolute -top-2 left-1/2 -translate-x-1/2 rotate-45 bg-transparent text-primary"
               />
             </div>
             <div className="text-right">
@@ -97,9 +103,9 @@ function BoardingPass({ item }: { item: SegmentCopy }) {
                   {item.flags.map((flag) => (
                     <li
                       key={flag}
-                      className="inline-flex items-center gap-1.5 rounded-pill bg-white/[0.045] px-3 py-1.5 text-sm text-ink-muted ring-1 ring-white/10 ring-inset"
+                      className="inline-flex items-center gap-1.5 rounded-pill bg-page px-3 py-1.5 text-sm text-ink-muted ring-1 ring-line ring-inset"
                     >
-                      <span aria-hidden className="size-1 rounded-full bg-gold" />
+                      <span aria-hidden className="size-1 rounded-full bg-ink-muted" />
                       {flag}
                     </li>
                   ))}
@@ -109,15 +115,15 @@ function BoardingPass({ item }: { item: SegmentCopy }) {
           </dl>
         </div>
 
-        <div className="pass-stub flex shrink-0 items-center justify-between gap-4 border-t border-dashed border-white/20 px-6 py-5 sm:flex-col sm:items-start sm:border-t-0 sm:border-l sm:py-7">
+        <div className="pass-stub flex shrink-0 items-center justify-between gap-4 border-t border-dashed border-ink-faint bg-well px-6 py-5 sm:flex-col sm:items-start sm:border-t-0 sm:border-l sm:py-7">
           <div>
             <p className="text-[0.9375rem] font-semibold text-ink">{t('landing.segments.price')}</p>
             {item.priceTerms ? (
-              <p className="mt-2 max-w-[12rem] text-base leading-snug font-semibold text-gold">
+              <p className="mt-2 max-w-[12rem] text-base leading-snug font-semibold text-primary">
                 {item.priceTerms}
               </p>
             ) : (
-              <p className="display-figures mt-2 text-3xl leading-none font-medium text-gold">
+              <p className="display-figures mt-2 text-3xl leading-none text-primary">
                 {item.price}
               </p>
             )}
@@ -129,7 +135,7 @@ function BoardingPass({ item }: { item: SegmentCopy }) {
             <Barcode seed={item.code} />
             <Link
               to="/check"
-              className="group inline-flex items-center gap-1 rounded text-sm font-semibold text-turquoise-bright"
+              className="group inline-flex items-center gap-1 rounded text-sm font-semibold text-primary hover:text-primary-hover"
             >
               {t('landing.segments.check')}
               <ArrowRight

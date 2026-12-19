@@ -66,7 +66,7 @@ export function TelegramPost({
             'radial-gradient(70% 60% at 25% 95%, var(--color-tg-wall-2), transparent 75%)',
         }}
       >
-        <p className="mx-auto w-fit rounded-full bg-black/20 px-2.5 py-0.5 text-[0.8125rem] font-medium text-white">
+        <p className="mx-auto w-fit rounded-full bg-black/50 px-2.5 py-0.5 text-[0.8125rem] font-medium text-white">
           {date}
         </p>
 
@@ -79,7 +79,7 @@ export function TelegramPost({
                 {reactions.map((r) => (
                   <span
                     key={r.emoji}
-                    className="inline-flex h-7 items-center gap-1 rounded-full bg-tg-link/12 px-2 text-[0.8125rem] font-semibold text-tg-link"
+                    className="inline-flex h-7 items-center gap-1 rounded-full bg-tg-link/12 px-2 text-[0.8125rem] font-semibold text-tg-reaction"
                   >
                     <span aria-hidden>{r.emoji}</span>
                     {r.count}

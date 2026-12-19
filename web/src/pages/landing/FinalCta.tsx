@@ -26,15 +26,16 @@ function RoundTrip({ still }: { still: boolean }) {
     <svg viewBox="0 0 600 340" fill="none" aria-hidden className="h-full w-full">
       <motion.path
         d={out}
-        stroke="var(--color-turquoise)"
+        stroke="var(--color-on-band)"
+        strokeOpacity="0.55"
         strokeWidth="1.6"
         strokeLinecap="round"
         {...draw(0.2)}
       />
       <motion.path
         d={back}
-        stroke="var(--color-gold)"
-        strokeOpacity="0.8"
+        stroke="var(--color-on-band)"
+        strokeOpacity="0.35"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeDasharray="2 7"
@@ -44,17 +45,19 @@ function RoundTrip({ still }: { still: boolean }) {
         cx="520"
         cy="150"
         r="7"
-        stroke="var(--color-turquoise)"
+        stroke="var(--color-on-band)"
+        strokeOpacity="0.7"
         strokeWidth="1.6"
-        fill="var(--color-night-800)"
+        fill="var(--color-band)"
       />
-      <circle cx="70" cy="252" r="13" stroke="var(--color-gold)" strokeOpacity="0.35" />
-      <circle cx="70" cy="252" r="5.5" fill="var(--color-gold)" />
+      <circle cx="70" cy="252" r="13" stroke="var(--color-on-band)" strokeOpacity="0.3" />
+      {/* Home, in the one small turquoise accent. */}
+      <circle cx="70" cy="252" r="5.5" fill="var(--color-turquoise)" />
       <text
         x="58"
         y="296"
         className="font-mono text-[13px] tracking-[0.14em]"
-        fill="var(--color-gold)"
+        fill="var(--color-on-band-muted)"
       >
         TAS
       </text>
@@ -69,7 +72,7 @@ export default function FinalCta() {
   return (
     <section
       aria-labelledby="final-title"
-      className="relative overflow-hidden border-t border-white/8 pt-(--space-section) pb-[calc(var(--space-section)*0.8)]"
+      className="relative overflow-hidden bg-band pt-(--space-section) pb-[calc(var(--space-section)*0.8)] text-on-band"
     >
       <div
         aria-hidden
@@ -86,17 +89,17 @@ export default function FinalCta() {
           whileInView="visible"
           viewport={viewportOnce}
         >
-          <motion.h2 variants={reveal} id="final-title" className="text-display text-ink">
+          <motion.h2 variants={reveal} id="final-title" className="text-display text-on-band">
             {t('landing.final.title')}
           </motion.h2>
-          <motion.p variants={reveal} className="mt-6 max-w-xl text-lede text-ink-muted">
+          <motion.p variants={reveal} className="mt-6 max-w-xl text-lede text-on-band-muted">
             {t('landing.final.lede')}
           </motion.p>
           <motion.div variants={reveal} className="mt-10 flex flex-wrap gap-3">
-            <Button to="/#check" size="lg" iconEnd={ArrowRight}>
+            <Button to="/#check" size="lg" variant="inverse" iconEnd={ArrowRight}>
               {t('cta.check')}
             </Button>
-            <Button href={BOT_URL} size="lg" variant="ghost" icon={Send}>
+            <Button href={BOT_URL} size="lg" variant="inverseGhost" icon={Send}>
               {t('cta.bot')}
             </Button>
           </motion.div>

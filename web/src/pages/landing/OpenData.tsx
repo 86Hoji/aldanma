@@ -32,8 +32,8 @@ export default function OpenData() {
           </div>
         </div>
 
-        <p className="figures mt-10 inline-flex max-w-full items-center gap-2 rounded-xl bg-night-950/60 px-4 py-3 text-sm text-ink-muted ring-1 ring-white/10 ring-inset">
-          <span className="font-semibold text-turquoise-bright">GET</span>
+        <p className="figures mt-10 inline-flex max-w-full items-center gap-2 rounded-xl bg-surface px-4 py-3 text-sm text-ink-muted ring-1 ring-line ring-inset">
+          <span className="font-semibold text-primary">GET</span>
           <span className="truncate">/api/v1/datasets/agencies?format=csv</span>
         </p>
 
@@ -45,7 +45,7 @@ export default function OpenData() {
               <table className="w-full border-collapse text-left sm:min-w-[40rem]">
                 <caption className="sr-only">{t('landing.data.caption')}</caption>
                 <thead>
-                  <tr className="border-b border-white/15 text-sm text-ink-muted">
+                  <tr className="border-b border-ink-faint text-sm text-ink-muted">
                     <th scope="col" className="py-3 pr-4 font-medium">
                       {t('landing.data.columns.title')}
                     </th>
@@ -71,9 +71,9 @@ export default function OpenData() {
                 >
                   {datasets.isPending
                     ? Array.from({ length: 4 }, (_, i) => (
-                        <tr key={i} aria-hidden className="border-b border-white/8">
+                        <tr key={i} aria-hidden className="border-b border-line">
                           <td colSpan={5} className="py-4">
-                            <span className="block h-5 w-2/3 animate-pulse rounded bg-white/6" />
+                            <span className="block h-5 w-2/3 animate-pulse rounded bg-line" />
                           </td>
                         </tr>
                       ))
@@ -81,7 +81,7 @@ export default function OpenData() {
                         <motion.tr
                           key={d.name}
                           variants={reveal}
-                          className="border-b border-white/8 transition-colors hover:bg-white/[0.03]"
+                          className="border-b border-line transition-colors hover:bg-surface"
                         >
                           <th
                             scope="row"
@@ -89,10 +89,10 @@ export default function OpenData() {
                           >
                             {d.title}
                           </th>
-                          <td className="figures hidden py-4 pr-4 text-sm text-turquoise-bright sm:table-cell">
+                          <td className="figures hidden py-4 pr-4 text-sm text-ink-muted sm:table-cell">
                             {d.name}
                           </td>
-                          <td className="figures py-4 pr-4 text-right text-base text-gold">
+                          <td className="figures py-4 pr-4 text-right text-base font-semibold text-ink">
                             {formatNumber(d.rows, lang)}
                           </td>
                           <td className="figures hidden py-4 pr-4 text-sm text-ink-muted sm:table-cell">
@@ -103,7 +103,7 @@ export default function OpenData() {
                               <a
                                 key={f}
                                 href={datasetDownloadUrl(d.name, f)}
-                                className="figures ml-3 text-sm text-ink underline decoration-white/25 underline-offset-4 first:ml-0 hover:decoration-turquoise-bright"
+                                className="figures ml-3 text-sm text-primary underline decoration-primary/30 underline-offset-4 first:ml-0 hover:decoration-primary"
                                 aria-label={`${d.title} — ${f.toUpperCase()}`}
                               >
                                 {f}

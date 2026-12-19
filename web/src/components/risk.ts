@@ -4,8 +4,10 @@
  *
  * Class strings are written out in full so Tailwind can see them.
  * Icons are lucide (https://lucide.dev): `icon` is the name, RISK_ICON maps it to the component.
- * Glow: put `cssVar` into the `--risk` custom property and use the `risk-glow` utility
- * (see RiskBadge); styles never name a risk colour directly.
+ *
+ * Each level has three shades (tokens.css): the colour, a light tint and a dark ink of the same
+ * hue. Text always uses the ink (AA on white and on the tint); the colour itself is for icons,
+ * dots and bars only, because high and medium are under 4.5:1 on white. No glow anywhere.
  */
 import {
   CircleAlert,
@@ -47,55 +49,86 @@ export interface RiskMeta {
   token: RiskToken;
   /** CSS custom property, for inline styles / SVG (e.g. graph nodes). */
   cssVar: string;
+  /** Text in the level's dark ink: AA on white and on the tint. */
   text: string;
+  /** Icons and marks in the level's own colour (non-text, 3:1 or better). */
+  icon: string;
+  /** Solid fill in the level's colour: dots, bars, a top rule. Never behind text. */
   bg: string;
+  /** Light tint, behind ink text (badges). */
+  tint: string;
+  /** Hairline in the level's colour, for badges on the tint. */
+  ring: string;
   border: string;
-  icon: RiskIconName;
+  iconName: RiskIconName;
   /** i18next key. */
   labelKey: string;
 }
 
-const TOKENS: Record<RiskToken, Pick<RiskMeta, 'token' | 'cssVar' | 'text' | 'bg' | 'border'>> = {
+type TokenMeta = Pick<
+  RiskMeta,
+  'token' | 'cssVar' | 'text' | 'icon' | 'bg' | 'tint' | 'ring' | 'border'
+>;
+
+const TOKENS: Record<RiskToken, TokenMeta> = {
   red: {
     token: 'red',
     cssVar: 'var(--color-risk-red)',
-    text: 'text-risk-red',
+    text: 'text-risk-red-ink',
+    icon: 'text-risk-red',
     bg: 'bg-risk-red',
+    tint: 'bg-risk-red-tint',
+    ring: 'ring-risk-red/30',
     border: 'border-risk-red',
   },
   high: {
     token: 'high',
     cssVar: 'var(--color-risk-high)',
-    text: 'text-risk-high',
+    text: 'text-risk-high-ink',
+    icon: 'text-risk-high',
     bg: 'bg-risk-high',
+    tint: 'bg-risk-high-tint',
+    ring: 'ring-risk-high/30',
     border: 'border-risk-high',
   },
   medium: {
     token: 'medium',
     cssVar: 'var(--color-risk-medium)',
-    text: 'text-risk-medium',
+    text: 'text-risk-medium-ink',
+    icon: 'text-risk-medium',
     bg: 'bg-risk-medium',
+    tint: 'bg-risk-medium-tint',
+    ring: 'ring-risk-medium/30',
     border: 'border-risk-medium',
   },
   warning: {
     token: 'warning',
     cssVar: 'var(--color-risk-warning)',
-    text: 'text-risk-warning',
+    text: 'text-risk-warning-ink',
+    icon: 'text-risk-warning',
     bg: 'bg-risk-warning',
+    tint: 'bg-risk-warning-tint',
+    ring: 'ring-risk-warning/30',
     border: 'border-risk-warning',
   },
   green: {
     token: 'green',
     cssVar: 'var(--color-risk-green)',
-    text: 'text-risk-green',
+    text: 'text-risk-green-ink',
+    icon: 'text-risk-green',
     bg: 'bg-risk-green',
+    tint: 'bg-risk-green-tint',
+    ring: 'ring-risk-green/30',
     border: 'border-risk-green',
   },
   unknown: {
     token: 'unknown',
     cssVar: 'var(--color-risk-unknown)',
-    text: 'text-risk-unknown',
+    text: 'text-risk-unknown-ink',
+    icon: 'text-risk-unknown',
     bg: 'bg-risk-unknown',
+    tint: 'bg-risk-unknown-tint',
+    ring: 'ring-risk-unknown/30',
     border: 'border-risk-unknown',
   },
 };
@@ -106,25 +139,25 @@ const TOKENS: Record<RiskToken, Pick<RiskMeta, 'token' | 'cssVar' | 'text' | 'bg
  * green "Jiddiy belgi topilmadi" · unknown "Aniqlanmadi" (uz; ru in ru.json).
  */
 export const RISK_LEVEL: Record<RiskLevel, RiskMeta> = {
-  red: { ...TOKENS.red, icon: 'shield-x', labelKey: 'risk.red' },
-  high: { ...TOKENS.high, icon: 'shield-alert', labelKey: 'risk.high' },
-  medium: { ...TOKENS.medium, icon: 'triangle-alert', labelKey: 'risk.medium' },
-  green: { ...TOKENS.green, icon: 'shield-check', labelKey: 'risk.green' },
-  unknown: { ...TOKENS.unknown, icon: 'circle-help', labelKey: 'risk.unknown' },
+  red: { ...TOKENS.red, iconName: 'shield-x', labelKey: 'risk.red' },
+  high: { ...TOKENS.high, iconName: 'shield-alert', labelKey: 'risk.high' },
+  medium: { ...TOKENS.medium, iconName: 'triangle-alert', labelKey: 'risk.medium' },
+  green: { ...TOKENS.green, iconName: 'shield-check', labelKey: 'risk.green' },
+  unknown: { ...TOKENS.unknown, iconName: 'circle-help', labelKey: 'risk.unknown' },
 };
 
 export const FLAG_WEIGHT: Record<FlagWeight, RiskMeta> = {
-  red: { ...TOKENS.red, icon: 'shield-x', labelKey: 'flag.red' },
-  high: { ...TOKENS.high, icon: 'shield-alert', labelKey: 'flag.high' },
-  medium: { ...TOKENS.medium, icon: 'triangle-alert', labelKey: 'flag.medium' },
-  warning: { ...TOKENS.warning, icon: 'circle-alert', labelKey: 'flag.warning' },
+  red: { ...TOKENS.red, iconName: 'shield-x', labelKey: 'flag.red' },
+  high: { ...TOKENS.high, iconName: 'shield-alert', labelKey: 'flag.high' },
+  medium: { ...TOKENS.medium, iconName: 'triangle-alert', labelKey: 'flag.medium' },
+  warning: { ...TOKENS.warning, iconName: 'circle-alert', labelKey: 'flag.warning' },
 };
 
 export const FACT_STATUS: Record<FactStatus, RiskMeta> = {
-  ok: { ...TOKENS.green, icon: 'circle-check', labelKey: 'fact.ok' },
-  bad: { ...TOKENS.red, icon: 'shield-x', labelKey: 'fact.bad' },
-  missing: { ...TOKENS.medium, icon: 'circle-minus', labelKey: 'fact.missing' },
-  unknown: { ...TOKENS.unknown, icon: 'circle-help', labelKey: 'fact.unknown' },
+  ok: { ...TOKENS.green, iconName: 'circle-check', labelKey: 'fact.ok' },
+  bad: { ...TOKENS.red, iconName: 'shield-x', labelKey: 'fact.bad' },
+  missing: { ...TOKENS.medium, iconName: 'circle-minus', labelKey: 'fact.missing' },
+  unknown: { ...TOKENS.unknown, iconName: 'circle-help', labelKey: 'fact.unknown' },
 };
 
 export const riskLevelMeta = (level: RiskLevel): RiskMeta => RISK_LEVEL[level];

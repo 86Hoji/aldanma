@@ -7,7 +7,8 @@ import { cn } from '../cn';
 
 const MotionLink = motion.create(Link);
 
-export type ButtonVariant = 'primary' | 'ghost';
+/** inverse / inverseGhost: on the dark band (numbers, final call). */
+export type ButtonVariant = 'primary' | 'ghost' | 'inverse' | 'inverseGhost';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface BaseProps {
@@ -47,12 +48,10 @@ interface NativeProps extends BaseProps {
 export type ButtonProps = ToProps | HrefProps | NativeProps;
 
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: cn(
-    'bg-turquoise text-night-950',
-    'shadow-[inset_0_1px_0_rgb(255_255_255/0.35),var(--shadow-glow-turquoise)]',
-    'hover:bg-turquoise-bright',
-  ),
-  ghost: cn('glass-chip text-ink', 'hover:border-turquoise/45 hover:bg-white/8'),
+  primary: 'bg-primary text-white shadow-card hover:bg-primary-hover',
+  ghost: 'chip text-ink hover:border-primary/40 hover:bg-primary-soft hover:text-primary-hover',
+  inverse: 'bg-surface text-ink hover:bg-page',
+  inverseGhost: 'border border-band-line text-on-band hover:border-on-band-muted',
 };
 
 const SIZE: Record<ButtonSize, string> = {
@@ -63,7 +62,7 @@ const SIZE: Record<ButtonSize, string> = {
 
 const ICON_SIZE: Record<ButtonSize, number> = { sm: 16, md: 18, lg: 19 };
 
-/** Primary (turquoise) or ghost (glass) action. Lifts on hover, presses on tap. */
+/** Primary (solid blue-green) or ghost (white, outlined) action. Lifts on hover, presses on tap. */
 export function Button(props: ButtonProps) {
   const {
     variant = 'primary',

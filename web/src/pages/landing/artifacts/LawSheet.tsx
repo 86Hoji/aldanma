@@ -138,7 +138,7 @@ export function LawSheet({ copy, className }: { copy: LawSheetCopy; className?: 
       ref={ref}
       className={cn(
         'relative bg-paper-sheet px-6 pt-9 pb-28 font-document text-[0.9375rem] leading-[1.6] text-paper-ink sm:px-10 sm:pt-12 sm:pb-32 sm:text-base',
-        'shadow-[0_1px_0_rgb(0_0_0/0.05),0_2px_6px_-2px_rgb(60_45_20/0.18),0_30px_60px_-30px_rgb(60_45_20/0.45)]',
+        'shadow-lift ring-1 ring-paper-line',
         className,
       )}
     >

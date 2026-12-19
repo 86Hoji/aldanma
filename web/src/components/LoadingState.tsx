@@ -29,7 +29,7 @@ export function LoadingState({ variant = 'default', label, className }: LoadingS
     >
       <motion.span
         aria-hidden
-        className="block size-8 rounded-pill border-4 border-border border-t-accent"
+        className="block size-8 rounded-pill border-4 border-line border-t-primary"
         animate={{ rotate: 360 }}
         transition={{ repeat: Infinity, duration: 0.9, ease: 'linear' }}
       />

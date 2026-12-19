@@ -26,7 +26,8 @@ function BeatLine({
   const at = ARRIVE[index] ?? 0;
   const next = ARRIVE[index + 1] ?? END_AT;
   // In, then dimmed once the next beat takes over: the earlier steps stay as the path so far.
-  const opacity = useTransform(progress, [at, at + FADE, next, next + FADE], [0, 1, 1, 0.32]);
+  // Dimmed, not faded out: at 0.65 the ink still reads at AA (4.7:1) on the page.
+  const opacity = useTransform(progress, [at, at + FADE, next, next + FADE], [0, 1, 1, 0.65]);
   const y = useTransform(progress, [at, at + FADE], [28, 0]);
   const dot = useTransform(progress, [at, at + FADE / 2], [0, 1]);
   return (
@@ -34,9 +35,9 @@ function BeatLine({
       <motion.span
         aria-hidden
         style={{ scale: dot }}
-        className="absolute top-[0.55em] left-0 size-3 rounded-full bg-gold sm:size-3.5"
+        className="absolute top-[0.55em] left-0 size-3 rounded-full bg-primary sm:size-3.5"
       />
-      <p className="font-display text-[clamp(1.5rem,0.9rem+2.4vw,3.25rem)] leading-[1.08] tracking-[-0.035em] text-ink">
+      <p className="font-display text-[clamp(1.5rem,0.9rem+2.4vw,3.25rem)] leading-[1.12] font-semibold tracking-[-0.02em] text-ink">
         {beat.title}
       </p>
       <p className="mt-2 max-w-xl text-base leading-relaxed text-ink-muted sm:mt-3 sm:text-lg">
@@ -64,7 +65,7 @@ export default function Story() {
 
   const closing = (
     <>
-      <p className="font-display text-[clamp(1.375rem,0.95rem+1.6vw,2.5rem)] leading-[1.12] tracking-[-0.03em] text-turquoise-bright">
+      <p className="font-display text-[clamp(1.375rem,0.95rem+1.6vw,2.5rem)] leading-[1.16] font-semibold tracking-[-0.018em] text-primary">
         {t('landing.story.end')}
       </p>
       <a
@@ -86,10 +87,10 @@ export default function Story() {
           <h2 id="story-title" className="sr-only">
             {t('landing.story.label')}
           </h2>
-          <ol className="space-y-10 border-l border-gold/40 pl-8">
+          <ol className="space-y-10 border-l-2 border-primary/30 pl-8">
             {beats.map((beat) => (
               <li key={beat.title}>
-                <p className="font-display text-[clamp(1.5rem,0.9rem+2.4vw,3.25rem)] leading-[1.08] tracking-[-0.035em] text-ink">
+                <p className="font-display text-[clamp(1.5rem,0.9rem+2.4vw,3.25rem)] leading-[1.12] font-semibold tracking-[-0.02em] text-ink">
                   {beat.title}
                 </p>
                 <p className="mt-3 max-w-xl text-lg leading-relaxed text-ink-muted">{beat.text}</p>
@@ -110,12 +111,12 @@ export default function Story() {
             {t('landing.story.label')}
           </h2>
           <div className="relative">
-            {/* The route so far: a gold line drawn by the scroll, through each beat's dot. */}
+            {/* The route so far: a line drawn by the scroll, through each beat's dot. */}
             <div
               aria-hidden
-              className="absolute top-[0.9em] bottom-24 left-[0.3125rem] w-px bg-white/10 sm:left-[0.40625rem]"
+              className="absolute top-[0.9em] bottom-24 left-[0.3125rem] w-px bg-line sm:left-[0.40625rem]"
             >
-              <motion.div className="h-full origin-top bg-gold/70" style={{ scaleY: line }} />
+              <motion.div className="h-full origin-top bg-primary/70" style={{ scaleY: line }} />
             </div>
             <ol className="space-y-8 sm:space-y-12">
               {beats.map((beat, i) => (

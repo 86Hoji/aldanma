@@ -31,14 +31,8 @@ export default function LawVsAd() {
   return (
     <section
       aria-labelledby="law-title"
-      className="relative overflow-hidden bg-paper py-(--space-section) text-paper-ink"
+      className="relative overflow-hidden border-y border-line bg-paper py-(--space-section) text-paper-ink"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-70"
-        style={{ backgroundImage: 'var(--noise-ink)' }}
-      />
-
       <Container className="relative grid items-center gap-x-10 gap-y-14 lg:grid-cols-12">
         <motion.figure
           className="lg:col-span-6 xl:col-span-5"
@@ -64,7 +58,7 @@ export default function LawVsAd() {
         <div className="flex flex-col gap-14 lg:col-span-6 xl:contents">
           <motion.h2
             id="law-title"
-            className="text-[clamp(1.625rem,0.95rem+1.35vw,2.25rem)] leading-[1.12] tracking-[-0.035em] xl:col-span-3"
+            className="text-[clamp(1.625rem,0.95rem+1.35vw,2.25rem)] leading-[1.16] font-semibold tracking-[-0.018em] xl:col-span-3"
             variants={staggerChildren(0.25)}
             initial="hidden"
             whileInView="visible"

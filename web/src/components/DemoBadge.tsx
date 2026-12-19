@@ -13,7 +13,7 @@ export function DemoBadge({ isDemo, className }: DemoBadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-pill border border-risk-warning px-3 py-0.5 text-xs font-medium text-risk-warning',
+        'inline-flex items-center rounded-pill border border-line-strong bg-surface px-3 py-0.5 text-xs font-medium text-ink-muted',
         className,
       )}
     >

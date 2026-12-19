@@ -9,7 +9,7 @@ import { BOT_URL, REGISTRY_URL } from '@/lib/links';
 
 function FooterLink({ to, href, children }: { to?: string; href?: string; children: ReactNode }) {
   const cls =
-    'inline-flex items-center gap-1 rounded text-sm text-ink-muted transition-colors duration-200 hover:text-turquoise-bright';
+    'inline-flex items-center gap-1 rounded text-sm text-ink-muted transition-colors duration-200 hover:text-primary';
   if (href) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
@@ -28,7 +28,7 @@ function FooterLink({ to, href, children }: { to?: string; href?: string; childr
 export function SiteFooter() {
   const { t } = useTranslation();
   return (
-    <footer className="relative border-t border-white/8">
+    <footer className="relative border-t border-line bg-surface">
       <Container className="grid gap-12 py-14 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-5">
           <Wordmark />
@@ -75,7 +75,7 @@ export function SiteFooter() {
           <p className="text-sm font-semibold text-ink">{t('footer.hotline')}</p>
           <a
             href="tel:1282"
-            className="figures mt-4 block w-fit rounded text-5xl font-medium text-gold transition-colors hover:text-gold-soft"
+            className="figures mt-4 block w-fit rounded text-5xl font-medium text-primary transition-colors hover:text-primary-hover"
           >
             1282
           </a>
@@ -84,7 +84,7 @@ export function SiteFooter() {
         </div>
       </Container>
 
-      <Container className="flex flex-col gap-2 border-t border-white/6 py-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+      <Container className="flex flex-col gap-2 border-t border-line py-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
         <span>{t('footer.rights')}</span>
         <span>{t('footer.tagline')}</span>
       </Container>
