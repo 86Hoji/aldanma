@@ -89,6 +89,12 @@ T = {
         "uz": "Chet elda ishga joylashtirish faqat litsenziyali xususiy bandlik agentligi orqali mumkin. Xizmat haqi faqat yozma shartnoma bo'yicha olinadi: pul bankdagi maxsus depozitga qo'yiladi va agentlik majburiyatini bajargandan keyingina unga o'tadi. Shartnoma \"Xorijda ish\" tizimida ro'yxatdan o'tkaziladi.",
         "ru": "Трудоустройство за рубежом — только через лицензированное частное агентство занятости. Плата за услуги — только по письменному договору: деньги вносятся на специальный депозит в банке и переходят агентству лишь после выполнения обязательств. Договор регистрируется в системе «Xorijda ish».",
     },
+    "law_article": {"uz": "ZRU-501, 15-modda (ZRU-1095, 11.11.2025 tahririda)",
+                    "ru": "ЗРУ-501, статья 15 (в редакции ЗРУ-1095 от 11.11.2025)"},
+    "contract_registration": {
+        "uz": "To'lashdan oldin agentlikdan shartnoma \"Xorijda ish\" tizimida ro'yxatdan o'tganini so'rang: pul faqat shunda, bank depoziti orqali to'lanadi",
+        "ru": "Перед оплатой спросите у агентства, зарегистрирован ли договор в системе «Xorijda ish»: платить можно только тогда и только через депозит в банке",
+    },
     "price_labor": {
         "uz": "Litsenziyali agentlik bilan: narx yozma shartnomada, to'lov bankdagi maxsus depozitga. Kartaga yoki naqd — yo'q.",
         "ru": "С лицензированным агентством: цена в письменном договоре, оплата на специальный депозит в банке. Не на карту и не наличными.",
@@ -184,6 +190,9 @@ def _facts(db: Session, ctx: rules.Context, seen: int, as_of: date, lang: Lang) 
             facts.append(Fact(key="rating", status="bad" if rating.category == "qoniqarsiz" else "ok",
                               source=Source(title=rating.source_title, url=rating.source_url), as_of=rating.updated_at,
                               text=T["rating"][lang].format(cat=rating.category, score=rating.score, period=rating.period)))
+    if ctx.segment == "labor_agency" and ex.asks_money:
+        facts.append(Fact(key="contract_registration", status="unknown", as_of=as_of,
+                          source=rules.localize(rules.SRC_PAYMENT, lang), text=T["contract_registration"][lang]))
     if ctx.segment == "wat_usa":
         key = {True: "sponsor_ok", False: "sponsor_bad", None: "sponsor_missing"}[ctx.sponsor_listed]
         status = {True: "ok", False: "bad", None: "missing"}[ctx.sponsor_listed]
@@ -198,7 +207,8 @@ def _facts(db: Session, ctx: rules.Context, seen: int, as_of: date, lang: Lang) 
 def _honest_price(ctx: rules.Context, prices: list[HonestPrice], lang: Lang) -> HonestPriceOut | None:
     asked = _money(ctx.ex.amount, ctx.ex.currency)
     if ctx.segment == "labor_agency":
-        return HonestPriceOut(text=T["price_labor"][lang], items=[], asked=asked, source=rules.SRC_PAYMENT)
+        return HonestPriceOut(text=T["price_labor"][lang], items=[], asked=asked,
+                              source=rules.localize(rules.SRC_PAYMENT, lang))
     if ctx.segment in ("wat_usa", "korea_eps") and prices:
         items = [PriceItem(label=p.label_ru if lang == "ru" else p.label_uz,
                            amount=_money(p.amount, p.currency), refundable=p.refundable) for p in prices]
@@ -260,8 +270,8 @@ def build_result(db: Session, ex: Extraction, lang: Lang, check_id: str) -> Chec
             sponsor=ex.sponsor,
         ),
         facts=_facts(db, ctx, seen, as_of, lang) if seg != "unknown" else [],
-        law=Law(applies=True, article="ZRU-501, 13 va 15-moddalar" if lang == "uz" else "ЗРУ-501, статьи 13 и 15",
-                text=T["law"][lang], source=rules.SRC_PAYMENT) if seg == "labor_agency" else None,
+        law=Law(applies=True, article=T["law_article"][lang], text=T["law"][lang],
+                source=rules.localize(rules.SRC_PAYMENT, lang)) if seg == "labor_agency" else None,
         honest_price=_honest_price(ctx, prices, lang),
         flags=flags,
         country_warning=CountryWarningOut(text=ctx.warning[0], source=ctx.warning[1]) if ctx.warning and seg != "unknown" else None,

@@ -15,12 +15,21 @@ from app.engine.extract import Extraction
 from app.models.check import Flag
 from app.models.common import Source
 
-ZRU_501 = "https://lex.uz/docs/-3992869"
+ZRU_501 = "https://lex.uz/docs/-3992869"  # Uzbek text
+ZRU_501_RU = "https://lex.uz/docs/3992894"  # Russian text
 REGISTRY_URL = "https://gov.uz/oz/migration/activity_page/xususiy-bandlik-agentliklari_"
 J1_URL = "https://www.state.gov/eca/exchange-vistor-program/j1-sponsor-directory/"
 
 SRC_LICENCE = Source(title="ZRU-501, 13-modda — lex.uz", url=ZRU_501)
 SRC_PAYMENT = Source(title="ZRU-501, 15-modda — lex.uz", url=ZRU_501)
+RU_TITLES = {SRC_LICENCE.title: "ЗРУ-501, статья 13 — lex.uz", SRC_PAYMENT.title: "ЗРУ-501, статья 15 — lex.uz"}
+
+
+def localize(source: Source | None, lang: str) -> Source | None:
+    """Law sources point to the text in the reader's language."""
+    if source is None or lang != "ru" or source.url != ZRU_501:
+        return source
+    return Source(title=RU_TITLES.get(source.title, source.title), url=ZRU_501_RU)
 SRC_REGISTRY = Source(title="Reestr — gov.uz/migration", url=REGISTRY_URL)
 SRC_J1 = Source(title="J-1 Sponsor Directory — U.S. Department of State", url=J1_URL)
 
@@ -63,6 +72,9 @@ class Rule:
     source: Callable[[Context], Source | None] = field(default=lambda c: None)
 
 
+PERSONAL = ("personal_card", "cash", "crypto")
+
+
 def _name(c: Context) -> str:
     return c.ex.agency_name or ""
 
@@ -90,21 +102,30 @@ RULES: list[Rule] = [
          "ru": "Лицензия агентства отозвана или приостановлена"},
         lambda c: SRC_REGISTRY,
     ),
+    # ZRU-501 art. 15 as amended by ZRU-1095 (11.11.2025): a licensed agency may charge, but only under a
+    # contract registered in "Xorijda ish", paid into a bank deposit. The red signal is payment outside that path.
     Rule(
-        "fee_for_placement", "red",
+        "payment_outside_deposit", "red",
         lambda c: c.segment == "labor_agency" and c.ex.asks_money and (
-            not c.licensed or c.ex.payment_method in ("personal_card", "cash", "crypto")
-            or c.ex.contract_before_departure == "no"),
-        {"uz": "Pul litsenziyasiz yoki shartnomasiz so'ralmoqda. Qonun bo'yicha xizmat haqi faqat litsenziyali agentlik bilan yozma shartnoma asosida, bankdagi maxsus depozitga to'lanadi",
-         "ru": "Деньги просят без лицензии или без договора. По закону оплата услуг — только по письменному договору с лицензированным агентством, на специальный депозит в банке"},
+            not c.licensed or c.ex.payment_method in PERSONAL),
+        {"uz": "To'lov depozit va ro'yxatdan o'tgan shartnomasiz so'ralmoqda. Qonun bo'yicha agentlik pulni faqat \"Xorijda ish\" tizimida ro'yxatdan o'tgan shartnoma bo'yicha, bankdagi maxsus depozit orqali oladi",
+         "ru": "Деньги просят мимо депозита и без зарегистрированного договора. По закону агентство получает деньги только по договору, зарегистрированному в системе «Xorijda ish», через специальный депозит в банке"},
         lambda c: SRC_PAYMENT,
     ),
     Rule(
         "personal_card", "red",
-        lambda c: c.abroad and c.ex.asks_money and c.ex.payment_method in ("personal_card", "cash", "crypto"),
-        {"uz": "Pul shaxsiy kartaga, naqd yoki kriptoda so'ralmoqda, kompaniya hisob raqamiga emas",
-         "ru": "Деньги просят на личную карту, наличными или в крипте, а не на счёт компании"},
+        lambda c: c.abroad and c.ex.asks_money and c.ex.payment_method in PERSONAL,
+        {"uz": "Pul shaxsiy kartaga, naqd yoki kriptoda so'ralmoqda — bankdagi depozitga emas, qonun himoyasidan tashqarida",
+         "ru": "Деньги просят на личную карту, наличными или в крипте — не на депозит в банке, вне защиты закона"},
         lambda c: SRC_PAYMENT if c.segment == "labor_agency" else None,
+    ),
+    Rule(
+        "contract_not_registered", "medium",
+        lambda c: c.segment == "labor_agency" and c.ex.asks_money and c.licensed
+        and c.ex.payment_method not in PERSONAL and c.ex.contract_before_departure == "not_mentioned",
+        {"uz": "Pul so'ralmoqda, lekin shartnoma haqida aytilmagan. To'lashdan oldin shartnoma \"Xorijda ish\" tizimida ro'yxatdan o'tganini tekshiring",
+         "ru": "Деньги просят, но о договоре ничего не сказано. Перед оплатой проверьте, что договор зарегистрирован в системе «Xorijda ish»"},
+        lambda c: SRC_PAYMENT,
     ),
     Rule(
         "eps_paid_selection", "red",
@@ -197,7 +218,7 @@ def evaluate(c: Context, lang: str) -> list[Flag]:
             name=_name(c), sponsor=c.ex.sponsor or "", linked=c.linked_revoked or "",
             score=c.agency.rating_score if c.agency else "", warning=c.warning[0] if c.warning else "",
         )
-        flags.append(Flag(code=rule.code, weight=rule.weight, text=text, source=rule.source(c)))
+        flags.append(Flag(code=rule.code, weight=rule.weight, text=text, source=localize(rule.source(c), lang)))
     order = {"red": 0, "high": 1, "medium": 2, "warning": 3}
     return sorted(flags, key=lambda f: order[f.weight])
 

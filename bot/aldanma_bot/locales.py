@@ -109,6 +109,10 @@ TEXTS: dict[str, dict[str, str]] = {
         "uz": "<b>{name}</b>\n\n🏛 {embassy}\n📍 {address}\n📞 {phone}\n🌐 {url}\n☎️ Migratsiya agentligi: {hotline}",
         "ru": "<b>{name}</b>\n\n🏛 {embassy}\n📍 {address}\n📞 {phone}\n🌐 {url}\n☎️ Агентство миграции: {hotline}",
     },
+    "country_fallback": {
+        "uz": "<b>{name}</b>\n\n🏛 {text}\n📞 {phone}\n🌐 {url}\n☎️ Migratsiya agentligi: {hotline}",
+        "ru": "<b>{name}</b>\n\n🏛 {text}\n📞 {phone}\n🌐 {url}\n☎️ Агентство миграции: {hotline}",
+    },
     "rules": {"uz": "Qoidalar:", "ru": "Правила:"},
     "no_mission": {
         "uz": "Bu davlatda O'zbekiston elchixonasi yo'q. Muammo bo'lsa: Migratsiya agentligi 1282.",

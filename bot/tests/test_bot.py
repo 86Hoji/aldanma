@@ -54,6 +54,13 @@ async def test_render_help():
     assert "не подключена" in render_help({"notified": 0, "country": card, "steps": ["a"]}, "ru")
 
 
+async def test_render_country_without_mission():
+    from aldanma_bot.format import render_country
+
+    text = render_country(fixture("country_LT"), "uz")
+    assert "Litva" in text and "elchixonasi yoʻq" in text and "1282" in text
+
+
 async def test_parsers():
     assert parse_country("Polshaga") == "PL" and parse_country("Южная Корея") == "KR" and parse_country("tr") == "TR"
     assert parse_country("Marsda") is None

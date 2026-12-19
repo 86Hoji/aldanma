@@ -32,8 +32,8 @@ ErrorCode = Literal[
 
 # Open strings (contract: not strict enums). Known values are documented only.
 Rating = str  # a'lo | yaxshi | qoniqarli | qoniqarsiz
-FactKey = str  # registry | license | rating | company_age | sponsor_list | payee
-FlagCode = str  # fee_for_placement | not_in_registry | ... | trap_country
+FactKey = str  # registry | license | rating | company_age | sponsor_list | payee | contract_registration
+FlagCode = str  # payment_outside_deposit | contract_not_registered | not_in_registry | ... | trap_country
 
 
 class Model(BaseModel):

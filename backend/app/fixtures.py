@@ -14,6 +14,7 @@ FIXTURE_MODELS: dict[str, tuple[str, bool]] = {
     "help_poland": ("HelpResult", False),
     "graph_demo": ("Graph", False),
     "country_PL": ("CountryCard", False),
+    "country_LT": ("CountryCard", False),
     "stats": ("Stats", False),
     "agencies_search": ("AgencySearchItem", True),
     "datasets": ("DatasetInfo", True),

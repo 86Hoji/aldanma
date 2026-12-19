@@ -15,6 +15,7 @@ from app.models import Trip as TripOut
 from app.models import TripCreate
 from app.models.common import Lang
 from app.services import notify
+from app.services.countries import contact
 
 INVITE_TTL = timedelta(hours=24)
 
@@ -179,8 +180,9 @@ def ask_for_help(db: Session, user_id: int, card_for: Callable[[str], CountryCar
     for _, member in members(db, user_id):
         lang = member.lang
         card: CountryCard = card_for(lang)
+        who, phone = contact(card, lang)
         text = T["help"][lang].format(
-            name=_name(person, lang), country=card.name, mission=card.embassy.name, phone=card.embassy.phone,
+            name=_name(person, lang), country=card.name, mission=who, phone=phone,
             message=T["help_message"][lang].format(text=message.strip()[:500]) if message and message.strip() else "",
         )
         sent += notify.send(db, member.id, text, "help", ref=card.code, location=location)

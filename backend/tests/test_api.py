@@ -64,6 +64,13 @@ def test_public_endpoints(client):
     us = client.get(f"{API}/countries/US").json()
     assert "BMT" not in us["embassy"]["name"]  # the UN mission is not a consular office
     assert client.get(f"{API}/countries/XX").status_code == 404
+    lt = client.get(f"{API}/countries/LT").json()  # no Uzbek mission: served from Riga
+    assert lt["embassy"] is None and lt["fallback"]["via_country"] == "LV" and "Riga" not in lt["fallback"]["text"]
+    mm = client.get(f"{API}/countries/MM?lang=ru").json()
+    assert mm["fallback"]["via_country"] == "TH" and mm["warnings"]
+    cz = client.get(f"{API}/countries/CZ").json()
+    assert cz["fallback"]["via_country"] is None and "1282" in cz["fallback"]["text"]
+    assert client.get(f"{API}/countries/LV").json()["consular_district"] == ["LV", "LT", "EE", "FI"]
     meta = client.get(f"{API}/meta").json()
     assert meta["version"] == "0.1.0" and meta["llm"] == "ok" and meta["data_as_of"] == "2026-12-19"
 

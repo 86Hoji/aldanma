@@ -105,9 +105,14 @@ def _pack(sections: list[str]) -> list[str]:
 
 
 def render_country(c: dict, lang: str) -> str:
-    e = c["embassy"]
-    text = t("country_card", lang, name=escape(c["name"]), embassy=escape(e["name"]), address=escape(e["address"]),
-             phone=escape(e["phone"]), url=escape(e["url"]), hotline=escape(c["hotline"]))
+    e = c.get("embassy")
+    if e:
+        text = t("country_card", lang, name=escape(c["name"]), embassy=escape(e["name"]), address=escape(e["address"]),
+                 phone=escape(e["phone"]), url=escape(e["url"]), hotline=escape(c["hotline"]))
+    else:  # no Uzbek mission in this country: the covering mission or the hotline
+        f = c.get("fallback") or {}
+        text = t("country_fallback", lang, name=escape(c["name"]), text=escape(f.get("text", "")),
+                 phone=escape(f.get("phone", "")), url=escape(f.get("url", "")), hotline=escape(c["hotline"]))
     if c.get("rules"):
         text += f"\n\n<b>{t('rules', lang)}</b>\n" + "\n".join(f"• {escape(x)}" for x in c["rules"])
     if c.get("warnings"):

@@ -32,7 +32,7 @@ def test_thailand_ad_is_red_with_sources(client, fake_llm):
     body = post(client, THAILAND).json()
     assert body["risk"]["level"] == "red" and body["segment"] == "labor_agency"
     codes = {f["code"] for f in body["flags"]}
-    assert {"not_in_registry", "fee_for_placement", "personal_card", "tourist_visa", "trap_country"} <= codes
+    assert {"not_in_registry", "payment_outside_deposit", "personal_card", "tourist_visa", "trap_country"} <= codes
     assert body["extracted"]["cards"] == ["8600 **** **** 4417"]  # never unmasked
     assert "8600123412344417" not in str(body)
     assert body["country_warning"]["source"]["url"].startswith("https://kun.uz")
@@ -154,3 +154,21 @@ def test_every_rule_has_both_languages():
     for rule in rules.RULES:
         assert rule.text["uz"] and rule.text["ru"] and rule.weight in ("red", "high", "medium", "warning")
         assert "firibgar " not in rule.text["uz"].lower() and "мошенник" not in rule.text["ru"].lower()
+
+
+def test_licensed_agency_asking_money_by_contract_is_not_red(client, fake_llm):
+    fake_llm.responses["Viza master"] = {"agency_name": "Viza master", "segment": "labor_agency", "country_code": "PL",
+                                         "visa_type": "work", "amount": 300, "currency": "USD",
+                                         "payment_method": "company_account", "contract_before_departure": "yes",
+                                         "asks_payment_before_departure": True, "cards": []}
+    body = post(client, LICENSED + " Xizmat haqi 300$, shartnoma bo'yicha bank orqali.").json()
+    codes = {f["code"] for f in body["flags"]}
+    assert body["risk"]["level"] == "green" and "payment_outside_deposit" not in codes
+    assert any(f["key"] == "contract_registration" for f in body["facts"])
+
+
+def test_law_source_follows_language(client, fake_llm):
+    fake_llm.responses["TAILAND"] = {"agency_name": "Global Work Group", "segment": "labor_agency",
+                                     "payment_method": "personal_card"}
+    body = post(client, THAILAND, lang="ru").json()
+    assert body["law"]["source"]["url"] == rules.ZRU_501_RU and "ЗРУ-1095" in body["law"]["article"]

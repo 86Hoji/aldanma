@@ -113,3 +113,9 @@ def test_reminders_once_per_date(client, telegram):
         reminders.run(db, today)  # second run sends nothing new
     mine = [p["text"] for _, p in telegram if p.get("chat_id") == 581]
     assert len(mine) == 2 and any("визы" in t and "7" in t for t in mine) and any("договор" in t for t in mine)
+
+
+def test_help_in_country_without_mission(client):
+    h = {"X-Telegram-Init-Data": init_data(user_id=591)}
+    body = client.post(f"{API}/help", headers=h, json={"country_code": "LT"}).json()
+    assert body["country"]["embassy"] is None and any("Latviya" in s for s in body["steps"])
