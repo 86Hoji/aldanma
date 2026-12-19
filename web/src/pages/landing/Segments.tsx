@@ -51,18 +51,20 @@ function BoardingPass({ item }: { item: SegmentCopy }) {
     <motion.li variants={reveal} whileHover={{ y: -4 }} transition={spring.gentle}>
       <article className="pass glass-card flex h-full flex-col overflow-hidden sm:flex-row">
         <div className="flex-1 p-6 sm:p-7">
-          <div className="eyebrow flex items-center justify-between gap-4 text-[0.6875rem] text-ink-muted">
-            <span>{t('landing.segments.pass')}</span>
-            <span className="text-gold">{item.code}</span>
+          <div className="flex items-start justify-between gap-4">
+            <h3 className="text-[1.375rem] leading-tight tracking-[-0.03em] text-ink sm:text-2xl">
+              {item.title}
+            </h3>
+            <span className="figures shrink-0 pt-1 text-sm font-semibold text-gold">
+              {item.code}
+            </span>
           </div>
-
-          <h3 className="mt-4 text-[1.625rem] leading-tight text-ink">{item.title}</h3>
 
           {/* TAS → destination, like the big codes on a real pass. */}
           <div className="mt-6 flex items-center gap-3">
             <div>
               <p className="figures text-2xl leading-none text-ink">TAS</p>
-              <p className="mt-1.5 text-xs text-ink-muted">{t('landing.segments.from')}</p>
+              <p className="mt-1.5 text-sm text-ink-muted">{t('landing.segments.from')}</p>
             </div>
             <div
               aria-hidden
@@ -75,19 +77,19 @@ function BoardingPass({ item }: { item: SegmentCopy }) {
             </div>
             <div className="text-right">
               <p className="figures text-2xl leading-none text-ink">{item.destCode}</p>
-              <p className="mt-1.5 text-xs text-ink-muted">{item.dest}</p>
+              <p className="mt-1.5 text-sm text-ink-muted">{item.dest}</p>
             </div>
           </div>
 
           <dl className="mt-7 space-y-5">
             <div>
-              <dt className="eyebrow text-[0.6875rem] text-ink-muted">
+              <dt className="text-[0.9375rem] font-semibold text-ink">
                 {t('landing.segments.route')}
               </dt>
-              <dd className="mt-2 text-sm leading-relaxed text-ink">{item.route}</dd>
+              <dd className="mt-1 text-[0.9375rem] leading-relaxed text-ink-muted">{item.route}</dd>
             </div>
             <div>
-              <dt className="eyebrow text-[0.6875rem] text-ink-muted">
+              <dt className="text-[0.9375rem] font-semibold text-ink">
                 {t('landing.segments.flags')}
               </dt>
               <dd className="mt-2.5">
@@ -95,7 +97,7 @@ function BoardingPass({ item }: { item: SegmentCopy }) {
                   {item.flags.map((flag) => (
                     <li
                       key={flag}
-                      className="inline-flex items-center gap-1.5 rounded-pill bg-white/[0.045] px-2.5 py-1 text-xs text-ink-muted ring-1 ring-white/10 ring-inset"
+                      className="inline-flex items-center gap-1.5 rounded-pill bg-white/[0.045] px-3 py-1.5 text-sm text-ink-muted ring-1 ring-white/10 ring-inset"
                     >
                       <span aria-hidden className="size-1 rounded-full bg-gold" />
                       {flag}
@@ -109,17 +111,17 @@ function BoardingPass({ item }: { item: SegmentCopy }) {
 
         <div className="pass-stub flex shrink-0 items-center justify-between gap-4 border-t border-dashed border-white/20 px-6 py-5 sm:flex-col sm:items-start sm:border-t-0 sm:border-l sm:py-7">
           <div>
-            <p className="eyebrow text-[0.6875rem] text-ink-muted">{t('landing.segments.price')}</p>
+            <p className="text-[0.9375rem] font-semibold text-ink">{t('landing.segments.price')}</p>
             {item.priceTerms ? (
               <p className="mt-2 max-w-[12rem] text-base leading-snug font-semibold text-gold">
                 {item.priceTerms}
               </p>
             ) : (
-              <p className="figures mt-2 text-3xl leading-none font-medium text-gold">
+              <p className="display-figures mt-2 text-3xl leading-none font-medium text-gold">
                 {item.price}
               </p>
             )}
-            <p className="mt-2 max-w-[11rem] text-xs leading-snug text-ink-muted">
+            <p className="mt-2 max-w-[11rem] text-sm leading-snug text-ink-muted">
               {item.priceNote}
             </p>
           </div>
@@ -152,8 +154,6 @@ export default function Segments() {
       <Container>
         <SectionHeading
           id="segments-title"
-          index={t('landing.segments.index')}
-          eyebrow={t('landing.segments.eyebrow')}
           title={t('landing.segments.title')}
           lede={t('landing.segments.lede')}
         />

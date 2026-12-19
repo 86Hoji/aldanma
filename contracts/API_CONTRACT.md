@@ -31,6 +31,7 @@ Codes: `bad_request`, `unsupported_input`, `ocr_failed`, `llm_failed`, `not_foun
 ```
 segment:      labor_agency | korea_eps | wat_usa | wat_europe | unknown
 risk.level:   red | high | medium | green | unknown
+  labels (uz / ru): red "Jiddiy xavf" / "Серьёзный риск"; high "Yuqori xavf" / "Высокий риск"; medium "Oʻrtacha xavf" / "Средний риск"; green "Jiddiy belgi topilmadi" / "Серьёзных признаков нет"; unknown "Aniqlanmadi" / "Не определено". risk.title starts with this label.
 flag.weight:  red | high | medium | warning
 fact.status:  ok | bad | missing | unknown
 agency.status: active | suspended | revoked | not_found
@@ -69,8 +70,8 @@ Response `200` — `CheckResult`:
   "country": { "code": "TH", "name": "Tailand" },
   "risk": {
     "level": "red",
-    "title": "Yuqori xavf: firibgarlik belgilari bor",
-    "summary": "Agentlik reestrda yo'q, qonun to'lovni taqiqlaydi, Tailand — Myanmaga olib ketish sxemasi."
+    "title": "Jiddiy xavf: firibgarlik belgilari bor",
+    "summary": "Agentlik reestrda yoʻq, pul depozit va shartnomasiz shaxsiy kartaga soʻralmoqda, Tailand — Myanmaga olib ketish sxemasi."
   },
   "extracted": {
     "agency_name": "Global Work Group",
@@ -231,7 +232,7 @@ FastAPI serves the schema at the server root: `/openapi.json` (not under `/api/v
 - `check_wat_usa_red.json` — demo step 2 (sponsor not in State Dept list, honest price ≈ $470)
 - `check_licensed_green.json` — demo step 3
 - `help_poland.json` — demo step 4 (`POST /help` response)
-- `graph_demo.json`, `country_PL.json`, `stats.json`, `agencies_search.json`, `datasets.json`, `meta.json`
+- `graph_demo.json`, `country_PL.json`, `country_LT.json` (embassy null + fallback), `stats.json`, `agencies_search.json`, `datasets.json`, `meta.json`
 
 The frontend runs on these with `VITE_USE_MOCKS=true` until the real endpoints are live. When the backend is up, the same screens must work with mocks off without UI changes.
 

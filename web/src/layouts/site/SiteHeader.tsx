@@ -79,6 +79,10 @@ export function SiteHeader() {
               'glass-card absolute inset-0 rounded-[1.375rem] shadow-glass transition-opacity duration-300 ease-standard',
               solid ? 'opacity-100' : 'opacity-0',
             )}
+            // Denser than plain glass: the bar also passes over the light paper section.
+            style={{
+              backgroundColor: 'color-mix(in oklab, var(--color-night-900) 84%, transparent)',
+            }}
           />
 
           <Link to="/" className="relative rounded-md" aria-label="Aldanma" onClick={close}>

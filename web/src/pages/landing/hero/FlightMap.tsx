@@ -33,7 +33,7 @@ const px = (n: number): string => `calc(${n}px / var(--map-k, 1))`;
 export interface FlightMapProps {
   /** Static routes, no travelling planes. */
   still: boolean;
-  /** Tashkent is pinned just above this element's top-left corner (the demo card). */
+  /** Tashkent is pinned just above this element's top-left corner (the live check). */
   anchorRef: RefObject<HTMLElement | null>;
   /** The hero copy. When the layout stacks, routes never enter it. */
   copyRef: RefObject<HTMLElement | null>;
@@ -44,7 +44,8 @@ export interface FlightMapProps {
 
 /**
  * Faint dotted map with routes from Tashkent to Seoul, New York, Warsaw and Bangkok.
- * Tashkent sits at the demo card, so the routes fan out from the ad being checked.
+ * Tashkent sits at the live check, so the routes fan out from the ad being checked. Kept quiet:
+ * it is the backdrop, the check is the subject.
  * Routes draw once on load; a dot then travels each one, as a flight tracker shows a plane.
  * Decorative for assistive tech: the hero text carries the meaning.
  */
@@ -65,11 +66,8 @@ export function FlightMap({ still, anchorRef, copyRef, x, y }: FlightMapProps) {
     const place = () => {
       const width = frame.clientWidth;
       const k = scaleFor(width);
-      // offsetLeft/Top ignore the card's entrance transform, so the pin doesn't drift.
-      // The stage is centred in its column when the layout stacks.
-      const stage = anchor.querySelector('figure');
-      const inset = stage ? (anchor.clientWidth - stage.offsetWidth) / 2 : 0;
-      const ax = anchor.offsetLeft + inset + 6;
+      // offsetLeft/Top ignore entrance transforms, so the pin doesn't drift.
+      const ax = anchor.offsetLeft + 6;
       const ay = Math.max(anchor.offsetTop - 30, LABEL_TOP_CLEARANCE);
       const left = ax - ORIGIN.x * k;
       const top = ay - ORIGIN.y * k;
@@ -78,7 +76,7 @@ export function FlightMap({ still, anchorRef, copyRef, x, y }: FlightMapProps) {
       map.style.height = `${MAP_HEIGHT * k}px`;
       map.style.left = `${left}px`;
       map.style.top = `${top}px`;
-      map.style.opacity = '1';
+      map.style.opacity = '0.6';
 
       // The top fade keeps routes out from under the header. When the layout stacks, the
       // copy sits right above Tashkent: the map starts below the copy's last line, so no
@@ -132,8 +130,8 @@ export function FlightMap({ still, anchorRef, copyRef, x, y }: FlightMapProps) {
               r="1100"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0" stopColor="#e8f1ef" stopOpacity="0.17" />
-              <stop offset="1" stopColor="#e8f1ef" stopOpacity="0.04" />
+              <stop offset="0" stopColor="var(--color-ink)" stopOpacity="0.13" />
+              <stop offset="1" stopColor="var(--color-ink)" stopOpacity="0.03" />
             </radialGradient>
           </defs>
 
@@ -165,7 +163,7 @@ export function FlightMap({ still, anchorRef, copyRef, x, y }: FlightMapProps) {
                 d={route.d}
                 fill="none"
                 stroke="var(--color-turquoise)"
-                strokeOpacity={0.6}
+                strokeOpacity={0.4}
                 strokeLinecap="round"
                 style={{ strokeWidth: px(1.3) }}
                 initial={still ? false : { pathLength: 0 }}

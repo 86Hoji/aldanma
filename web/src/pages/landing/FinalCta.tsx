@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Send } from 'lucide-react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { BOT_URL } from '@/lib/links';
@@ -69,46 +69,38 @@ export default function FinalCta() {
   return (
     <section
       aria-labelledby="final-title"
-      className="relative pt-(--space-section) pb-[calc(var(--space-section)*0.75)]"
+      className="relative overflow-hidden border-t border-white/8 pt-(--space-section) pb-[calc(var(--space-section)*0.8)]"
     >
-      <Container>
-        <div className="glass-panel relative overflow-hidden px-6 py-14 sm:px-12 sm:py-20 lg:px-16">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 right-4 hidden w-[42%] -translate-y-1/2 lg:block"
-          >
-            <RoundTrip still={still} />
-          </div>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-1/2 right-[-1%] hidden w-[50%] -translate-y-1/2 opacity-80 xl:block"
+      >
+        <RoundTrip still={still} />
+      </div>
 
-          <motion.div
-            className="relative max-w-2xl"
-            variants={staggerChildren(0.08)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-          >
-            <motion.p variants={reveal} className="eyebrow text-turquoise-bright">
-              {t('landing.final.eyebrow')}
-            </motion.p>
-            <motion.h2 variants={reveal} id="final-title" className="mt-5 text-title text-ink">
-              <Trans
-                i18nKey="landing.hero.title"
-                components={{ em: <em className="text-turquoise-bright italic" /> }}
-              />
-            </motion.h2>
-            <motion.p variants={reveal} className="mt-5 max-w-xl text-lede text-ink-muted">
-              {t('landing.final.lede')}
-            </motion.p>
-            <motion.div variants={reveal} className="mt-9 flex flex-wrap gap-3">
-              <Button to="/check" size="lg" iconEnd={ArrowRight}>
-                {t('cta.check')}
-              </Button>
-              <Button href={BOT_URL} size="lg" variant="ghost" icon={Send}>
-                {t('cta.bot')}
-              </Button>
-            </motion.div>
+      <Container>
+        <motion.div
+          className="relative max-w-3xl"
+          variants={staggerChildren(0.08)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+        >
+          <motion.h2 variants={reveal} id="final-title" className="text-display text-ink">
+            {t('landing.final.title')}
+          </motion.h2>
+          <motion.p variants={reveal} className="mt-6 max-w-xl text-lede text-ink-muted">
+            {t('landing.final.lede')}
+          </motion.p>
+          <motion.div variants={reveal} className="mt-10 flex flex-wrap gap-3">
+            <Button to="/#check" size="lg" iconEnd={ArrowRight}>
+              {t('cta.check')}
+            </Button>
+            <Button href={BOT_URL} size="lg" variant="ghost" icon={Send}>
+              {t('cta.bot')}
+            </Button>
           </motion.div>
-        </div>
+        </motion.div>
       </Container>
     </section>
   );

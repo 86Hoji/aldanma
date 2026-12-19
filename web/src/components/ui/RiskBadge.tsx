@@ -8,9 +8,9 @@ import { RISK_ICON, riskLevelMeta } from '../risk';
 export type RiskBadgeSize = 'sm' | 'md' | 'lg';
 
 const SIZE: Record<RiskBadgeSize, { box: string; icon: number }> = {
-  sm: { box: 'h-7 gap-1.5 px-2.5 text-[0.6875rem]', icon: 13 },
-  md: { box: 'h-9 gap-2 px-3.5 text-xs', icon: 15 },
-  lg: { box: 'h-11 gap-2.5 px-4 text-sm', icon: 17 },
+  sm: { box: 'h-7 gap-1.5 px-2.5 text-xs', icon: 13 },
+  md: { box: 'h-9 gap-2 px-3.5 text-sm', icon: 15 },
+  lg: { box: 'h-11 gap-2.5 px-4.5 text-base', icon: 18 },
 };
 
 export interface RiskBadgeProps {
@@ -38,7 +38,7 @@ export function RiskBadge({ level, label, size = 'md', lit = true, className }: 
     <motion.span
       style={{ '--risk': meta.cssVar } as CSSProperties}
       className={cn(
-        'inline-flex shrink-0 items-center rounded-pill font-mono font-semibold tracking-[0.12em] whitespace-nowrap uppercase',
+        'inline-flex shrink-0 items-center rounded-pill font-display font-medium tracking-[-0.01em] whitespace-nowrap',
         'transition-[color,background-color,box-shadow,text-shadow] duration-300',
         lit ? 'risk-glow' : 'risk-dim',
         s.box,

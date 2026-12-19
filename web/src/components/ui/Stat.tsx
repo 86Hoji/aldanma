@@ -57,10 +57,10 @@ export function Stat({ value, label, tone = 'ink', size = 'lg', className }: Sta
     <div ref={rootRef} className={cn('flex flex-col', className)}>
       <span
         className={cn(
-          'figures leading-none font-medium tracking-tight',
+          'display-figures leading-none font-medium',
           size === 'lg'
-            ? 'text-[clamp(3rem,2rem+3.6vw,4.75rem)]'
-            : 'text-[clamp(2.25rem,1.7rem+1.8vw,3rem)]',
+            ? 'text-[clamp(2.75rem,1.9rem+3vw,4.25rem)]'
+            : 'text-[clamp(2rem,1.6rem+1.5vw,2.75rem)]',
           TONE[tone],
         )}
       >
@@ -69,7 +69,9 @@ export function Stat({ value, label, tone = 'ink', size = 'lg', className }: Sta
         </span>
         {hasValue && <span className="sr-only">{formatNumber(value, lang)}</span>}
       </span>
-      <span className="mt-3 max-w-[16rem] text-sm leading-snug text-ink-muted">{label}</span>
+      <span className="mt-3 max-w-[15rem] text-[0.9375rem] leading-snug text-ink-muted">
+        {label}
+      </span>
     </div>
   );
 }

@@ -7,7 +7,6 @@ import {
   LifeBuoy,
   PhoneCall,
   Signal,
-  Users,
   Wifi,
   type LucideIcon,
 } from 'lucide-react';
@@ -82,10 +81,10 @@ function AppPhone({ step }: { step: Step }) {
           </span>
         </div>
 
-        <p className="eyebrow mt-3 text-[0.625rem] text-turquoise-bright">
+        <p className="mt-3 text-xs font-semibold text-turquoise-bright">
           {t('landing.protection.phone.abroad')}
         </p>
-        <p className="mt-2 font-serif text-[2rem] leading-none text-ink">
+        <p className="mt-1.5 font-display text-[1.75rem] leading-none font-medium tracking-[-0.03em] text-ink">
           {t('landing.protection.phone.country')}
         </p>
         <p className="mt-1 text-sm text-ink-muted">{t('landing.protection.phone.city')}</p>
@@ -180,7 +179,7 @@ function LockPhone({ notified }: { notified: boolean }) {
       <StatusBar time="" />
       <div className="px-4 text-center">
         <p className="mt-3 text-xs text-ink-muted">{t('landing.protection.lock.date')}</p>
-        <p className="mt-1 font-serif text-[3.25rem] leading-none font-[380] text-ink">
+        <p className="mt-1 font-display text-[2.75rem] leading-none font-light tracking-[-0.04em] text-ink">
           {t('landing.protection.lock.time')}
         </p>
       </div>
@@ -196,7 +195,7 @@ function LockPhone({ notified }: { notified: boolean }) {
             >
               <div className="flex items-center gap-1.5">
                 <RouteMark className="size-4" />
-                <span className="eyebrow text-[0.5625rem] text-ink-muted">
+                <span className="text-[0.6875rem] font-semibold text-ink-muted">
                   {t('landing.protection.lock.app')}
                 </span>
                 <span className="ml-auto text-[0.625rem] text-ink-muted">
@@ -245,21 +244,19 @@ function PhoneDuo() {
         className="order-2 flex flex-col items-center sm:order-1 sm:mt-24 sm:-rotate-3"
       >
         <LockPhone notified={shown >= 3 && lockInView} />
-        <figcaption className="eyebrow mt-4 text-[0.625rem] text-ink-muted">
+        <figcaption className="mt-4 text-sm text-ink-muted">
           {t('landing.protection.captionLock')}
         </figcaption>
       </figure>
       <figure ref={appRef} className="order-1 flex flex-col items-center sm:order-2">
         <AppPhone step={shown} />
-        <figcaption className="eyebrow mt-4 text-[0.625rem] text-ink-muted">
+        <figcaption className="mt-4 text-sm text-ink-muted">
           {t('landing.protection.captionApp')}
         </figcaption>
       </figure>
     </div>
   );
 }
-
-const POINT_ICONS: LucideIcon[] = [Users, Landmark, PhoneCall];
 
 export default function Protection() {
   const { t } = useTranslation();
@@ -277,32 +274,26 @@ export default function Protection() {
         <div className="lg:col-span-5">
           <SectionHeading
             id="protection-title"
-            index={t('landing.protection.index')}
-            eyebrow={t('landing.protection.eyebrow')}
             title={t('landing.protection.title')}
             lede={t('landing.protection.lede')}
           />
           <motion.ul
-            className="mt-10 space-y-6"
+            className="mt-10 space-y-5"
             variants={staggerChildren(0.1)}
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
           >
-            {points.map((point, i) => {
-              const Icon = POINT_ICONS[i] ?? Users;
-              return (
-                <motion.li key={point.title} variants={reveal} className="flex gap-4">
-                  <span className="glass-chip grid size-10 shrink-0 place-items-center">
-                    <Icon aria-hidden size={17} className="text-turquoise" />
-                  </span>
-                  <div>
-                    <p className="font-semibold text-ink">{point.title}</p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{point.text}</p>
-                  </div>
-                </motion.li>
-              );
-            })}
+            {points.map((point) => (
+              <motion.li
+                key={point.title}
+                variants={reveal}
+                className="border-t border-white/10 pt-5"
+              >
+                <p className="text-lg font-semibold text-ink">{point.title}</p>
+                <p className="mt-1.5 text-base leading-relaxed text-ink-muted">{point.text}</p>
+              </motion.li>
+            ))}
           </motion.ul>
         </div>
         <div className="lg:col-span-7">

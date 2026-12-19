@@ -42,7 +42,7 @@ export function SiteFooter() {
 
         <nav aria-label={t('footer.service')} className="grid grid-cols-2 gap-8 md:col-span-4">
           <div>
-            <p className="eyebrow text-ink-muted">{t('footer.service')}</p>
+            <p className="text-sm font-semibold text-ink">{t('footer.service')}</p>
             <ul className="mt-5 space-y-3">
               <li>
                 <FooterLink to="/check">{t('nav.check')}</FooterLink>
@@ -56,7 +56,7 @@ export function SiteFooter() {
             </ul>
           </div>
           <div>
-            <p className="eyebrow text-ink-muted">{t('footer.data')}</p>
+            <p className="text-sm font-semibold text-ink">{t('footer.data')}</p>
             <ul className="mt-5 space-y-3">
               <li>
                 <FooterLink to="/data">{t('nav.data')}</FooterLink>
@@ -72,7 +72,7 @@ export function SiteFooter() {
         </nav>
 
         <div className="md:col-span-3">
-          <p className="eyebrow text-ink-muted">{t('footer.hotline')}</p>
+          <p className="text-sm font-semibold text-ink">{t('footer.hotline')}</p>
           <a
             href="tel:1282"
             className="figures mt-4 block w-fit rounded text-5xl font-medium text-gold transition-colors hover:text-gold-soft"

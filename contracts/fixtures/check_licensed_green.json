@@ -5,7 +5,7 @@
   "country": { "code": "PL", "name": "Polsha" },
   "risk": {
     "level": "green",
-    "title": "Jiddiy firibgarlik belgilari topilmadi",
+    "title": "Jiddiy belgi topilmadi: agentlik reestrda, litsenziyasi amal qiladi",
     "summary": "Agentlik reestrda bor, litsenziyasi amal qiladi, e'londa to'lov so'ralmagan."
   },
   "extracted": {

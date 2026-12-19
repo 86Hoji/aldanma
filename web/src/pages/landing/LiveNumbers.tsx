@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion';
+import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStats } from '@/api/hooks';
@@ -6,127 +6,97 @@ import { DataAsOf } from '@/components/DataAsOf';
 import { ErrorState } from '@/components/ErrorState';
 import { cn } from '@/components/cn';
 import { Container } from '@/components/ui/Container';
-import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Stat } from '@/components/ui/Stat';
-import { reveal, staggerChildren, viewportOnce } from '@/styles/motion';
 
 /** Beyond this many ads, one cell per ad gets too small; a plain bar is used instead. */
 const MAX_CELLS = 160;
 
 /**
- * One cell per checked ad; the ones that asked for money light up gold, one after another,
- * so the share is seen as a count of real ads, not an abstract percentage.
+ * One thin cell per checked ad; the ones that asked for money light up gold, one after another,
+ * so the share reads as a count of real ads, not an abstract percentage.
  */
 function AdLedger({ total, asking }: { total: number; asking: number }) {
   const { t } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
-  const on = useInView(ref, { once: true, amount: 0.8 });
+  const on = useInView(ref, { once: true, amount: 0.9 });
   const share = total > 0 ? Math.round((asking / total) * 100) : 0;
 
   return (
-    <div ref={ref} className="mt-10">
-      <div className="flex items-baseline justify-between gap-4">
-        <span className="text-sm text-ink-muted">{t('landing.numbers.share')}</span>
-        <span className="figures text-lg text-gold">{share}%</span>
-      </div>
+    <div ref={ref} className="mt-10 grid items-center gap-x-6 gap-y-3 md:grid-cols-[1fr_auto]">
       {total <= MAX_CELLS ? (
         <div
           aria-hidden
-          className="mt-4 grid gap-1"
-          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(0.5rem, 1fr))' }}
+          className="grid gap-[3px]"
+          style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}
         >
           {Array.from({ length: total }, (_, i) => (
             <span
               key={i}
               className={cn(
-                'h-5 rounded-[3px] transition-[background-color,box-shadow] duration-500',
-                on && i < asking
-                  ? 'bg-gold shadow-[0_0_10px_-2px] shadow-gold/60'
-                  : 'bg-white/[0.07]',
+                'h-3 rounded-[2px] transition-colors duration-500',
+                on && i < asking ? 'bg-gold' : 'bg-white/10',
               )}
-              style={{ transitionDelay: on ? `${0.25 + i * 0.022}s` : '0s' }}
+              style={{ transitionDelay: on ? `${0.2 + i * 0.02}s` : '0s' }}
             />
           ))}
         </div>
       ) : (
-        <div aria-hidden className="mt-4 h-2 overflow-hidden rounded-pill bg-white/[0.07]">
+        <div aria-hidden className="h-3 overflow-hidden rounded-pill bg-white/10">
           <div
             className="h-full origin-left rounded-pill bg-gold transition-transform duration-1000 ease-out-expo"
             style={{ transform: `scaleX(${on ? share / 100 : 0})` }}
           />
         </div>
       )}
+      <p className="text-[0.9375rem] text-ink-muted">
+        {t('landing.numbers.share', { share, asking, total })}
+      </p>
     </div>
   );
 }
 
+/** A compact band of live counts straight from GET /stats. */
 export default function LiveNumbers() {
   const { t } = useTranslation();
   const stats = useStats();
   const s = stats.data;
 
   return (
-    <section aria-labelledby="numbers-title" className="relative py-(--space-section)">
-      <Container>
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            id="numbers-title"
-            index={t('landing.numbers.index')}
-            eyebrow={t('landing.numbers.eyebrow')}
-            title={t('landing.numbers.title')}
-            lede={t('landing.numbers.lede')}
-          />
-          <DataAsOf value={s?.data_as_of} className="shrink-0 lg:mb-2" />
+    <section
+      aria-labelledby="numbers-title"
+      className="relative border-y border-white/8 bg-night-950/45"
+    >
+      <Container className="py-14 sm:py-16">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
+          <h2 id="numbers-title" className="text-lg font-semibold text-ink sm:text-xl">
+            {t('landing.numbers.title')}
+          </h2>
+          <DataAsOf value={s?.data_as_of} />
         </div>
 
         {stats.isError ? (
-          <ErrorState
-            error={stats.error}
-            onRetry={() => void stats.refetch()}
-            className="glass-panel mt-14"
-          />
+          <ErrorState error={stats.error} onRetry={() => void stats.refetch()} className="mt-8" />
         ) : (
-          <motion.div
-            className="mt-14 grid gap-4 lg:grid-cols-12"
-            variants={staggerChildren(0.12)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-          >
-            <motion.div variants={reveal} className="glass-panel p-7 sm:p-10 lg:col-span-7">
-              <p className="eyebrow text-ink-muted">{t('landing.numbers.ads')}</p>
-              <div className="mt-8 grid grid-cols-2 gap-6">
-                <Stat value={s?.ads_checked} label={t('landing.numbers.adsChecked')} />
-                <Stat
-                  value={s?.ads_asking_money}
-                  label={t('landing.numbers.adsAskingMoney')}
-                  tone="gold"
-                />
-              </div>
-              {s && <AdLedger total={s.ads_checked} asking={s.ads_asking_money} />}
-            </motion.div>
-
-            <motion.div
-              variants={reveal}
-              className="glass-panel flex flex-col p-7 sm:p-10 lg:col-span-5"
-            >
-              <p className="eyebrow text-ink-muted">{t('landing.numbers.registry')}</p>
-              <div className="mt-8 grid grid-cols-2 gap-6">
-                <Stat
-                  value={s?.agencies_in_registry}
-                  label={t('landing.numbers.agencies')}
-                  tone="turquoise"
-                />
-                <Stat value={s?.revoked_licenses} label={t('landing.numbers.revoked')} />
-              </div>
-              <p className="mt-10 border-t border-white/8 pt-6 text-sm leading-relaxed text-ink-muted lg:mt-auto">
-                {t('landing.numbers.registryNote')}
-              </p>
-            </motion.div>
-          </motion.div>
+          <>
+            <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+              <Stat value={s?.ads_checked} label={t('landing.numbers.adsChecked')} />
+              <Stat
+                value={s?.ads_asking_money}
+                label={t('landing.numbers.adsAskingMoney')}
+                tone="gold"
+              />
+              <Stat
+                value={s?.agencies_in_registry}
+                label={t('landing.numbers.agencies')}
+                tone="turquoise"
+              />
+              <Stat value={s?.revoked_licenses} label={t('landing.numbers.revoked')} />
+            </div>
+            {s && <AdLedger total={s.ads_checked} asking={s.ads_asking_money} />}
+          </>
         )}
 
-        <p className="mt-6 font-mono text-xs text-ink-muted">{t('landing.numbers.source')}</p>
+        <p className="mt-6 text-sm text-ink-muted">{t('landing.numbers.source')}</p>
       </Container>
     </section>
   );

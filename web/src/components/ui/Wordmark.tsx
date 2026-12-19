@@ -24,7 +24,7 @@ export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn('inline-flex items-center gap-2', className)}>
       <RouteMark />
-      <span className="font-serif text-[1.375rem] leading-none font-semibold tracking-[-0.01em] text-ink">
+      <span className="font-display text-[1.1875rem] leading-none font-semibold tracking-[-0.03em] text-ink">
         Aldanma
       </span>
     </span>

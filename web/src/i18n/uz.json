@@ -1,5 +1,7 @@
 {
-  "app": { "name": "Aldanma" },
+  "app": {
+    "name": "Aldanma"
+  },
   "nav": {
     "home": "Bosh sahifa",
     "check": "Tekshirish",
@@ -14,8 +16,14 @@
     "check": "Eʼlonni tekshirish",
     "bot": "Botni ochish"
   },
-  "a11y": { "skip": "Asosiy qismga oʻtish" },
-  "lang": { "uz": "Oʻzbekcha", "ru": "Русский", "switch": "Til" },
+  "a11y": {
+    "skip": "Asosiy qismga oʻtish"
+  },
+  "lang": {
+    "uz": "Oʻzbekcha",
+    "ru": "Русский",
+    "switch": "Til"
+  },
   "pages": {
     "landing": "Aldanma — xorijda ish eʼlonini tekshiring",
     "check": "Eʼlonni tekshirish",
@@ -38,7 +46,12 @@
     "medium": "Oʻrtacha",
     "warning": "Ogohlantirish"
   },
-  "fact": { "ok": "Tasdiqlandi", "bad": "Muammo", "missing": "Topilmadi", "unknown": "Nomaʼlum" },
+  "fact": {
+    "ok": "Tasdiqlandi",
+    "bad": "Muammo",
+    "missing": "Topilmadi",
+    "unknown": "Nomaʼlum"
+  },
   "loading": {
     "default": "Yuklanmoqda…",
     "checking": "Tekshirilmoqda…",
@@ -64,59 +77,55 @@
     "section": "Bu boʻlimni koʻrsatib boʻlmadi. Sahifani yangilab koʻring.",
     "reload": "Sahifani yangilash"
   },
-  "empty": { "title": "Hozircha hech narsa yoʻq" },
+  "empty": {
+    "title": "Hozircha hech narsa yoʻq"
+  },
   "dataAsOf": "Maʼlumotlar holati: {{date}}",
   "demo": "Demonstratsion misol",
-
   "landing": {
     "hero": {
-      "eyebrow": "Xorijda ish va Work and Travel eʼlonlari tekshiruvi",
-      "title": "Biz “ketmang” demaymiz. Xavfsiz ketishni\u00a0— <em>va uyga qaytishni</em> koʻrsatamiz.",
-      "lede": "Eʼlonni yuboring — soniyalar ichida agentlikni litsenziyalar reestri bilan, soʻralgan pulni esa qonun va halol narx bilan solishtiramiz. Bepul, saytda va Telegramʼda.",
-      "trust": ["ZRU-501, 15-modda", "migration.gov.uz reestri", "Ishonch telefoni 1282"],
-      "trustLabel": "Tekshiruv nimaga tayanadi"
+      "title": "“Ketmang” demaymiz. Xavfsiz ketishni koʻrsatamiz.",
+      "lede": "Eʼlonni tashlang — agentlikni reestr bilan, toʻlovni qonun bilan solishtiramiz. Bepul."
     },
-    "scene": {
-      "label": "Namunaviy tekshiruv: Tailanddagi ish haqidagi eʼlon",
-      "caption": "Namuna · Tailand eʼloni",
-      "pause": "Animatsiyani toʻxtatish",
-      "play": "Animatsiyani davom ettirish",
-      "channel": "Xorijda Ish | Vakansiyalar",
-      "channelMeta": "kanal · 24,8 ming obunachi",
-      "time": "17:05",
-      "views": "3 412",
-      "ad": [
-        "<b>TAILANDDA ISH!</b> Pattayadagi mehmonxonaga xodimlar kerak.",
-        "Oylik 1200$ dan, yotoqxona beriladi. <m>Bilet bepul!</m>",
-        "Rasmiylashtirish uchun <m>oldindan to'lov — 1500$</m>, kartaga.",
-        "Viza: <m>turistik</m>, joyida ishga o'tkazamiz.",
-        "Joylar soni cheklangan — 3 kun ichida yozing.",
-        "<m>Global Work Group</m> · +998 90 123 45 67"
+    "check": {
+      "label": "Eʼlonni shu yerga tashlang",
+      "hint": "Matnni joylang, skrinshotni tashlang yoki havola qoʻying.",
+      "placeholder": "TAILANDDA ISH! Oylik 1200$, bilet bepul…",
+      "attach": "Skrinshot yoki PDF",
+      "removeFile": "Faylni olib tashlash",
+      "drop": "Faylni shu yerga qoʻying",
+      "unsupported": "Bu faylni oʻqiy olmaymiz: jpg, png, webp yoki PDF yuboring.",
+      "submit": "Tekshirish",
+      "examples": "Yoki namunani tekshirib koʻring:",
+      "samples": [
+        {
+          "label": "Tailand: bilet bepul",
+          "text": "TAILANDDA ISH! Pattayadagi mehmonxonaga xodimlar kerak. Oylik 1200$ dan, yotoqxona beriladi. Bilet bepul! Rasmiylashtirish uchun oldindan toʻlov — 1500$, kartaga. Viza turistik, joyida ishga oʻtkazamiz. Global Work Group, +998 90 123 45 67"
+        },
+        {
+          "label": "Work and Travel $1 500",
+          "text": "WORK AND TRAVEL 2027, AQSh! Homiy: Global Exchange Partners Inc. Dastur narxi $1 500 — kartaga oʻtkazasiz. 100% viza kafolati! Ameri Dream Travel, +998 93 555 12 03"
+        },
+        {
+          "label": "Litsenziyali agentlik",
+          "text": "Euro Job Service MChJ Germaniyadagi omborxonalarga ishchilar qabul qiladi. Ish vizasi. Shartnoma “Xorijda ish” tizimida roʻyxatdan oʻtkaziladi, toʻlov — bank depoziti orqali. +998 71 200 55 12"
+        }
       ],
-      "scanning": "Tekshirilmoqda",
-      "checked": "Tekshirildi",
-      "strip": "Global Work Group · Tailand · $1 500",
-      "facts": {
-        "title": "Faktlar",
-        "items": ["Reestrda yoʻq", "Karta yana 2 eʼlonda"]
-      },
-      "law": {
-        "title": "Qonun va halol narx",
-        "article": "ZRU-501, 15-modda",
-        "honest": "Depozit orqali",
-        "asked": "Shaxsiy kartaga $1 500"
-      },
-      "flags": {
-        "title": "Xavf belgilari",
-        "count": "7 ta belgi",
-        "top": "Toʻlov kartaga — depozitsiz"
-      },
-      "legal": {
-        "title": "Qonuniy yoʻl",
-        "name": "Migratsiya agentligi vakansiyalari",
-        "phone": "Ishonch telefoni 1282"
-      },
-      "route": "TAS → BKK"
+      "another": "Boshqa eʼlon",
+      "source": "Manba",
+      "law": "Qonun nima deydi",
+      "price": "Halol narx",
+      "asked": "Eʼlonda soʻralgan",
+      "refundable": "qaytariladi",
+      "flags": "Nimasi xavfli",
+      "flagsCount_one": "{{count}} ta belgi",
+      "flagsCount_other": "{{count}} ta belgi",
+      "moreFlags_one": "Yana {{count}} ta belgi — batafsil",
+      "moreFlags_other": "Yana {{count}} ta belgi — batafsil",
+      "alternatives": "Qonuniy yoʻl",
+      "rating": "Reyting",
+      "site": "Sayt",
+      "more": "Batafsil"
     },
     "map": {
       "tashkent": "Toshkent",
@@ -126,62 +135,93 @@
       "newYork": "Nyu-York"
     },
     "numbers": {
-      "index": "01",
-      "eyebrow": "Jonli raqamlar",
-      "title": "Har bir raqam — bazadagi yozuv. Qoʻlda yozilmaydi.",
-      "lede": "Raqamlar har bir tekshiruv va reestr yangilanishi bilan oʻzgaradi.",
-      "ads": "Eʼlonlar",
-      "registry": "Reestr",
+      "title": "Har bir raqam — bazadagi yozuv, qoʻlda yozilmaydi",
       "adsChecked": "eʼlon tekshirildi",
-      "adsAskingMoney": "tasida oldindan pul soʻralgan",
-      "share": "pul soʻragan eʼlonlar ulushi",
+      "adsAskingMoney": "tasida pul oldindan soʻralgan",
       "agencies": "agentlik litsenziyalar reestrida",
       "revoked": "litsenziya qaytarib olingan",
-      "registryNote": "Litsenziyasi qaytarib olingan agentlik bilan bir xil telefon yoki direktor — tekshiruvda alohida belgi.",
+      "share": "Har bir katak — bitta eʼlon. Sariqlari pulni oldindan soʻraganlar: {{share}}%.",
       "source": "Manba: Aldanma eʼlonlar bazasi va migration.gov.uz reestri"
     },
-    "how": {
-      "index": "02",
-      "eyebrow": "Qanday ishlaydi",
-      "title": "Eʼlondan xavfsiz yoʻlgacha — uch bekat",
-      "lede": "Hech narsa oʻrnatish shart emas: sayt yoki Telegram bot yetarli.",
-      "steps": [
+    "law": {
+      "lawLine": "Qonun pulingizni himoya qiladi.",
+      "adLine": "Kartaga oʻtkazma — himoyasiz.",
+      "doc": {
+        "country": "OʻZBEKISTON RESPUBLIKASINING QONUNI",
+        "name": "XUSUSIY BANDLIK AGENTLIKLARI TOʻGʻRISIDA",
+        "meta": "2018-yil 16-oktabr, OʻRQ-501-son",
+        "article": "15-modda. Xususiy bandlik agentliklari tomonidan xizmatlar koʻrsatish toʻgʻrisidagi shartnoma",
+        "paragraphs": [
+          "Xizmatlar koʻrsatish toʻgʻrisidagi shartnoma xususiy bandlik agentligi tomonidan ish qidirayotgan shaxs va (yoki) ish beruvchi bilan yozma shaklda tuziladi.",
+          "Xususiy bandlik agentliklari tomonidan xizmatlar koʻrsatish toʻgʻrisidagi shartnoma quyidagilarni oʻz ichiga olishi kerak:",
+          "[…]",
+          "haq toʻlash miqdori va shartlari. Bunda ish qidirayotgan shaxs tomonidan xususiy bandlik agentligiga toʻlanadigan mablagʻlarning <m>bankdagi maxsus depozitga qoʻyilishi</m> toʻgʻrisidagi qoida xususiy bandlik agentligi va ish qidirayotgan shaxs oʻrtasida tuziladigan xizmatlar koʻrsatish toʻgʻrisidagi shartnomaning majburiy sharti hisoblanadi. <m>Xususiy bandlik agentligi shartnoma shartlarini bajarganidan keyin</m> maxsus depozitdagi mablagʻlar xususiy bandlik agentligining bankdagi hisobvaragʻiga oʻtkaziladi;",
+          "[…]",
+          "Xususiy bandlik agentligi tomonidan xizmatlar koʻrsatish toʻgʻrisidagi shartnoma Oʻzbekiston Respublikasi Vazirlar Mahkamasi huzuridagi Migratsiya agentligining <m>“Xorijda ish” mehnat migratsiyasi elektron dasturiy majmuasida real vaqt rejimida roʻyxatdan oʻtkaziladi</m>."
+        ],
+        "stamp": {
+          "ring": "OʻRQ-1095 TAHRIRIDA · 15-MODDA · OʻRQ-501 ·",
+          "center": "AMALDA",
+          "date": "11.11.2025"
+        }
+      },
+      "source": {
+        "label": "lex.uz — OʻRQ-501, 15-modda",
+        "url": "https://lex.uz/docs/-3992869"
+      },
+      "post": {
+        "channel": "Xorijda Ish | Vakansiyalar",
+        "initials": "XI",
+        "subscribers": "24 812 obunachi",
+        "date": "19-dekabr",
+        "lines": [
+          "🔥 Joy qolmadi! Bugun kartaga $1 500 tashlang, ertaga viza.",
+          "✈️ Bangkok, bilet bepul."
+        ],
+        "card": "💳 8600 **** **** 4417",
+        "signature": "Sardor",
+        "views": "3,4K",
+        "time": "17:05",
+        "reactions": [
+          {
+            "emoji": "🔥",
+            "count": "48"
+          },
+          {
+            "emoji": "👍",
+            "count": "31"
+          }
+        ]
+      },
+      "postCaption": "Agentning eʼloni: pul shaxsiy kartaga, shartnomasiz."
+    },
+    "story": {
+      "label": "Bitta eʼlonning yoʻli",
+      "beats": [
         {
-          "code": "Yuborish",
-          "title": "Eʼlonni yuboring",
-          "text": "Matnni nusxalang, skrinshot yoki kanal havolasini tashlang. Botga forward qilsangiz ham boʻladi."
+          "title": "Tailandda ish, bilet bepul",
+          "text": "Telegram kanalidagi eʼlon: oylik $1 200, yotoqxona, viza — turistik."
         },
         {
-          "code": "Xulosa",
-          "title": "Xulosa: qonun va halol narx bilan",
-          "text": "Agentlikni reestrdan topamiz va toʻlov qonuniy yoʻldan — shartnoma va bank depozitidan — oʻtyaptimi, tekshiramiz. Har bir xavf belgisi manbasi bilan."
+          "title": "Bangkok, keyin chegara",
+          "text": "Aeroportda kutib olishadi. Mikroavtobus shaharga emas, chegaraga yuradi."
         },
         {
-          "code": "Himoya",
-          "title": "Ketgandan keyin ham yoningizda",
-          "text": "Davlat kartasi, elchixona manzili va “Menga yordam kerak” tugmasi: bossangiz, oilangiz darhol xabar oladi."
+          "title": "Myanmadagi skam-markaz",
+          "text": "Pasport olib qoʻyiladi. Ish — internetda odamlarni aldash. Chiqib ketish — faqat pul evaziga."
         }
       ],
-      "inputs": ["Matn", "Skrinshot", "Havola"],
-      "sampleLink": "t.me/xorijda_ish/4821",
-      "asked": "Soʻralgan",
-      "askedValue": "$1 500",
-      "askedVia": "shaxsiy kartaga",
-      "honest": "Halol narx",
-      "honestValue": "Faqat shartnoma boʻyicha — bank depoziti orqali, ishga joylashgandan keyin",
-      "lawNote": "Qonun pulingizni himoya qiladi: pul bankdagi depozitda turadi va agentlikka faqat ishga joylashgandan keyin oʻtadi. Kartaga oʻtkazish — himoyasiz.",
-      "after": ["Davlat kartasi", "Yordam tugmasi", "Oila qalqoni"]
+      "end": "Bitta tekshiruv buni toʻxtatishi mumkin edi.",
+      "source": "Manba: kun.uz, 2025-yil dekabr",
+      "sourceUrl": "https://kun.uz"
     },
     "segments": {
-      "index": "03",
-      "eyebrow": "Yoʻnalishlar",
       "title": "Toʻrt yoʻl — har birining oʻz rasmiy eshigi bor",
-      "lede": "Har bir yoʻnalishning rasmiy yoʻli, halol narxi va eng koʻp uchraydigan tuzoqlari bor. Biz ularni bilamiz.",
-      "pass": "Bort talon",
+      "lede": "Har birida rasmiy yoʻl, halol narx va eng koʻp uchraydigan tuzoqlar.",
       "from": "Toshkent",
       "route": "Rasmiy yoʻl",
       "price": "Halol narx",
-      "flags": "Xavf belgilari",
+      "flags": "Tuzoqlar",
       "check": "Tekshirish",
       "items": [
         {
@@ -239,10 +279,8 @@
       ]
     },
     "protection": {
-      "index": "04",
-      "eyebrow": "Ketgandan keyin",
       "title": "Bir tugma — va oilangiz darhol biladi",
-      "lede": "Aldanma yoʻlda ham yoningizda: davlatingiz qoidalari, elchixona manzili va favqulodda tugma — bitta ekranda.",
+      "lede": "Yoʻlda ham yoningizda: davlat qoidalari, elchixona va favqulodda tugma — bitta ekranda.",
       "points": [
         {
           "title": "Oila darhol xabardor",
@@ -284,25 +322,27 @@
         "body": "Davlat, elchixona kontakti va joylashuvingiz ulashildi."
       },
       "captionApp": "Telegram Mini App",
-      "captionLock": "Telegram xabarnomasi"
+      "captionLock": "Oilangiz telefonida"
     },
     "data": {
-      "index": "05",
-      "eyebrow": "Ochiq maʼlumotlar",
       "title": "Reestr — mashina oʻqiy oladigan holatda",
-      "text": "Reestr, reyting, qaytarib olingan litsenziyalar va konsulliklarni bitta mashina oʻqiy oladigan datasetga yigʻdik — ochiq API bilan.",
+      "text": "Reestr, reyting, qaytarib olingan litsenziyalar va konsulliklar — ochiq datasetlar va API.",
       "cta": "Datasetlar va API",
-      "rows": "qator",
-      "updated": "yangilangan",
-      "more": "Yana {{count}} ta dataset"
+      "caption": "Ochiq datasetlar",
+      "columns": {
+        "title": "Dataset",
+        "name": "Nomi",
+        "rows": "Qatorlar",
+        "updated": "Yangilangan",
+        "files": "Yuklab olish"
+      }
     },
     "final": {
-      "eyebrow": "Yoʻlga chiqishdan oldin",
-      "lede": "Pul toʻlashdan oldin bir daqiqa ajrating. Eʼlonni yuboring — qolganini biz solishtiramiz.",
+      "title": "Xavfsiz keting. Uyga qayting.",
+      "lede": "Pul toʻlashdan oldin bir daqiqa ajrating: eʼlonni yuboring, qolganini biz solishtiramiz.",
       "note": "Yashil — jiddiy firibgarlik belgilari topilmadi degani, “xavfsiz” degani emas."
     }
   },
-
   "footer": {
     "about": "Aldanma xorijda ish va Work and Travel eʼlonlarini ochiq maʼlumotlar va qonun bilan tekshiradi.",
     "service": "Xizmat",

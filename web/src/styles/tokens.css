@@ -3,7 +3,7 @@
  *
  * Every --color-* / --radius-* / --blur-* / --shadow-* / --ease-* / --font-* / --text-* token in
  * @theme is also a Tailwind utility (bg-turquoise, rounded-card, backdrop-blur-glass-card,
- * shadow-lift, ease-out-expo, font-serif, text-display…). Never hard-code colours in components.
+ * shadow-lift, ease-out-expo, font-display, text-display…). Never hard-code colours in components.
  *
  * Night: deep blue-green, never black, never purple.
  * Turquoise: Samarkand tile — actions, links, routes.
@@ -13,25 +13,26 @@
 @theme static {
   /* ---------- Type ---------- */
   --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /*
-   * Fraunces has no Cyrillic and no ʻ ʼ: Russian falls through to Literata (Cyrillic only),
-   * and the Uzbek marks to the system serif, glyph by glyph.
-   */
-  --font-serif: 'Fraunces Variable', 'Literata Cyrillic', Georgia, 'Times New Roman', serif;
+  /* Unbounded covers Latin, Cyrillic and ʻ ʼ itself: the stack below is only for load failures. */
+  --font-display: 'Unbounded Variable', 'Manrope Variable', system-ui, sans-serif;
+  /* The printed law page only: official Uzbek texts are set in Times. */
+  --font-document: 'Times New Roman', Times, 'Noto Serif', 'Liberation Serif', serif;
+  /* Telegram artifacts only: Telegram draws with the platform's UI font. */
+  --font-system: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   --font-mono:
     'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  --text-display: clamp(2.4rem, 1.2rem + 3.3vw, 3.85rem);
-  --text-display--line-height: 1.03;
-  --text-display--letter-spacing: -0.025em;
-  --text-title: clamp(2rem, 1.35rem + 2.3vw, 3.25rem);
-  --text-title--line-height: 1.08;
-  --text-title--letter-spacing: -0.02em;
-  --text-lede: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
-  --text-lede--line-height: 1.6;
-  --text-eyebrow: 0.75rem;
-  --text-eyebrow--line-height: 1;
-  --text-eyebrow--letter-spacing: 0.14em;
+  /* Unbounded is wide: sizes sit lower than a serif's would for the same line length. */
+  --text-display: clamp(2.125rem, 1.35rem + 2.6vw, 3.625rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(1.75rem, 1.2rem + 1.9vw, 2.875rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.03em;
+  --text-lede: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);
+  --text-lede--line-height: 1.55;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
 
   /* ---------- Night (backgrounds) ---------- */
   --color-night-950: #040f13;
@@ -42,9 +43,34 @@
 
   /* ---------- Text ---------- */
   --color-ink: #e8f1ef;
-  --color-ink-muted: #8fa8a4;
+  --color-ink-muted: #a9bdb9;
   /* Decorative strokes and non-text only (3.6:1 on night-800). */
   --color-ink-faint: #5e7975;
+
+  /* ---------- Paper: the one light section (law vs ad) ---------- */
+  --color-paper: #efe8da;
+  --color-paper-sheet: #fbf8f1;
+  --color-paper-ink: #17201e;
+  --color-paper-muted: #545d59;
+  --color-paper-line: rgb(23 32 30 / 0.14);
+  /* Highlighter on paper, from the gold accent. */
+  --color-marker: rgb(240 190 80 / 0.55);
+  /* Rubber-stamp ink. */
+  --color-stamp: #17877d;
+
+  /* ---------- Telegram (light theme), for message artifacts only ---------- */
+  --color-tg-bubble: #ffffff;
+  --color-tg-text: #000000;
+  --color-tg-meta: #8a9aa9;
+  --color-tg-link: #3390ec;
+  --color-tg-header: #ffffff;
+  --color-tg-subtle: #707579;
+  --color-tg-wall-1: #dbddbb;
+  --color-tg-wall-2: #6ba587;
+  --color-tg-wall-3: #d5d88d;
+  --color-tg-wall-4: #88b884;
+  --color-tg-avatar-from: #72d5fd;
+  --color-tg-avatar-to: #2a9ef1;
 
   /* ---------- Accents ---------- */
   --color-turquoise: #2ec4b6;
@@ -117,4 +143,7 @@
 
   /* Fine grain, white at ~6% alpha; tiled on the page and on glass. */
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* The same grain in ink, for the paper section. */
+  --noise-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.12 0 0 0 0 0.11 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
