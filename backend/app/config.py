@@ -1,0 +1,33 @@
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BACKEND_DIR = Path(__file__).resolve().parent.parent
+REPO_DIR = BACKEND_DIR.parent
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=BACKEND_DIR / ".env", extra="ignore")
+
+    bot_token: str = ""
+    bot_username: str = "AldanmaBot"
+    internal_token: str = ""
+
+    llm_provider: str = "anthropic"
+    llm_model: str = "claude-haiku-5-5"
+    llm_api_key: str = ""
+
+    database_url: str = "sqlite:///./aldanma.db"
+    web_origin: str = "http://localhost:5173"
+    fixtures_dir: Path = REPO_DIR / "contracts" / "fixtures"
+    init_data_max_age: int = 86400
+
+    @property
+    def cors_origins(self) -> list[str]:
+        return [o.strip() for o in self.web_origin.split(",") if o.strip()]
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
