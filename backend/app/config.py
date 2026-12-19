@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_base_url: str = ""  # override for local / self-hosted OpenAI-compatible servers
     llm_timeout: float = 60.0
+    reminders: bool = True  # hourly trip reminders inside the API process (needs BOT_TOKEN)
 
     database_url: str = f"sqlite:///{BACKEND_DIR / 'aldanma.db'}"
     web_origin: str = "http://localhost:5173"

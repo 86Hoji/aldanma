@@ -79,7 +79,7 @@ cached by input hash in the `checks` table, so the pre-run demo ads answer even 
 | `GET /graph/demo` | fixture, `is_demo: true` (no real revoked↔active link exists, see hunt) |
 | `GET /countries/{iso2}` | DB: MFA embassy / consulate, hotline 1282, rules, warnings; 404 for countries without a mission |
 | `POST /payee/check` | DB: complaint ads (`ads` table; empty until the collected ads are loaded) |
-| `/trips`, `/family/*`, `/help` | real auth, in-memory storage, no bot delivery yet; `/help` uses the MFA data |
+| `/trips`, `/family/*`, `/help` | DB (`users`, `trips`, `family_invites`, `family_links`); share and help are delivered to relatives through the Bot API, each in their own language; `/help` uses the MFA data and defaults to the current trip's country |
 | `/stats`, `/datasets*`, `/meta` | DB: real counts (demo pre-runs are not counted) |
 
 Rule weights (`app/engine/rules.py`): `not_in_registry`, `license_revoked`, `fee_for_placement`,
@@ -95,6 +95,28 @@ else green ("no serious signs found", never "safe").
 - Bot: `X-Internal-Token: <INTERNAL_TOKEN>` plus `telegram_user_id` in the JSON body
   (on `GET /trips/me` and `GET /family/me`: as a `?telegram_user_id=` query parameter).
 
+## Bot-only endpoints
+
+Not in the public contract and hidden from `/openapi.json`; need `X-Internal-Token`.
+
+- `POST /api/v1/internal/family/accept` `{code, telegram_user_id, first_name, lang}`: the relative opened
+  `t.me/<bot>?start=fam_XXXX`. Links both ways (each side hears about the other); the invite works once, for 24 h.
+  404 when expired or used, 400 for one's own invite. The inviter gets a "linked" message.
+- `DELETE /api/v1/internal/family/{member_id}?telegram_user_id=`: unlink, both directions.
+
+## Notifications and reminders
+
+`app/services/notify.py` calls the Telegram Bot API directly (`BOT_TOKEN`), so `POST /help` returns how many
+relatives were really reached (`notified`) and `/family/share` how many got the check (`sent_to`). Every attempt
+is logged in `notifications` (`sent` / `failed` / `skipped` without a token). A help location is forwarded with
+`sendLocation` and never stored or logged.
+
+Trip reminders (visa expiry, contract end; 30 / 7 / 1 days before) run hourly inside the API process when
+`BOT_TOKEN` is set (`REMINDERS=false` turns them off), once per date thanks to a dedup key. By hand:
+`uv run python -m app.services.reminders`. A trip shows `returned` once its contract end date has passed.
+
+Personal data kept: Telegram id, first name, language, trips, family links. Nothing else.
+
 ## Layout
 
 ```
@@ -105,11 +127,10 @@ app/
   models/          Pydantic = contract
   api/             one router per contract section; deps.py = lang + auth
   engine/          llm/ (provider layer), inputs, extract, segment, rules, graph, fuzzy, names, normalize
-  services/        check pipeline, countries, payee, data_as_of
+  services/        check pipeline, countries, payee, personal (trips, family, help), notify, reminders, data_as_of
   data/            parsers (registry, j1, consulates), countries.py, build.py, hunt.py
   db/              SQLAlchemy models, session, seed.py
   telegram_auth.py initData validation
   fixtures.py      contract fixtures loader
-  store.py         temporary in-memory storage
 tests/
 ```

@@ -5,7 +5,7 @@ Director names are never stored: only pseudonymous director keys (see app.data.b
 
 import datetime as dt
 
-from sqlalchemy import JSON, Boolean, Date, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, BigInteger, Boolean, Date, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -167,4 +167,71 @@ class Check(Base):
     risk_level: Mapped[str] = mapped_column(String)
     asks_money: Mapped[bool] = mapped_column(Boolean, default=False)
     result: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True))
+
+
+# ---------- personal data (never dropped by seed) ----------
+# Kept to the minimum the features need: Telegram id, first name, language, trips, family links.
+# Help locations are forwarded to the family and never stored.
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)  # Telegram user id
+    first_name: Mapped[str | None] = mapped_column(String)
+    lang: Mapped[str] = mapped_column(String, default="uz")
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True))
+
+
+class Trip(Base):
+    __tablename__ = "trips"
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)  # trp_xxxxxx
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    country_code: Mapped[str] = mapped_column(String)
+    segment: Mapped[str] = mapped_column(String)
+    check_id: Mapped[str | None] = mapped_column(String)
+    visa_expires_on: Mapped[dt.date] = mapped_column(Date)
+    contract_ends_on: Mapped[dt.date] = mapped_column(Date)
+    status: Mapped[str] = mapped_column(String, default="planned")  # planned | abroad | returned
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True))
+
+
+class FamilyInvite(Base):
+    __tablename__ = "family_invites"
+
+    code: Mapped[str] = mapped_column(String, primary_key=True)
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    expires_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True))
+    used_by: Mapped[int | None] = mapped_column(BigInteger)
+    used_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class FamilyLink(Base):
+    """Directed: `member_id` hears about `owner_id` (shared checks, help). Links are created in pairs."""
+
+    __tablename__ = "family_links"
+    __table_args__ = (UniqueConstraint("owner_id", "member_id"),)
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)  # fm_xxxxxx
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    member_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    linked_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True))
+
+
+class Notification(Base):
+    """Every message the backend sends through the bot: delivery log and reminder de-duplication."""
+
+    __tablename__ = "notifications"
+    __table_args__ = (UniqueConstraint("dedup_key"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    chat_id: Mapped[int] = mapped_column(BigInteger, index=True)
+    kind: Mapped[str] = mapped_column(String)  # share | help | reminder | family_linked
+    ref: Mapped[str | None] = mapped_column(String)  # check id, trip id...
+    dedup_key: Mapped[str | None] = mapped_column(String)
+    status: Mapped[str] = mapped_column(String)  # sent | failed | skipped
+    error: Mapped[str | None] = mapped_column(String)
     created_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True))

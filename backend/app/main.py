@@ -1,3 +1,4 @@
+import asyncio
 import logging
 import time
 import uuid
@@ -19,7 +20,14 @@ log = logging.getLogger("aldanma.http")
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(get_engine())  # empty tables if not seeded yet: `python -m app.db.seed`
+    task = None
+    if get_settings().bot_token and get_settings().reminders:
+        from app.services.reminders import loop
+
+        task = asyncio.create_task(loop())
     yield
+    if task:
+        task.cancel()
 
 
 def create_app() -> FastAPI:

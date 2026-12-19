@@ -29,11 +29,9 @@ def client(monkeypatch, seeded_db):
     monkeypatch.setenv("LLM_API_KEY", "test-key")
     from app.config import get_settings
     from app.db.session import get_engine
-    from app.store import store
 
     get_settings.cache_clear()
     get_engine.cache_clear()
-    store.__init__()
     from app.main import create_app
 
     with TestClient(create_app()) as c:
@@ -80,3 +78,18 @@ def fake_llm(monkeypatch):
     fake = FakeLLM()
     monkeypatch.setattr("app.engine.extract.get_llm", lambda: fake)
     return fake
+
+
+@pytest.fixture(autouse=True)
+def telegram(monkeypatch):
+    """Captures what the backend would send through the Bot API."""
+    sent: list[tuple[str, dict]] = []
+
+    def fake(method, payload):
+        if payload.get("chat_id") == 666:
+            raise RuntimeError("Forbidden: bot was blocked by the user")
+        sent.append((method, payload))
+        return {}
+
+    monkeypatch.setattr("app.services.notify.sender", fake)
+    return sent

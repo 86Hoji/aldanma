@@ -50,3 +50,13 @@ def get_caller(
 
 
 CallerDep = Annotated[Caller, Depends(get_caller)]
+
+
+def current_user_id(caller: Caller, from_request: int | None, db, lang: Lang = "uz") -> int:
+    """Resolve the user and keep their name / language fresh (the language of later notifications)."""
+    from app.services.personal import touch_user
+
+    user_id = caller.user_id(from_request, lang)
+    touch_user(db, user_id, caller.first_name, lang)
+    db.commit()
+    return user_id
