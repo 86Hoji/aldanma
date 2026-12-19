@@ -20,7 +20,7 @@ import {
   TriangleAlert,
   type LucideIcon,
 } from 'lucide-react';
-import type { FactStatus, FlagWeight, RiskLevel } from '@/api/types';
+import type { AgencyStatus, FactStatus, FlagWeight, RiskLevel } from '@/api/types';
 
 export type RiskToken = 'red' | 'high' | 'medium' | 'warning' | 'green' | 'unknown';
 
@@ -160,6 +160,18 @@ export const FACT_STATUS: Record<FactStatus, RiskMeta> = {
   unknown: { ...TOKENS.unknown, iconName: 'circle-help', labelKey: 'fact.unknown' },
 };
 
+/**
+ * Agency status in the link graph and agency rows. Active stays neutral on purpose: being in the
+ * registry is not a "safe" verdict, so it never takes the green.
+ */
+export const AGENCY_STATUS: Record<AgencyStatus, RiskMeta> = {
+  active: { ...TOKENS.unknown, iconName: 'circle-check', labelKey: 'graphPage.status.active' },
+  suspended: { ...TOKENS.high, iconName: 'shield-alert', labelKey: 'graphPage.status.suspended' },
+  revoked: { ...TOKENS.red, iconName: 'shield-x', labelKey: 'graphPage.status.revoked' },
+  not_found: { ...TOKENS.medium, iconName: 'circle-help', labelKey: 'graphPage.status.not_found' },
+};
+
+export const agencyStatusMeta = (status: AgencyStatus): RiskMeta => AGENCY_STATUS[status];
 export const riskLevelMeta = (level: RiskLevel): RiskMeta => RISK_LEVEL[level];
 export const flagWeightMeta = (weight: FlagWeight): RiskMeta => FLAG_WEIGHT[weight];
 export const factStatusMeta = (status: FactStatus): RiskMeta => FACT_STATUS[status];

@@ -376,5 +376,36 @@
     "family": "Oilaga yuborish",
     "notFound": "Tekshiruv topilmadi",
     "notFoundText": "Havola eskirgan yoki notoʻgʻri boʻlishi mumkin. Eʼlonni qaytadan tekshiring."
+  },
+  "graphPage": {
+    "back": "Orqaga",
+    "legendAgencies": "Agentliklar",
+    "legendLinks": "Nima orqali bogʻlangan",
+    "privacy": "Shaxslarning ismi koʻrsatilmaydi: direktor faqat «bir xil direktor» deb belgilanadi.",
+    "notVerdict": "Bogʻlanish — bu ayblov emas, balki tekshirish uchun sabab. Har bir chiziq ochiq maʼlumotdan olingan.",
+    "adsCluster": "{{count}} ta eʼlon",
+    "empty": "Bogʻlanishlar topilmadi",
+    "emptyText": "Bu agentlik boʻyicha boshqa agentliklar yoki eʼlonlar bilan umumiy belgilar yoʻq.",
+    "status": {
+      "active": "Reestrda, faol",
+      "suspended": "Litsenziya toʻxtatilgan",
+      "revoked": "Litsenziya qaytarib olingan",
+      "not_found": "Reestrda yoʻq"
+    },
+    "node": {
+      "agency": "Agentlik",
+      "phone": "Telefon raqami",
+      "card": "Karta raqami",
+      "address": "Manzil",
+      "director": "Bir xil direktor",
+      "ad": "Eʼlon"
+    },
+    "edge": {
+      "same_director": "bir xil direktor",
+      "same_phone": "bir xil telefon",
+      "same_address": "bir xil manzil",
+      "same_card": "bir xil karta",
+      "mentioned_in": "eʼlonda"
+    }
   }
 }
