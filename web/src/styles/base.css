@@ -1,6 +1,12 @@
 /* Global element styles and the page backdrop. Tokens come from ./tokens.css. */
 
 @layer base {
+  /* Russian runs about a fifth longer than Uzbek and its serif (Literata) is wider than
+     Fraunces: a smaller display size keeps the hero headline to four lines. */
+  html:lang(ru) {
+    --text-display: clamp(2rem, 0.85rem + 2.5vw, 3.125rem);
+  }
+
   html {
     background-color: var(--color-night-900);
     -webkit-text-size-adjust: 100%;

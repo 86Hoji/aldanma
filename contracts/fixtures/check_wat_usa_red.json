@@ -9,7 +9,7 @@
   "risk": {
     "level": "red",
     "title": "Yuqori xavf: homiy rasmiy ro'yxatda yo'q",
-    "summary": "E'londagi homiy AQSH Davlat departamentining J-1 homiylari ro'yxatida yo'q. So'ralgan $1500 rasmiy to'lovlardan uch barobar ko'p."
+    "summary": "E'londagi homiy AQSH Davlat departamentining J-1 homiylari roʻyxatida yoʻq. Roʻyxatda yoʻq homiy orqali J-1 vizasini olib boʻlmaydi."
   },
   "extracted": {
     "agency_name": "Ameri Dream Travel",
@@ -51,7 +51,7 @@
   ],
   "law": null,
   "honest_price": {
-    "text": "Rasmiy majburiy to'lovlar — taxminan $470, shundan $250 qaytariladi",
+    "text": "Davlat yigʻimlari — taxminan $470, shundan $250 qaytariladi. Dastur toʻlovi rasmiy homiy bilan shartnoma boʻyicha alohida.",
     "items": [
       {
         "label": "Viza yig'imi (J-1)",
@@ -101,12 +101,6 @@
       "code": "personal_card",
       "weight": "red",
       "text": "Pul shaxsiy kartaga so'ralmoqda",
-      "source": null
-    },
-    {
-      "code": "price_above_official",
-      "weight": "high",
-      "text": "So'ralgan summa rasmiy to'lovlardan ancha yuqori",
       "source": null
     }
   ],

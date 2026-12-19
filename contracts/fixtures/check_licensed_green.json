@@ -42,17 +42,15 @@
   ],
   "law": {
     "applies": true,
-    "article": "ZRU-501, 13-modda",
-    "text": "Xorijda ishga joylashtirish uchun fuqarodan pul olish taqiqlangan. To'lovni ish beruvchi qiladi.",
-    "source": { "title": "lex.uz", "url": "https://lex.uz" }
+    "article": "ZRU-501, 15-modda (ZRU-1095, 11.11.2025 tahririda)",
+    "text": "Agentlik pulni faqat \"Xorijda ish\" tizimida roʻyxatdan oʻtgan yozma shartnoma asosida olishi mumkin. Pul bankdagi maxsus depozitga tushadi va agentlikka faqat shartnoma bajarilgandan keyin oʻtadi. Shaxsiy kartaga yoki naqd toʻlov — qonundan tashqari.",
+    "source": { "title": "lex.uz", "url": "https://lex.uz/docs/3992894" }
   },
   "honest_price": {
-    "text": "Ishga joylashtirish uchun — 0 so'm",
-    "items": [
-      { "label": "Ishga joylashtirish", "amount": { "amount": 0, "currency": "UZS" }, "refundable": false }
-    ],
+    "text": "Faqat shartnoma boʻyicha, bankdagi maxsus depozit orqali — agentlikka ishga joylashgandan keyin oʻtadi",
+    "items": [],
     "asked": null,
-    "source": { "title": "ZRU-501", "url": "https://lex.uz" }
+    "source": { "title": "ZRU-501", "url": "https://lex.uz/docs/3992894" }
   },
   "flags": [],
   "country_warning": null,

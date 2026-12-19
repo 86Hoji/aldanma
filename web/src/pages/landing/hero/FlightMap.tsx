@@ -35,6 +35,8 @@ export interface FlightMapProps {
   still: boolean;
   /** Tashkent is pinned just above this element's top-left corner (the demo card). */
   anchorRef: RefObject<HTMLElement | null>;
+  /** The hero copy. When the layout stacks, routes never enter it. */
+  copyRef: RefObject<HTMLElement | null>;
   /** Pointer parallax offsets (px), opposite to the scene's. */
   x?: MotionValue<number>;
   y?: MotionValue<number>;
@@ -46,7 +48,7 @@ export interface FlightMapProps {
  * Routes draw once on load; a dot then travels each one, as a flight tracker shows a plane.
  * Decorative for assistive tech: the hero text carries the meaning.
  */
-export function FlightMap({ still, anchorRef, x, y }: FlightMapProps) {
+export function FlightMap({ still, anchorRef, copyRef, x, y }: FlightMapProps) {
   const { t } = useTranslation();
   const frameRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
@@ -57,6 +59,7 @@ export function FlightMap({ still, anchorRef, x, y }: FlightMapProps) {
     const frame = frameRef.current;
     const map = mapRef.current;
     const anchor = anchorRef.current;
+    const copy = copyRef.current;
     if (!frame || !map || !anchor) return;
 
     const place = () => {
@@ -77,11 +80,19 @@ export function FlightMap({ still, anchorRef, x, y }: FlightMapProps) {
       map.style.top = `${top}px`;
       map.style.opacity = '1';
 
-      // The top fade keeps routes out from under the header. Stacked layouts put the hero
-      // copy right above Tashkent, so there the routes fade in from the pin down; on wide
-      // screens the fade ends at the pin at the latest, so a high pin stays fully visible.
-      const fadeTo = width < 1024 ? ay + 5 : Math.min(FADE_TO, ay + 5);
-      const fadeFrom = width < 1024 ? ay - 45 : Math.min(FADE_FROM, fadeTo - 50);
+      // The top fade keeps routes out from under the header. When the layout stacks, the
+      // copy sits right above Tashkent: the map starts below the copy's last line, so no
+      // route crosses text. On wide screens the fade ends at the pin at the latest.
+      let fadeFrom: number;
+      let fadeTo: number;
+      if (width < 1024) {
+        const copyBottom = copy ? copy.offsetTop + copy.offsetHeight : ay - 50;
+        fadeFrom = copyBottom + 6;
+        fadeTo = Math.max(fadeFrom + 1, Math.min(ay - 8, fadeFrom + 28));
+      } else {
+        fadeTo = Math.min(FADE_TO, ay + 5);
+        fadeFrom = Math.min(FADE_FROM, fadeTo - 50);
+      }
       frame.style.setProperty('--fade-from', `${fadeFrom}px`);
       frame.style.setProperty('--fade-to', `${fadeTo}px`);
 
@@ -97,8 +108,9 @@ export function FlightMap({ still, anchorRef, x, y }: FlightMapProps) {
     const observer = new ResizeObserver(place);
     observer.observe(frame);
     observer.observe(anchor);
+    if (copy) observer.observe(copy);
     return () => observer.disconnect();
-  }, [anchorRef]);
+  }, [anchorRef, copyRef]);
 
   return (
     <div
@@ -223,17 +235,26 @@ export function FlightMap({ still, anchorRef, x, y }: FlightMapProps) {
             style={{ strokeWidth: px(1) }}
           />
           <circle cx={ORIGIN.x} cy={ORIGIN.y} r={4.6} fill="var(--color-gold)" />
+          {/* A halo in the page colour keeps the label legible where routes leave Tashkent. */}
           <text
             x={ORIGIN.x + 22}
             y={ORIGIN.y + 4}
             className="font-mono tracking-[0.12em] uppercase"
-            style={{ fontSize: px(11) }}
+            stroke="var(--color-night-900)"
+            strokeOpacity={0.9}
+            strokeLinejoin="round"
+            style={{ fontSize: px(11), strokeWidth: px(5), paintOrder: 'stroke' }}
           >
             <tspan fill="var(--color-gold)">TAS</tspan>
             <tspan dx={8} fill="var(--color-ink-muted)">
               {t('landing.map.tashkent')}
             </tspan>
-            <tspan dx={10} fill="var(--color-ink-muted)" fillOpacity={0.7}>
+            <tspan
+              dx={10}
+              fill="var(--color-ink-muted)"
+              fillOpacity={0.7}
+              className="hidden sm:inline"
+            >
               41°18′N 69°14′E
             </tspan>
           </text>

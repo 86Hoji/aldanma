@@ -26,11 +26,11 @@
     "notFound": "Sahifa topilmadi"
   },
   "risk": {
-    "red": "Yuqori xavf",
-    "high": "Xavfli",
-    "medium": "Ehtiyot boʻling",
-    "green": "Jiddiy belgilar topilmadi",
-    "unknown": "Aniqlab boʻlmadi"
+    "red": "Jiddiy xavf",
+    "high": "Yuqori xavf",
+    "medium": "Oʻrtacha xavf",
+    "green": "Jiddiy belgi topilmadi",
+    "unknown": "Aniqlanmadi"
   },
   "flag": {
     "red": "Jiddiy",
@@ -60,7 +60,9 @@
     "unauthorized": "Kirish uchun ilovani Telegram orqali oching.",
     "rate_limited": "Soʻrovlar juda koʻp. Bir daqiqadan soʻng qayta urinib koʻring.",
     "internal": "Serverda xatolik. Birozdan soʻng qayta urinib koʻring.",
-    "network_error": "Internet aloqasi yoʻq yoki server javob bermayapti."
+    "network_error": "Internet aloqasi yoʻq yoki server javob bermayapti.",
+    "section": "Bu boʻlimni koʻrsatib boʻlmadi. Sahifani yangilab koʻring.",
+    "reload": "Sahifani yangilash"
   },
   "empty": { "title": "Hozircha hech narsa yoʻq" },
   "dataAsOf": "Maʼlumotlar holati: {{date}}",
@@ -69,9 +71,9 @@
   "landing": {
     "hero": {
       "eyebrow": "Xorijda ish va Work and Travel eʼlonlari tekshiruvi",
-      "title": "Biz “ketmang” demaymiz. Xavfsiz ketishni — <em>va uyga qaytishni</em> koʻrsatamiz.",
+      "title": "Biz “ketmang” demaymiz. Xavfsiz ketishni\u00a0— <em>va uyga qaytishni</em> koʻrsatamiz.",
       "lede": "Eʼlonni yuboring — soniyalar ichida agentlikni litsenziyalar reestri bilan, soʻralgan pulni esa qonun va halol narx bilan solishtiramiz. Bepul, saytda va Telegramʼda.",
-      "trust": ["ZRU-501, 13-modda", "migration.gov.uz reestri", "Ishonch telefoni 1282"],
+      "trust": ["ZRU-501, 15-modda", "migration.gov.uz reestri", "Ishonch telefoni 1282"],
       "trustLabel": "Tekshiruv nimaga tayanadi"
     },
     "scene": {
@@ -100,14 +102,14 @@
       },
       "law": {
         "title": "Qonun va halol narx",
-        "article": "ZRU-501, 13-modda",
-        "honest": "0 soʻm",
-        "asked": "$1 500"
+        "article": "ZRU-501, 15-modda",
+        "honest": "Depozit orqali",
+        "asked": "Shaxsiy kartaga $1 500"
       },
       "flags": {
         "title": "Xavf belgilari",
         "count": "7 ta belgi",
-        "top": "Oldindan toʻlov — taqiqlangan"
+        "top": "Toʻlov kartaga — depozitsiz"
       },
       "legal": {
         "title": "Qonuniy yoʻl",
@@ -152,7 +154,7 @@
         {
           "code": "Xulosa",
           "title": "Xulosa: qonun va halol narx bilan",
-          "text": "Agentlikni reestrdan topamiz, soʻralgan pulni qonun va rasmiy tariflar bilan solishtiramiz. Har bir xavf belgisi manbasi bilan."
+          "text": "Agentlikni reestrdan topamiz va toʻlov qonuniy yoʻldan — shartnoma va bank depozitidan — oʻtyaptimi, tekshiramiz. Har bir xavf belgisi manbasi bilan."
         },
         {
           "code": "Himoya",
@@ -163,7 +165,11 @@
       "inputs": ["Matn", "Skrinshot", "Havola"],
       "sampleLink": "t.me/xorijda_ish/4821",
       "asked": "Soʻralgan",
+      "askedValue": "$1 500",
+      "askedVia": "shaxsiy kartaga",
       "honest": "Halol narx",
+      "honestValue": "Faqat shartnoma boʻyicha — bank depoziti orqali, ishga joylashgandan keyin",
+      "lawNote": "Qonun pulingizni himoya qiladi: pul bankdagi depozitda turadi va agentlikka faqat ishga joylashgandan keyin oʻtadi. Kartaga oʻtkazish — himoyasiz.",
       "after": ["Davlat kartasi", "Yordam tugmasi", "Oila qalqoni"]
     },
     "segments": {
@@ -184,9 +190,13 @@
           "dest": "Istalgan davlat",
           "destCode": "···",
           "route": "Faqat reestrdagi litsenziyali agentlik yoki Migratsiya agentligi orqali",
-          "price": "0 soʻm",
-          "priceNote": "ishga joylashtirish uchun · ZRU-501, 13-modda",
-          "flags": ["Oldindan toʻlov", "Pul shaxsiy kartaga", "Turistik viza bilan ish"]
+          "priceTerms": "Faqat shartnoma boʻyicha",
+          "priceNote": "bank depoziti orqali, ishga joylashgandan keyin",
+          "flags": [
+            "Toʻlov shaxsiy kartaga yoki naqd",
+            "Roʻyxatdan oʻtmagan shartnoma",
+            "Turistik viza bilan ish"
+          ]
         },
         {
           "code": "EPS",
@@ -209,12 +219,8 @@
           "destCode": "JFK",
           "route": "Homiy (sponsor) AQSh Davlat departamentining J-1 roʻyxatida boʻlishi shart",
           "price": "≈ $470",
-          "priceNote": "viza $185 + SEVIS $35 + $250 (qaytariladi)",
-          "flags": [
-            "Homiy roʻyxatda yoʻq",
-            "Narx rasmiydan bir necha barobar yuqori",
-            "Pul shaxsiy kartaga"
-          ]
+          "priceNote": "viza $185 + SEVIS $35 + $250 (qaytariladi) · dastur toʻlovi alohida",
+          "flags": ["Homiy roʻyxatda yoʻq", "“100% viza kafolati” vaʼdasi", "Pul shaxsiy kartaga"]
         },
         {
           "code": "W&T",
@@ -222,12 +228,12 @@
           "dest": "Yevropa",
           "destCode": "EU",
           "route": "Migratsiya agentligi yoki reestrdagi litsenziyali agentlik orqali",
-          "price": "0 soʻm",
-          "priceNote": "ishga joylashtirish uchun · viza yigʻimi alohida",
+          "priceTerms": "Shartnoma boʻyicha dastur xarajatlari",
+          "priceNote": "viza yigʻimi alohida",
           "flags": [
             "Turistik viza bilan ish",
             "Talaba boʻlmasangiz ham “talabalar dasturi”",
-            "Oldindan toʻlov"
+            "Shartnomasiz oldindan toʻlov"
           ]
         }
       ]

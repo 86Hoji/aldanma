@@ -100,6 +100,11 @@ const TOKENS: Record<RiskToken, Pick<RiskMeta, 'token' | 'cssVar' | 'text' | 'bg
   },
 };
 
+/**
+ * Each level has its own label (i18n `risk.*`), so two verdicts never read the same:
+ * red "Jiddiy xavf" · high "Yuqori xavf" · medium "Oʻrtacha xavf" ·
+ * green "Jiddiy belgi topilmadi" · unknown "Aniqlanmadi" (uz; ru in ru.json).
+ */
 export const RISK_LEVEL: Record<RiskLevel, RiskMeta> = {
   red: { ...TOKENS.red, icon: 'shield-x', labelKey: 'risk.red' },
   high: { ...TOKENS.high, icon: 'shield-alert', labelKey: 'risk.high' },

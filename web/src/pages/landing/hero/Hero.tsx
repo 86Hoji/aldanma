@@ -1,6 +1,6 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight, Plane, Send } from 'lucide-react';
-import { type PointerEvent, useRef } from 'react';
+import { type PointerEvent, useRef, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
@@ -14,6 +14,10 @@ export function Hero() {
   const still = Boolean(useReducedMotion());
   const trust = t('landing.hero.trust', { returnObjects: true }) as unknown as string[];
   const sceneRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
+  // Side by side, the scene fades in next to the copy. Stacked, it sits below the fold, so it
+  // is simply there: nothing under the headline waits on an animation to become visible.
+  const [sideBySide] = useState(() => window.matchMedia('(min-width: 64rem)').matches);
 
   // Pointer parallax: the scene leans toward the cursor, the map drifts the other way.
   const px = useMotionValue(0);
@@ -43,10 +47,11 @@ export function Hero() {
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
-      <FlightMap still={still} anchorRef={sceneRef} x={mapX} y={mapY} />
+      <FlightMap still={still} anchorRef={sceneRef} copyRef={copyRef} x={mapX} y={mapY} />
 
-      <Container className="grid items-center gap-x-10 gap-y-20 pt-[calc(var(--header-h)+3.5rem)] pb-20 lg:min-h-[min(100svh,60rem)] lg:grid-cols-12 lg:pt-[calc(var(--header-h)+2.5rem)] lg:pb-14">
+      <Container className="grid grid-cols-1 items-center gap-x-10 gap-y-20 pt-[calc(var(--header-h)+3.5rem)] pb-20 lg:min-h-[min(100svh,60rem)] lg:grid-cols-12 lg:pt-[calc(var(--header-h)+2.5rem)] lg:pb-14">
         <motion.div
+          ref={copyRef}
           className="lg:col-span-7"
           variants={staggerChildren(0.09, 0.05)}
           initial={still ? false : 'hidden'}
@@ -100,7 +105,7 @@ export function Hero() {
         <motion.div
           ref={sceneRef}
           className="lg:col-span-5 xl:col-span-5 xl:col-start-8"
-          initial={still ? false : { opacity: 0, y: 24 }}
+          initial={still || !sideBySide ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...spring.gentle, delay: 0.35 }}
         >

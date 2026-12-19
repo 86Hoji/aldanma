@@ -14,6 +14,7 @@ import {
   MapPin,
   Plane,
   Send,
+  ShieldCheck,
   Users,
   type LucideIcon,
 } from 'lucide-react';
@@ -70,7 +71,7 @@ function SendArtifact() {
   );
 }
 
-/** Step 2: the verdict as the reader will see it — law, honest price, asked price. */
+/** Step 2: the verdict as the reader will see it — law, what was asked and how it should be paid. */
 function VerdictArtifact() {
   const { t } = useTranslation();
   return (
@@ -79,18 +80,25 @@ function VerdictArtifact() {
         <RiskBadge level="red" size="sm" />
         <Badge mono>{t('landing.scene.law.article')}</Badge>
       </div>
-      <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-white/8 pt-5">
+      <dl className="mt-6 grid gap-x-6 gap-y-5 border-t border-white/8 pt-5 sm:grid-cols-[auto_minmax(0,1fr)]">
         <div>
           <dt className="eyebrow text-ink-muted">{t('landing.how.asked')}</dt>
           <dd className="figures mt-2 text-2xl text-ink-muted line-through decoration-1">
-            {t('landing.scene.law.asked')}
+            {t('landing.how.askedValue')}
           </dd>
+          <dd className="mt-1 text-xs text-ink-muted">{t('landing.how.askedVia')}</dd>
         </div>
         <div>
           <dt className="eyebrow text-ink-muted">{t('landing.how.honest')}</dt>
-          <dd className="figures mt-2 text-2xl text-gold">{t('landing.scene.law.honest')}</dd>
+          <dd className="mt-2 text-base leading-snug font-semibold text-gold">
+            {t('landing.how.honestValue')}
+          </dd>
         </div>
       </dl>
+      <p className="mt-5 flex gap-2.5 rounded-md border border-turquoise/20 bg-turquoise/8 p-3.5 text-sm leading-relaxed text-ink">
+        <ShieldCheck aria-hidden size={18} className="mt-0.5 shrink-0 text-turquoise" />
+        {t('landing.how.lawNote')}
+      </p>
     </div>
   );
 }

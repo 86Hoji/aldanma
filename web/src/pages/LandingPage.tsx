@@ -1,5 +1,14 @@
 import { useInView } from 'framer-motion';
-import { lazy, type ReactNode, Suspense, useEffect, useRef } from 'react';
+import {
+  lazy,
+  type ReactNode,
+  startTransition,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
+import { SectionErrorBoundary } from '@/components/SectionErrorBoundary';
 import { Hero } from './landing/hero/Hero';
 
 /** Below-the-fold sections: each is its own chunk. */
@@ -19,49 +28,81 @@ const Protection = lazy(chunks.protection);
 const OpenData = lazy(chunks.data);
 const FinalCta = lazy(chunks.final);
 
-/** Renders its section once it is within ~one screen of the viewport. */
-function Deferred({ minHeight, children }: { minHeight: string; children: ReactNode }) {
+/**
+ * Renders its section once it nears the viewport, or once the page is idle, whichever comes
+ * first. Mounting on idle means no section depends on an intersection callback to exist:
+ * a fast fling, a full-page capture or a slow device still finds every section in place.
+ */
+function Deferred({
+  minHeight,
+  ready,
+  children,
+}: {
+  minHeight: string;
+  ready: boolean;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const near = useInView(ref, { once: true, margin: '0px 0px 900px 0px' });
   const placeholder = <div style={{ minHeight }} />;
   return (
     <div ref={ref}>
-      {near ? <Suspense fallback={placeholder}>{children}</Suspense> : placeholder}
+      {near || ready ? (
+        <SectionErrorBoundary>
+          <Suspense fallback={placeholder}>{children}</Suspense>
+        </SectionErrorBoundary>
+      ) : (
+        placeholder
+      )}
     </div>
   );
 }
 
 export default function LandingPage() {
-  // Fetch the section chunks once the browser is idle, so scrolling never waits on the network.
+  const [ready, setReady] = useState(false);
+
+  // Once the hero has had the main thread, fetch every section chunk, then mount them all
+  // in a transition, so scrolling never waits on the network or lands on an empty block.
   useEffect(() => {
-    const prefetch = () => Object.values(chunks).forEach((load) => void load());
+    let cancelled = false;
+    const mountAll = () => {
+      Promise.allSettled(Object.values(chunks).map((load) => load())).then(() => {
+        if (!cancelled) startTransition(() => setReady(true));
+      });
+    };
     if ('requestIdleCallback' in window) {
-      const id = window.requestIdleCallback(prefetch, { timeout: 2500 });
-      return () => window.cancelIdleCallback(id);
+      const id = window.requestIdleCallback(mountAll, { timeout: 2000 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback(id);
+      };
     }
-    const id = setTimeout(prefetch, 1500);
-    return () => clearTimeout(id);
+    const id = setTimeout(mountAll, 1200);
+    return () => {
+      cancelled = true;
+      clearTimeout(id);
+    };
   }, []);
 
   return (
     <>
       <Hero />
-      <Deferred minHeight="42rem">
+      <Deferred ready={ready} minHeight="42rem">
         <LiveNumbers />
       </Deferred>
-      <Deferred minHeight="80rem">
+      <Deferred ready={ready} minHeight="80rem">
         <HowItWorks />
       </Deferred>
-      <Deferred minHeight="70rem">
+      <Deferred ready={ready} minHeight="70rem">
         <Segments />
       </Deferred>
-      <Deferred minHeight="56rem">
+      <Deferred ready={ready} minHeight="56rem">
         <Protection />
       </Deferred>
-      <Deferred minHeight="40rem">
+      <Deferred ready={ready} minHeight="40rem">
         <OpenData />
       </Deferred>
-      <Deferred minHeight="36rem">
+      <Deferred ready={ready} minHeight="36rem">
         <FinalCta />
       </Deferred>
     </>
