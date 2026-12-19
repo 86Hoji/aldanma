@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=BACKEND_DIR / ".env", extra="ignore")
 
     bot_token: str = ""
-    bot_username: str = "AldanmaBot"
+    bot_username: str = "aldanmaa_bot"
     internal_token: str = ""
 
     llm_provider: str = "openrouter"

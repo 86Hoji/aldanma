@@ -158,7 +158,7 @@ def _graph(db: Session, ex: Extraction, agency: Agency | None, lang: Lang):
 
 def _facts(db: Session, ctx: rules.Context, seen: int, as_of: date, lang: Lang) -> list[Fact]:
     ex, agency, facts = ctx.ex, ctx.agency, []
-    src_db = Source(title="Aldanma — e'lonlar bazasi", url="/api/v1/datasets")
+    src_db = Source(title="Aldanma — база объявлений" if lang == "ru" else "Aldanma — e'lonlar bazasi", url="/api/v1/datasets")
     if ctx.segment in ("labor_agency", "korea_eps"):
         if agency and agency.in_registry:
             facts.append(Fact(key="registry", status="ok", source=rules.SRC_REGISTRY, as_of=agency.updated_at,
