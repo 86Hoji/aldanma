@@ -3,6 +3,7 @@
 import hmac
 from dataclasses import dataclass
 from typing import Annotated, Literal
+from urllib.parse import unquote
 
 from fastapi import Depends, Header, Query
 
@@ -34,11 +35,14 @@ def get_caller(
     settings: Annotated[Settings, Depends(get_settings)],
     x_telegram_init_data: Annotated[str | None, Header()] = None,
     x_internal_token: Annotated[str | None, Header()] = None,
+    x_telegram_first_name: Annotated[str | None, Header()] = None,
     lang: LangQuery = "uz",
 ) -> Caller:
     if x_internal_token is not None:
         if settings.internal_token and hmac.compare_digest(x_internal_token, settings.internal_token):
-            return Caller(kind="internal", telegram_user_id=None)
+            # the bot passes the user's Telegram first name (percent-encoded) for family messages
+            name = unquote(x_telegram_first_name or "").strip()[:64] or None
+            return Caller(kind="internal", telegram_user_id=None, first_name=name)
         raise ApiError("unauthorized", lang=lang)
     if x_telegram_init_data:
         try:

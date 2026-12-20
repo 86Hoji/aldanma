@@ -179,3 +179,9 @@ async def test_bot_and_profile_build(env):
     bot = make_bot()
     assert bot.default.parse_mode == "HTML" and set(COMMANDS) == {"uz", "ru"}
     await bot.session.close()
+
+
+async def test_backend_gets_the_users_first_name(tg, env):
+    await tg.press("fam:invite")
+    request_headers = env.headers[-1]
+    assert request_headers.get("x-telegram-first-name") == "Akmal"
