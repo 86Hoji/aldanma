@@ -210,8 +210,10 @@ The backend sends the family notification through the bot. Location only if the 
 
 ### GET /stats (landing numbers)
 ```json
-{ "ads_checked": 47, "ads_asking_money": 31, "agencies_in_registry": 50, "revoked_licenses": 7, "data_as_of": "2026-12-18" }
+{ "ads_checked": 130, "ads_asking_money": 6, "ads_serious_risk": 34, "ads_unlicensed": 57, "agencies_in_registry": 50, "revoked_licenses": 7, "data_as_of": "2026-12-18" }
 ```
+- `ads_serious_risk`: non-demo checks whose `risk.level` is `red`.
+- `ads_unlicensed`: checks whose agency is not in the registry or that name no agency.
 Numbers are real counts from the DB, never hardcoded.
 
 ### GET /datasets and GET /datasets/{name}?format=json|csv

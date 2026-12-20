@@ -420,6 +420,10 @@ export interface HelpResponse {
 export interface Stats {
   ads_checked: number;
   ads_asking_money: number;
+  /** Non-demo checks whose risk.level is red. */
+  ads_serious_risk: number;
+  /** Checks whose agency is not in the registry or that name no agency. */
+  ads_unlicensed: number;
   agencies_in_registry: number;
   revoked_licenses: number;
   data_as_of: IsoDate;

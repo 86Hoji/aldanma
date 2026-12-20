@@ -12,14 +12,14 @@ import { Stat } from '@/components/ui/Stat';
 const MAX_CELLS = 160;
 
 /**
- * One thin cell per checked ad; the ones that asked for money light up white, one after another,
- * so the share reads as a count of real ads, not an abstract percentage.
+ * One thin cell per checked ad; the ones from a middleman not in the registry (or with no name)
+ * light up white, one after another, so the share reads as a count of real ads.
  */
-function AdLedger({ total, asking }: { total: number; asking: number }) {
+function AdLedger({ total, unlicensed }: { total: number; unlicensed: number }) {
   const { t } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
   const on = useInView(ref, { once: true, amount: 0.9 });
-  const share = total > 0 ? Math.round((asking / total) * 100) : 0;
+  const share = total > 0 ? Math.round((unlicensed / total) * 100) : 0;
 
   return (
     <div ref={ref} className="mt-10 grid items-center gap-x-6 gap-y-3 md:grid-cols-[1fr_auto]">
@@ -34,7 +34,7 @@ function AdLedger({ total, asking }: { total: number; asking: number }) {
               key={i}
               className={cn(
                 'h-3 rounded-[2px] transition-colors duration-500',
-                on && i < asking ? 'bg-on-band' : 'bg-band-line',
+                on && i < unlicensed ? 'bg-on-band' : 'bg-band-line',
               )}
               style={{ transitionDelay: on ? `${0.2 + i * 0.02}s` : '0s' }}
             />
@@ -49,7 +49,7 @@ function AdLedger({ total, asking }: { total: number; asking: number }) {
         </div>
       )}
       <p className="text-[0.9375rem] text-on-band-muted">
-        {t('landing.numbers.share', { share, asking, total })}
+        {t('landing.numbers.share', { share, count: unlicensed, total })}
       </p>
     </div>
   );
@@ -82,8 +82,13 @@ export default function LiveNumbers() {
             <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
               <Stat value={s?.ads_checked} label={t('landing.numbers.adsChecked')} tone="onBand" />
               <Stat
-                value={s?.ads_asking_money}
-                label={t('landing.numbers.adsAskingMoney')}
+                value={s?.ads_unlicensed}
+                label={t('landing.numbers.adsUnlicensed')}
+                tone="onBand"
+              />
+              <Stat
+                value={s?.ads_serious_risk}
+                label={t('landing.numbers.adsSeriousRisk')}
                 tone="onBand"
               />
               <Stat
@@ -91,13 +96,8 @@ export default function LiveNumbers() {
                 label={t('landing.numbers.agencies')}
                 tone="onBand"
               />
-              <Stat
-                value={s?.revoked_licenses}
-                label={t('landing.numbers.revoked')}
-                tone="onBand"
-              />
             </div>
-            {s && <AdLedger total={s.ads_checked} asking={s.ads_asking_money} />}
+            {s && <AdLedger total={s.ads_checked} unlicensed={s.ads_unlicensed} />}
           </>
         )}
 

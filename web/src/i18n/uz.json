@@ -146,10 +146,10 @@
     "numbers": {
       "title": "Har bir raqam — bazadagi yozuv, qoʻlda yozilmaydi",
       "adsChecked": "eʼlon tekshirildi",
-      "adsAskingMoney": "tasida pul oldindan soʻralgan",
+      "adsUnlicensed": "tasi reestrda yoʻq yoki nomi koʻrsatilmagan vositachidan",
+      "adsSeriousRisk": "tasida jiddiy xavf",
       "agencies": "agentlik litsenziyalar reestrida",
-      "revoked": "litsenziya qaytarib olingan",
-      "share": "Har bir katak — bitta eʼlon. Oqlari pulni oldindan soʻraganlar: {{share}}%.",
+      "share": "Har bir katak — bitta eʼlon. Oqlari — reestrda yoʻq yoki nomi koʻrsatilmagan vositachidan: {{share}}%.",
       "source": "Manba: Aldanma eʼlonlar bazasi va migration.gov.uz reestri"
     },
     "law": {
