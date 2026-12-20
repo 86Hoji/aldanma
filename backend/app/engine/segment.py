@@ -1,12 +1,18 @@
 """Segment = which rulebook applies. Keyword rules win over the LLM guess (they are checkable)."""
 
+import re
+
 from app.engine.extract import Extraction
 
 KEYWORDS = {
-    "korea_eps": ["eps", "topik", "e-9", "e9 viza", "koreya", "корея", "korea"],
     "wat_usa": ["work and travel", "work & travel", "j-1", "j1 viza", "summer work travel", "wat usa", "ворк энд тревел"],
     "wat_europe": ["student work europe", "yozgi ish (talabalar)", "talabalar uchun yozgi ish"],
 }
+
+
+# whole words only: "Resepshn" (reception) contains "eps"
+EPS = re.compile(r"\b(eps|eps-topik|topik)\b", re.I)
+KOREA = re.compile(r"koreya|корея|korea|кореи|корею|\be-?9\b", re.I)
 
 
 def detect(ex: Extraction) -> str:
@@ -17,8 +23,11 @@ def detect(ex: Extraction) -> str:
         if ex.country_code in (None, "US"):
             return "wat_usa"
         return "wat_europe"
-    if any(k in low for k in KEYWORDS["korea_eps"]) and ("eps" in low or "topik" in low or ex.visa_type == "e9"):
+    korea = bool(KOREA.search(low)) or ex.country_code == "KR"
+    if korea and (EPS.search(low) or ex.visa_type == "e9"):
         return "korea_eps"
+    if ex.segment == "korea_eps" and not korea:
+        return "labor_agency"  # the EPS rulebook only applies to Korea
     if ex.segment != "unknown":
         return ex.segment
     return "labor_agency" if ex.is_about_work_abroad else "unknown"

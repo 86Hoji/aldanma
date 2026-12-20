@@ -1,10 +1,17 @@
 """Backend client. Every call is made on behalf of a Telegram user (X-Internal-Token + telegram_user_id)."""
 
+from contextvars import ContextVar
 from typing import Any
+from urllib.parse import quote
 
 import httpx
 
 from aldanma_bot.config import get_settings
+
+
+# first name of the Telegram user the current update comes from (set by a middleware in handlers/__init__.py):
+# the backend keeps it so family messages can say who asks ("Akmal yordam so'radi"), not "a family member"
+current_first_name: ContextVar[str | None] = ContextVar("current_first_name", default=None)
 
 
 class ApiError(Exception):
@@ -29,6 +36,9 @@ class Api:
 
     async def _call(self, method: str, path: str, lang: str, **kw: Any) -> Any:
         params = {"lang": lang, **kw.pop("params", {})}
+        name = current_first_name.get()
+        if name:  # headers are latin-1: percent-encode Cyrillic and Uzbek letters
+            kw["headers"] = {**kw.get("headers", {}), "X-Telegram-First-Name": quote(name[:64])}
         try:
             r = await self.client.request(method, path, params=params, **kw)
         except httpx.HTTPError as e:

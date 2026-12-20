@@ -19,7 +19,7 @@ from app.models.common import Source
 ZRU_501 = "https://lex.uz/docs/-3992869"  # Uzbek text
 ZRU_501_RU = "https://lex.uz/docs/3992894"  # Russian text
 REGISTRY_URL = "https://gov.uz/oz/migration/activity_page/xususiy-bandlik-agentliklari_"
-J1_URL = "https://www.state.gov/eca/exchange-vistor-program/j1-sponsor-directory/"
+J1_URL = "https://j1visa.state.gov/participants/how-to-apply/sponsor-search/"
 
 SRC_LICENCE = Source(title="ZRU-501, 13-modda — lex.uz", url=ZRU_501)
 SRC_PAYMENT = Source(title="ZRU-501, 15-modda — lex.uz", url=ZRU_501)

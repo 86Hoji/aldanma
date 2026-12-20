@@ -119,3 +119,15 @@ def test_help_in_country_without_mission(client):
     h = {"X-Telegram-Init-Data": init_data(user_id=591)}
     body = client.post(f"{API}/help", headers=h, json={"country_code": "LT"}).json()
     assert body["country"]["embassy"] is None and any("Latviya" in s for s in body["steps"])
+
+
+def test_bot_passes_first_name_for_family_messages(client, telegram):
+    from urllib.parse import quote
+
+    bot = {"X-Internal-Token": "internal-test"}
+    r = client.post(f"{API}/family/invite", json={"telegram_user_id": 7001},
+                    headers={**bot, "X-Telegram-First-Name": quote("Акмаль")})
+    code = r.json()["deep_link"].rsplit("start=", 1)[1]
+    acc = client.post(f"{API}/internal/family/accept", headers=bot,
+                      json={"code": code, "telegram_user_id": 7002, "first_name": "Ona"}).json()
+    assert acc["owner_first_name"] == "Акмаль"

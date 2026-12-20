@@ -9,7 +9,7 @@ services:
     env_file: .env
     environment:
       DATABASE_URL: sqlite:////data/aldanma.db
-      WEB_ORIGIN: https://${DOMAIN}
+      WEB_ORIGIN: ${WEB_ORIGIN:-https://${DOMAIN}}
     volumes: [data:/data]
 
   bot:
