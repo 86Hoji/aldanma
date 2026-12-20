@@ -4,7 +4,7 @@ import re
 
 from bs4 import BeautifulSoup
 
-DIRECTORY_URL = "https://www.state.gov/eca/exchange-vistor-program/j1-sponsor-directory/"
+DIRECTORY_URL = "https://j1visa.state.gov/participants/how-to-apply/sponsor-search/"
 SWT_CATEGORY = "Summer Work/Travel"
 
 

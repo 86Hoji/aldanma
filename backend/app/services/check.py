@@ -107,6 +107,12 @@ T = {
         "uz": "Rasmiy majburiy to'lovlar: {total} (homiy yoki dastur to'lovi bundan tashqari)",
         "ru": "Официальные обязательные сборы: {total} (взнос спонсора или программы — отдельно)",
     },
+    "price_official_refundable": {
+        "uz": "AQSh davlat to'lovlari: ≈ {total}, shundan {refundable} qaytariladigan (Visa Integrity Fee). "
+              "Homiy yoki dastur to'lovi, sug'urta va chiptalar bundan tashqari",
+        "ru": "Госсборы США: ≈ {total}, из них {refundable} возвратные (Visa Integrity Fee). "
+              "Взнос спонсора или программы, страховка и билеты — отдельно",
+    },
     "eps_program": {"uz": "EPS — faqat Migratsiya agentligi orqali", "ru": "EPS — только через Агентство миграции"},
     "j1_program": {"uz": "J-1 homiylarining rasmiy ro'yxati", "ru": "Официальный список спонсоров J-1"},
 }
@@ -156,7 +162,13 @@ def _warning(db: Session, code: str | None, lang: Lang) -> tuple[str, Source] | 
 
 
 def _official_prices(db: Session, seg: str, lang: Lang) -> list[HonestPrice]:
+    """Required fees: what the price rule compares against."""
     return [p for p in db.query(HonestPrice).filter(HonestPrice.segment == seg).all() if p.required]
+
+
+def _shown_prices(db: Session, seg: str) -> list[HonestPrice]:
+    """What the reader sees: required fees plus refundable state fees (W&T: Visa Integrity Fee)."""
+    return [p for p in db.query(HonestPrice).filter(HonestPrice.segment == seg).all() if p.required or p.refundable]
 
 
 def _graph(db: Session, ex: Extraction, agency: Agency | None, lang: Lang):
@@ -207,7 +219,7 @@ def _facts(db: Session, ctx: rules.Context, seen: int, as_of: date, lang: Lang) 
         if rating:
             facts.append(Fact(key="rating", status="bad" if rating.category == "qoniqarsiz" else "ok",
                               source=Source(title=rating.source_title, url=rating.source_url), as_of=rating.updated_at,
-                              text=T["rating"][lang].format(cat=rating.category, score=rating.score, period=rating.period)))
+                              text=T["rating"][lang].format(cat=_rating(rating.category, lang), score=rating.score, period=rating.period)))
     if ctx.segment == "labor_agency" and ex.asks_money:
         facts.append(Fact(key="contract_registration", status="unknown", as_of=as_of,
                           source=rules.localize(rules.SRC_PAYMENT, lang), text=T["contract_registration"][lang]))
@@ -222,6 +234,14 @@ def _facts(db: Session, ctx: rules.Context, seen: int, as_of: date, lang: Lang) 
     return facts
 
 
+RATING_RU = {"namunali": "образцовый", "yaxshi": "хороший", "qoniqarli": "удовлетворительный",
+             "qoniqarsiz": "неудовлетворительный"}
+
+
+def _rating(cat: str | None, lang: Lang) -> str | None:
+    return RATING_RU.get(cat or "", cat) if lang == "ru" else cat
+
+
 def _honest_price(ctx: rules.Context, prices: list[HonestPrice], lang: Lang) -> HonestPriceOut | None:
     asked = _money(ctx.ex.amount, ctx.ex.currency)
     if ctx.segment == "labor_agency":
@@ -231,7 +251,10 @@ def _honest_price(ctx: rules.Context, prices: list[HonestPrice], lang: Lang) -> 
         items = [PriceItem(label=p.label_ru if lang == "ru" else p.label_uz,
                            amount=_money(p.amount, p.currency), refundable=p.refundable) for p in prices]
         total = sum(p.amount for p in prices if p.currency == "USD")
-        return HonestPriceOut(text=T["price_official"][lang].format(total=f"${total:g}"), items=items, asked=asked,
+        refundable = sum(p.amount for p in prices if p.currency == "USD" and p.refundable)
+        text = (T["price_official_refundable"][lang].format(total=f"${total:g}", refundable=f"${refundable:g}")
+                if refundable else T["price_official"][lang].format(total=f"${total:g}"))
+        return HonestPriceOut(text=text, items=items, asked=asked,
                               source=Source(title=prices[0].source_title, url=prices[0].source_url))
     return None
 
@@ -242,7 +265,7 @@ def _alternatives(db: Session, ctx: rules.Context, lang: Lang) -> list[Alternati
         rows = (db.query(Agency).filter(Agency.in_registry.is_(True), Agency.status == "active",
                                         Agency.rating_score.is_not(None)).order_by(Agency.rating_score.desc()).all())
         rows = [a for a in rows if not ctx.agency or a.id != ctx.agency.id][:3]
-        return [Alternative(type="agency", id=a.id, name=a.name, rating=a.rating,
+        return [Alternative(type="agency", id=a.id, name=a.name, rating=_rating(a.rating, lang),
                             phone=a.phones[0] if a.phones else None, url=None) for a in rows]
     if ctx.segment == "korea_eps":
         return [Alternative(type="program", id=None, name=T["eps_program"][lang], rating=None, phone=HOTLINE,
@@ -293,7 +316,7 @@ def build_result(db: Session, ex: Extraction, lang: Lang, check_id: str) -> Chec
         facts=_facts(db, ctx, seen, as_of, lang) if seg != "unknown" else [],
         law=Law(applies=True, article=T["law_article"][lang], text=T["law"][lang],
                 source=rules.localize(rules.SRC_PAYMENT, lang)) if seg == "labor_agency" else None,
-        honest_price=_honest_price(ctx, prices, lang),
+        honest_price=_honest_price(ctx, _shown_prices(db, seg), lang),
         flags=flags,
         country_warning=CountryWarningOut(text=ctx.warning[0], source=ctx.warning[1]) if ctx.warning and seg != "unknown" else None,
         alternatives=_alternatives(db, ctx, lang),
