@@ -726,5 +726,122 @@
   },
   "flagVariant": {
     "noAgencyNamed": "No agency name or licence in the ad"
+  },
+  "method": {
+    "lede": "How Aldanma reaches a verdict: what it reads in the ad, which sources it checks, which signs it raises and how they add up to a level. Everything here comes from the engine's own rules.",
+    "steps": {
+      "title": "Five steps",
+      "lede": "The language model only reads the ad. Everything after that is written rules and open data."
+    },
+    "flags": {
+      "title": "Signs we check",
+      "lede": "Every sign the contract defines. Weight is set by the rule, not by the model; the last column shows how often each fired in the real ads we checked.",
+      "cols": {
+        "sign": "Sign",
+        "weight": "Weight",
+        "trigger": "When it fires",
+        "source": "Source",
+        "seen": "In {{total}} ads"
+      },
+      "inactive": "Not checked yet",
+      "trigger": {
+        "payment_outside_deposit": "A job-placement ad asks for money, and either the agency needs a licence it does not have, or the money goes to a personal card, cash or crypto.",
+        "contract_not_registered": "A licensed agency asks for money (not to a personal card), and the ad says nothing about a contract.",
+        "not_in_registry": "Serious: the ad names an agency that is not in the licence registry (matched in Latin and Cyrillic, similarity 85% or more). Dangerous: a job-placement ad names no agency and no licence. State programmes and foreign employers hiring directly don't need this licence.",
+        "license_revoked": "The named agency's licence is revoked or suspended.",
+        "eps_paid_selection": "A Korea EPS ad asks for money (more than $50, or an amount not stated). EPS selection goes only through the state.",
+        "sponsor_not_listed": "Work and Travel: the J-1 sponsor named in the ad is not on the U.S. State Department list (serious), or no sponsor is named (dangerous).",
+        "linked_to_revoked": "In the link graph, the agency or the ad shares a phone or card with an agency whose licence was revoked or suspended.",
+        "price_above_official": "Korea EPS: the price asked is more than three times the official required fees.",
+        "payee_in_complaints": "A phone or card number in the ad also appears in other ads in our database.",
+        "tourist_visa": "The ad promises work on a tourist visa.",
+        "no_contract": "The ad says the contract is given after arrival, not before departure.",
+        "low_rating": "The agency's official Migration Agency rating is “unsatisfactory”.",
+        "young_company": "Defined in the contract, but the engine has no rule for it yet, so it never fires.",
+        "time_pressure": "Rushing: “places are running out” and the like.",
+        "free_ticket": "A “free ticket” promise.",
+        "personal_card": "Any job-abroad ad that asks for money to a personal card, in cash or in crypto.",
+        "trap_country": "The destination has a known trap scheme in our country warnings. Shown as a warning; it does not change the level."
+      },
+      "source": {
+        "payment_outside_deposit": "lex.uz · ZRU-501, art. 15",
+        "contract_not_registered": "lex.uz · ZRU-501, art. 15",
+        "not_in_registry": "gov.uz · licence registry",
+        "license_revoked": "gov.uz · registry and revocations",
+        "eps_paid_selection": "Migration Agency",
+        "sponsor_not_listed": "U.S. State Dept · J-1 sponsors",
+        "linked_to_revoked": "Link graph · revocations",
+        "price_above_official": "Honest prices (official fees)",
+        "payee_in_complaints": "Aldanma · ad database",
+        "tourist_visa": "The ad's own text",
+        "no_contract": "lex.uz · ZRU-501, art. 15",
+        "low_rating": "Migration Agency rating",
+        "young_company": "—",
+        "time_pressure": "The ad's own text",
+        "free_ticket": "The ad's own text",
+        "personal_card": "lex.uz · ZRU-501, art. 15",
+        "trap_country": "Country warnings"
+      }
+    },
+    "levels": {
+      "title": "How the level is set",
+      "lede": "Signs add up by fixed rules. The language model never picks the level.",
+      "red": "Any serious sign, or two or more dangerous ones.",
+      "high": "Exactly one dangerous sign, nothing serious.",
+      "medium": "Only medium signs.",
+      "green": "No signs that change the level.",
+      "unknown": "The ad is not about work abroad, so the rules don't apply."
+    },
+    "green": {
+      "title": "What green means",
+      "text": "Green means no serious signs of fraud were found in this ad against these sources — not “safe”. Before paying, still sign a contract registered in “Xorijda ish” and pay only into the bank deposit."
+    },
+    "sources": {
+      "title": "Data sources",
+      "lede": "There is no fixed update schedule: each source is refreshed by a parser or by hand when it changes. The date is the newest record in the data.",
+      "cols": {
+        "source": "Source",
+        "size": "Size",
+        "updated": "Newest record",
+        "how": "How it is kept"
+      },
+      "rows_one": "{{count}} record",
+      "rows_other": "{{count}} records",
+      "law": "Law ZRU-501 (art. 13, 15)",
+      "lawSize": "1 law",
+      "ads": "Ad database",
+      "warnings": "Country warnings",
+      "how": {
+        "default": "Updated when the source changes.",
+        "agencies": "Parsed from the gov.uz registry of private employment agencies.",
+        "revocations": "Revocation and suspension reports, each with its source.",
+        "ratings": "The Migration Agency's quarterly rating (migrant.uz).",
+        "j1_sponsors": "The U.S. State Department J-1 sponsor directory.",
+        "honest_prices": "Official fees per programme, entered with their source.",
+        "consulates": "Parsed from the Foreign Ministry's map on gov.uz.",
+        "law": "Text from lex.uz, as amended by ZRU-1095 (11.11.2025).",
+        "ads": "Public posts from {{channels}} Telegram channels; agency name and phones labelled for each ad.",
+        "warnings": "Known trap routes from news reports, each with its source."
+      }
+    },
+    "limits": {
+      "title": "Limitations",
+      "items": {
+        "llm": "The language model can misread an ad. It only extracts facts; the rules decide, and every sign shows its source.",
+        "fuzzy": "Agency names are matched by similarity. A name spelled very differently may be missed; a very similar name may match.",
+        "text": "We check what the ad says. Promises made in private messages or by phone are outside our reach.",
+        "abroad": "We check the agency in Uzbekistan, not the employer abroad."
+      }
+    }
+  },
+  "datasets": {
+    "titles": {
+      "agencies": "Licensed agencies",
+      "revocations": "Revoked and suspended licences",
+      "ratings": "Agency ratings",
+      "j1_sponsors": "Official J-1 sponsors (USA)",
+      "honest_prices": "Honest prices",
+      "consulates": "Embassies and consulates"
+    }
   }
 }

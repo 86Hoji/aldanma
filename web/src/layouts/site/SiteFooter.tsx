@@ -48,6 +48,9 @@ export function SiteFooter() {
                 <FooterLink to="/check">{t('nav.check')}</FooterLink>
               </li>
               <li>
+                <FooterLink to="/method">{t('nav.method')}</FooterLink>
+              </li>
+              <li>
                 <FooterLink to="/graph/demo">{t('footer.graph')}</FooterLink>
               </li>
               <li>

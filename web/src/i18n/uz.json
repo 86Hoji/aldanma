@@ -724,5 +724,121 @@
   },
   "flagVariant": {
     "noAgencyNamed": "Eʼlonda agentlik nomi va litsenziyasi yoʻq"
+  },
+  "method": {
+    "lede": "Aldanma xulosaga qanday keladi: eʼlondan nimani oʻqiydi, qaysi manbalarni tekshiradi, qanday belgilar qoʻyadi va ular xavf darajasiga qanday qoʻshiladi. Bu yerdagi hamma narsa tizimning oʻz qoidalaridan olingan.",
+    "steps": {
+      "title": "Besh qadam",
+      "lede": "Til modeli faqat eʼlonni oʻqiydi. Undan keyingi hamma narsa — yozma qoidalar va ochiq maʼlumotlar."
+    },
+    "flags": {
+      "title": "Tekshiradigan belgilarimiz",
+      "lede": "Shartnomada belgilangan barcha belgilar. Ogʻirlikni model emas, qoida belgilaydi; oxirgi ustunda har bir belgi tekshirilgan haqiqiy eʼlonlarda necha marta chiqqani koʻrsatilgan.",
+      "cols": {
+        "sign": "Belgi",
+        "weight": "Ogʻirlik",
+        "trigger": "Qachon chiqadi",
+        "source": "Manba",
+        "seen": "{{total}} ta eʼlonda"
+      },
+      "inactive": "Hali tekshirilmaydi",
+      "trigger": {
+        "payment_outside_deposit": "Ishga joylashtirish eʼloni pul soʻraydi va yo agentlikda kerakli litsenziya yoʻq, yo pul shaxsiy kartaga, naqd yoki kriptoda soʻraladi.",
+        "contract_not_registered": "Litsenziyali agentlik pul soʻraydi (shaxsiy kartaga emas), lekin eʼlonda shartnoma haqida hech narsa yoʻq.",
+        "not_in_registry": "Jiddiy: eʼlonda litsenziyalar reestrida yoʻq agentlik nomi bor (lotin va kirill yozuvida, 85% va undan yuqori oʻxshashlik). Xavfli: ishga joylashtirish eʼlonida agentlik nomi ham, litsenziya ham yoʻq. Davlat dasturlari va toʻgʻridan-toʻgʻri yollovchi xorijiy ish beruvchilarga bu litsenziya kerak emas.",
+        "license_revoked": "Koʻrsatilgan agentlikning litsenziyasi bekor qilingan yoki toʻxtatilgan.",
+        "eps_paid_selection": "Koreya EPS eʼloni pul soʻraydi (50 $ dan ortiq yoki summasi aytilmagan). EPS tanlovi faqat davlat orqali oʻtadi.",
+        "sponsor_not_listed": "Work and Travel: eʼlondagi J-1 homiysi AQSH Davlat departamenti roʻyxatida yoʻq (jiddiy) yoki homiy umuman koʻrsatilmagan (xavfli).",
+        "linked_to_revoked": "Bogʻlanishlar grafida agentlik yoki eʼlon litsenziyasi bekor qilingan yoki toʻxtatilgan agentlik bilan bir xil telefon yoki kartaga ega.",
+        "price_above_official": "Koreya EPS: soʻralgan narx rasmiy majburiy toʻlovlardan uch barobardan koʻp.",
+        "payee_in_complaints": "Eʼlondagi telefon yoki karta raqami bazamizdagi boshqa eʼlonlarda ham uchraydi.",
+        "tourist_visa": "Eʼlon turistik viza bilan ishlashni vaʼda qiladi.",
+        "no_contract": "Eʼlonda shartnoma ketishdan oldin emas, borgandan keyin berilishi aytiladi.",
+        "low_rating": "Agentlikning Migratsiya agentligi rasmiy reytingidagi bahosi — “qoniqarsiz”.",
+        "young_company": "Shartnomada bor, lekin tizimda hali qoidasi yoʻq, shuning uchun chiqmaydi.",
+        "time_pressure": "Shoshiltirish: “joylar tugayapti” va shunga oʻxshash.",
+        "free_ticket": "“Bilet bepul” vaʼdasi.",
+        "personal_card": "Chet elda ish haqidagi har qanday eʼlon pulni shaxsiy kartaga, naqd yoki kriptoda soʻrasa.",
+        "trap_country": "Yoʻnalish boʻyicha davlatlar ogohlantirishida maʼlum tuzoq sxemasi bor. Ogohlantirish sifatida koʻrsatiladi, xavf darajasini oʻzgartirmaydi."
+      },
+      "source": {
+        "payment_outside_deposit": "lex.uz · ZRU-501, 15-modda",
+        "contract_not_registered": "lex.uz · ZRU-501, 15-modda",
+        "not_in_registry": "gov.uz · litsenziyalar reestri",
+        "license_revoked": "gov.uz · reestr va bekor qilishlar",
+        "eps_paid_selection": "Migratsiya agentligi",
+        "sponsor_not_listed": "AQSH Davlat departamenti · J-1 homiylar",
+        "linked_to_revoked": "Bogʻlanishlar grafi · bekor qilishlar",
+        "price_above_official": "Halol narxlar (rasmiy toʻlovlar)",
+        "payee_in_complaints": "Aldanma · eʼlonlar bazasi",
+        "tourist_visa": "Eʼlonning oʻz matni",
+        "no_contract": "lex.uz · ZRU-501, 15-modda",
+        "low_rating": "Migratsiya agentligi reytingi",
+        "young_company": "—",
+        "time_pressure": "Eʼlonning oʻz matni",
+        "free_ticket": "Eʼlonning oʻz matni",
+        "personal_card": "lex.uz · ZRU-501, 15-modda",
+        "trap_country": "Davlatlar boʻyicha ogohlantirish"
+      }
+    },
+    "levels": {
+      "title": "Xavf darajasi qanday belgilanadi",
+      "lede": "Belgilar qatʼiy qoidalar boʻyicha qoʻshiladi. Darajani til modeli hech qachon tanlamaydi.",
+      "red": "Bitta jiddiy belgi yoki ikki va undan ortiq xavfli belgi.",
+      "high": "Aynan bitta xavfli belgi, jiddiysi yoʻq.",
+      "medium": "Faqat oʻrtacha belgilar.",
+      "green": "Darajani oʻzgartiradigan belgi yoʻq.",
+      "unknown": "Eʼlon chet elda ish haqida emas, shuning uchun qoidalar qoʻllanmaydi."
+    },
+    "green": {
+      "title": "Yashil nimani anglatadi",
+      "text": "Yashil — shu eʼlonda shu manbalar boʻyicha jiddiy firibgarlik belgilari topilmadi degani, “xavfsiz” degani emas. Toʻlashdan oldin baribir “Xorijda ish” tizimida roʻyxatdan oʻtgan shartnoma tuzing va pulni faqat bank depozitiga toʻlang."
+    },
+    "sources": {
+      "title": "Maʼlumot manbalari",
+      "lede": "Qatʼiy yangilash jadvali yoʻq: har bir manba oʻzgarganda parser yoki qoʻlda yangilanadi. Sana — maʼlumotlardagi eng yangi yozuv sanasi.",
+      "cols": {
+        "source": "Manba",
+        "size": "Hajmi",
+        "updated": "Eng yangi yozuv",
+        "how": "Qanday yuritiladi"
+      },
+      "rows": "{{count}} ta yozuv",
+      "law": "ZRU-501 qonuni (13, 15-moddalar)",
+      "lawSize": "1 ta qonun",
+      "ads": "Eʼlonlar bazasi",
+      "warnings": "Davlatlar boʻyicha ogohlantirish",
+      "how": {
+        "default": "Manba oʻzgarganda yangilanadi.",
+        "agencies": "gov.uz dagi xususiy bandlik agentliklari reestridan olinadi.",
+        "revocations": "Bekor qilish va toʻxtatish haqidagi xabarlar, har biri manbasi bilan.",
+        "ratings": "Migratsiya agentligining choraklik reytingi (migrant.uz).",
+        "j1_sponsors": "AQSH Davlat departamentining J-1 homiylar roʻyxati.",
+        "honest_prices": "Har bir dastur boʻyicha rasmiy toʻlovlar, manbasi bilan kiritiladi.",
+        "consulates": "gov.uz dagi Tashqi ishlar vazirligi xaritasidan olinadi.",
+        "law": "lex.uz dagi matn, ZRU-1095 tahririda (11.11.2025).",
+        "ads": "{{channels}} ta Telegram kanaldagi ochiq postlar; har bir eʼlon uchun agentlik nomi va telefonlar belgilangan.",
+        "warnings": "Yangiliklardagi maʼlum tuzoq yoʻnalishlari, har biri manbasi bilan."
+      }
+    },
+    "limits": {
+      "title": "Cheklovlar",
+      "items": {
+        "llm": "Til modeli eʼlonni notoʻgʻri oʻqishi mumkin. U faqat faktlarni ajratadi; qoidalar qaror qiladi va har bir belgi manbasini koʻrsatadi.",
+        "fuzzy": "Agentlik nomlari oʻxshashlik boʻyicha solishtiriladi. Juda boshqacha yozilgan nom topilmasligi, juda oʻxshash nom esa mos kelib qolishi mumkin.",
+        "text": "Biz eʼlonda yozilganini tekshiramiz. Shaxsiy xabar yoki telefonda berilgan vaʼdalar bizga koʻrinmaydi.",
+        "abroad": "Biz Oʻzbekistondagi agentlikni tekshiramiz, chet eldagi ish beruvchini emas."
+      }
+    }
+  },
+  "datasets": {
+    "titles": {
+      "agencies": "Litsenziyalangan agentliklar",
+      "revocations": "Qaytarib olingan va toʻxtatilgan litsenziyalar",
+      "ratings": "Agentliklar reytingi",
+      "j1_sponsors": "J-1 rasmiy homiylar (AQSH)",
+      "honest_prices": "Halol narxlar",
+      "consulates": "Elchixona va konsulliklar"
+    }
   }
 }
