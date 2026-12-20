@@ -226,10 +226,14 @@ export function datasetDownloadUrl(name: DatasetName, format: DatasetFormat): st
   return buildUrl(`/datasets/${encodeURIComponent(name)}`, { format, lang: getLang() });
 }
 
-/** GET /evidence (proposal): the collected ads run through the engine. Mocks: evidence.json. */
+/**
+ * The collected ads run through the engine (scripts/build_evidence.py). The backend has no
+ * GET /evidence yet (see the proposal in contracts/API_CONTRACT.md), so mock and real mode both
+ * read the bundled contracts/fixtures/evidence.json, loaded as its own chunk.
+ */
 export async function getEvidence(): Promise<Evidence> {
-  if (USE_MOCKS) return (await mocks()).getEvidence();
-  return request<Evidence>('GET', '/evidence');
+  const file = await import('@contracts/fixtures/evidence.json');
+  return file.default as unknown as Evidence;
 }
 
 export async function getMeta(): Promise<Meta> {

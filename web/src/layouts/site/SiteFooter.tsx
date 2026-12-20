@@ -1,7 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { useEvidence } from '@/api/hooks';
 import { DataAsOf } from '@/components/DataAsOf';
 import { Container } from '@/components/ui/Container';
 import { Wordmark } from '@/components/ui/Wordmark';
@@ -27,6 +28,10 @@ function FooterLink({ to, href, children }: { to?: string; href?: string; childr
 
 export function SiteFooter() {
   const { t } = useTranslation();
+  // On the landing every figure comes from evidence.json, so the footer shows that date too;
+  // other pages keep data_as_of from GET /meta.
+  const onLanding = useLocation().pathname === '/';
+  const evidenceDate = useEvidence().data?.data_as_of;
   return (
     <footer className="band relative border-t border-band-line">
       <Container className="grid gap-12 py-14 md:grid-cols-12 md:gap-8">
@@ -83,7 +88,7 @@ export function SiteFooter() {
             1282
           </a>
           <p className="mt-2 text-sm text-on-band-muted">{t('footer.hotlineNote')}</p>
-          <DataAsOf className="mt-6" onBand />
+          <DataAsOf className="mt-6" onBand value={onLanding ? evidenceDate : undefined} />
         </div>
       </Container>
 

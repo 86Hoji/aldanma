@@ -1,6 +1,7 @@
 import { useReducedMotion } from 'framer-motion';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useEvidence } from '@/api/hooks';
 import { DataAsOf } from '@/components/DataAsOf';
 import { Container } from '@/components/ui/Container';
 import { AnnotatedAd } from './AnnotatedAd';
@@ -10,6 +11,8 @@ import { LiveCheck } from './LiveCheck';
 /** The hero is the product: a headline, one line, a real check, and a real ad read line by line. */
 export function Hero() {
   const { t } = useTranslation();
+  // Same date as the numbers below: the landing's figures come from evidence.json.
+  const asOf = useEvidence().data?.data_as_of;
   const still = Boolean(useReducedMotion());
   const checkRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
@@ -43,7 +46,7 @@ export function Hero() {
                 </li>
               ))}
             </ul>
-            <DataAsOf className="mt-2.5" />
+            <DataAsOf className="mt-2.5" value={asOf} />
           </div>
         </div>
 
