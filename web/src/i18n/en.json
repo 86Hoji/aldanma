@@ -141,10 +141,10 @@
     "numbers": {
       "title": "Every number is a database record, not text on a website",
       "adsChecked": "ads checked",
-      "adsAskingMoney": "of them asked for money upfront",
+      "adsUnlicensed": "from a middleman not in the registry or with no name",
+      "adsSeriousRisk": "with serious risk",
       "agencies": "agencies in the licence registry",
-      "revoked": "licences revoked",
-      "share": "Each cell is one ad. White ones asked for money upfront: {{share}}%.",
+      "share": "Each cell is one ad. White ones are from a middleman not in the registry or with no name: {{share}}%.",
       "source": "Source: Aldanma ad database and the migration.gov.uz registry"
     },
     "law": {
