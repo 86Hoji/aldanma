@@ -142,9 +142,12 @@ def seed(engine: Engine | None = None, today: date | None = None, clean_dir: Pat
         for r in _rows("consulates.csv"):
             s.add(Consulate(**{**r, "mission_id": int(r["mission_id"]), "updated_at": _d(r["updated_at"])}))
         if (CLEAN / "ads.json").exists():  # complaint ads (Suraye's set): reloaded on every seed
-            s.query(Ad).filter(Ad.is_complaint.is_(True)).delete()
-            for r in _json("ads.json"):
-                s.add(Ad(**{**r, "is_complaint": True, "updated_at": _d(r["updated_at"])}))
+            ad_rows = _json("ads.json")
+            s.query(Ad).filter(Ad.is_complaint.is_(True) | Ad.id.in_([r["id"] for r in ad_rows])).delete(
+                synchronize_session=False
+            )
+            for r in ad_rows:
+                s.add(Ad(**{**r, "is_complaint": r.get("is_complaint", True), "updated_at": _d(r["updated_at"])}))
         for r in _json("country_warnings.json"):
             s.add(CountryWarning(**{**r, "updated_at": _d(r["updated_at"])}))
         s.commit()
