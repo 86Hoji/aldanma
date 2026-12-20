@@ -18,6 +18,7 @@ import type {
   Dataset,
   DatasetFormat,
   DatasetName,
+  Evidence,
   FamilyInvite,
   FamilyMe,
   FamilyShareRequest,
@@ -223,6 +224,12 @@ export async function getDatasets(): Promise<Dataset[]> {
  */
 export function datasetDownloadUrl(name: DatasetName, format: DatasetFormat): string {
   return buildUrl(`/datasets/${encodeURIComponent(name)}`, { format, lang: getLang() });
+}
+
+/** GET /evidence (proposal): the collected ads run through the engine. Mocks: evidence.json. */
+export async function getEvidence(): Promise<Evidence> {
+  if (USE_MOCKS) return (await mocks()).getEvidence();
+  return request<Evidence>('GET', '/evidence');
 }
 
 export async function getMeta(): Promise<Meta> {

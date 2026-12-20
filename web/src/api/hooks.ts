@@ -12,6 +12,7 @@ import {
   getCountry,
   getDatasets,
   getDemoGraph,
+  getEvidence,
   getGraph,
   getMeta,
   getStats,
@@ -34,6 +35,7 @@ export const queryKeys = {
   stats: (lang: Lang) => ['stats', lang] as const,
   datasets: (lang: Lang) => ['datasets', lang] as const,
   meta: (lang: Lang) => ['meta', lang] as const,
+  evidence: () => ['evidence'] as const,
 };
 
 /** POST /check. The result is also seeded into the useCheckById cache. */
@@ -106,4 +108,12 @@ export function useDatasets() {
 export function useMeta() {
   const lang = useLang();
   return useQuery({ queryKey: queryKeys.meta(lang), queryFn: getMeta, staleTime: 10 * 60_000 });
+}
+
+/**
+ * GET /evidence (proposal) — what the engine said about the collected ads. Built offline by
+ * scripts/build_evidence.py, so it is language-free and cached for the session.
+ */
+export function useEvidence() {
+  return useQuery({ queryKey: queryKeys.evidence(), queryFn: getEvidence, staleTime: Infinity });
 }

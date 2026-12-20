@@ -1,0 +1,960 @@
+{
+  "generated_at": "2026-12-20",
+  "data_as_of": "2026-12-19",
+  "extraction": {
+    "path": "llm",
+    "model": "anthropic/claude-haiku-5.5",
+    "llm_ads": 130,
+    "regex_ads": 0
+  },
+  "source": {
+    "ads": "backend/data/clean/ads.json",
+    "registry": "backend/data/clean/agencies.csv",
+    "revocations": "backend/data/clean/revocations.csv",
+    "pipeline": "app.services.check.build_result",
+    "script": "scripts/build_evidence.py"
+  },
+  "totals": {
+    "ads_checked": 130,
+    "channels": 5,
+    "date_from": "2026-06-01",
+    "date_to": "2026-12-19",
+    "agencies_named": 5,
+    "agencies_in_registry": 2,
+    "agencies_state": 1,
+    "agencies_not_found": 2,
+    "ads_without_agency": 5,
+    "ads_naming_registry_agency": 63,
+    "ads_naming_unlisted_agency": 36,
+    "ads_naming_state": 26,
+    "ads_unlicensed": 41,
+    "ads_with_phone": 103,
+    "ads_with_card": 0
+  },
+  "verdicts": {
+    "red": 33,
+    "high": 20,
+    "medium": 53,
+    "green": 15,
+    "unknown": 9
+  },
+  "flags": [
+    {
+      "code": "low_rating",
+      "weight": "medium",
+      "count": 59
+    },
+    {
+      "code": "payee_in_complaints",
+      "weight": "high",
+      "count": 33
+    },
+    {
+      "code": "not_in_registry",
+      "weight": "high",
+      "count": 30
+    },
+    {
+      "code": "time_pressure",
+      "weight": "medium",
+      "count": 30
+    },
+    {
+      "code": "not_in_registry",
+      "weight": "red",
+      "count": 23
+    },
+    {
+      "code": "contract_not_registered",
+      "weight": "medium",
+      "count": 4
+    },
+    {
+      "code": "free_ticket",
+      "weight": "medium",
+      "count": 3
+    },
+    {
+      "code": "payment_outside_deposit",
+      "weight": "red",
+      "count": 2
+    },
+    {
+      "code": "eps_paid_selection",
+      "weight": "red",
+      "count": 1
+    }
+  ],
+  "channels": [
+    {
+      "channel": "@interworkuz",
+      "masked": false,
+      "kind": "licensed",
+      "ads": 37,
+      "red": 0,
+      "high": 12,
+      "medium": 23,
+      "green": 0,
+      "unknown": 2,
+      "red_high_share": 0.3243
+    },
+    {
+      "channel": "@imir••••",
+      "masked": true,
+      "kind": "unlicensed",
+      "ads": 27,
+      "red": 24,
+      "high": 1,
+      "medium": 0,
+      "green": 0,
+      "unknown": 2,
+      "red_high_share": 0.9259
+    },
+    {
+      "channel": "@migratsiyaagentligi",
+      "masked": false,
+      "kind": "state",
+      "ads": 26,
+      "red": 0,
+      "high": 2,
+      "medium": 5,
+      "green": 15,
+      "unknown": 4,
+      "red_high_share": 0.0769
+    },
+    {
+      "channel": "@turonworld",
+      "masked": false,
+      "kind": "licensed",
+      "ads": 26,
+      "red": 0,
+      "high": 1,
+      "medium": 24,
+      "green": 0,
+      "unknown": 1,
+      "red_high_share": 0.0385
+    },
+    {
+      "channel": "@MIGRATSIYA_UZBEKISTAN",
+      "masked": false,
+      "kind": "unlicensed",
+      "ads": 14,
+      "red": 9,
+      "high": 4,
+      "medium": 1,
+      "green": 0,
+      "unknown": 0,
+      "red_high_share": 0.9286
+    }
+  ],
+  "shared": [
+    {
+      "kind": "phone",
+      "masked": "+998 •• ••• •• 07",
+      "ads": 33,
+      "channels": [
+        "@interworkuz"
+      ],
+      "agency": {
+        "name": "Interwork XBA",
+        "status": "registry",
+        "masked": false
+      },
+      "agencies": 1,
+      "levels": {
+        "medium": 22,
+        "high": 10,
+        "unknown": 1
+      }
+    },
+    {
+      "kind": "phone",
+      "masked": "+998 •• ••• •• 07",
+      "ads": 24,
+      "channels": [
+        "@interworkuz"
+      ],
+      "agency": {
+        "name": "Interwork XBA",
+        "status": "registry",
+        "masked": false
+      },
+      "agencies": 1,
+      "levels": {
+        "medium": 17,
+        "high": 7
+      }
+    },
+    {
+      "kind": "phone",
+      "masked": "+998 •• ••• •• 47",
+      "ads": 24,
+      "channels": [
+        "@imir••••"
+      ],
+      "agency": {
+        "name": "Imir••••",
+        "status": "not_found",
+        "masked": true
+      },
+      "agencies": 1,
+      "levels": {
+        "red": 24
+      }
+    },
+    {
+      "kind": "phone",
+      "masked": "+998 •• ••• •• 30",
+      "ads": 22,
+      "channels": [
+        "@turonworld"
+      ],
+      "agency": {
+        "name": "Turon World Cooperation XBA",
+        "status": "registry",
+        "masked": false
+      },
+      "agencies": 1,
+      "levels": {
+        "medium": 20,
+        "unknown": 1,
+        "high": 1
+      }
+    },
+    {
+      "kind": "phone",
+      "masked": "+998 •• ••• •• 66",
+      "ads": 20,
+      "channels": [
+        "@interworkuz"
+      ],
+      "agency": {
+        "name": "Interwork XBA",
+        "status": "registry",
+        "masked": false
+      },
+      "agencies": 1,
+      "levels": {
+        "medium": 13,
+        "high": 7
+      }
+    },
+    {
+      "kind": "phone",
+      "masked": "+998 •• ••• •• 47",
+      "ads": 11,
+      "channels": [
+        "@imir••••"
+      ],
+      "agency": {
+        "name": "Imir••••",
+        "status": "not_found",
+        "masked": true
+      },
+      "agencies": 1,
+      "levels": {
+        "red": 11
+      }
+    },
+    {
+      "kind": "phone",
+      "masked": "+998 •• ••• •• 47",
+      "ads": 11,
+      "channels": [
+        "@imir••••"
+      ],
+      "agency": {
+        "name": "Imir••••",
+        "status": "not_found",
+        "masked": true
+      },
+      "agencies": 1,
+      "levels": {
+        "red": 11
+      }
+    },
+    {
+      "kind": "phone",
+      "masked": "+998 •• ••• •• 11",
+      "ads": 6,
+      "channels": [
+        "@MIGRATSIYA_UZBEKISTAN"
+      ],
+      "agency": {
+        "name": "EURO_G•••••",
+        "status": "not_found",
+        "masked": true
+      },
+      "agencies": 1,
+      "levels": {
+        "red": 6
+      }
+    },
+    {
+      "kind": "phone",
+      "masked": "+998 •• ••• •• 30",
+      "ads": 4,
+      "channels": [
+        "@turonworld"
+      ],
+      "agency": {
+        "name": "Turon World Cooperation XBA",
+        "status": "registry",
+        "masked": false
+      },
+      "agencies": 1,
+      "levels": {
+        "medium": 4
+      }
+    },
+    {
+      "kind": "phone",
+      "masked": "+998 •• ••• •• 67",
+      "ads": 4,
+      "channels": [
+        "@migratsiyaagentligi"
+      ],
+      "agency": {
+        "name": "Migratsiya agentligi",
+        "status": "state",
+        "masked": false
+      },
+      "agencies": 1,
+      "levels": {
+        "green": 2,
+        "high": 1,
+        "medium": 1
+      }
+    },
+    {
+      "kind": "phone",
+      "masked": "+998 •• ••• •• 35",
+      "ads": 3,
+      "channels": [
+        "@MIGRATSIYA_UZBEKISTAN"
+      ],
+      "agency": {
+        "name": "EURO_G•••••",
+        "status": "not_found",
+        "masked": true
+      },
+      "agencies": 1,
+      "levels": {
+        "red": 3
+      }
+    },
+    {
+      "kind": "phone",
+      "masked": "+998 •• ••• •• 69",
+      "ads": 3,
+      "channels": [
+        "@migratsiyaagentligi"
+      ],
+      "agency": {
+        "name": "Migratsiya agentligi",
+        "status": "state",
+        "masked": false
+      },
+      "agencies": 1,
+      "levels": {
+        "green": 2,
+        "medium": 1
+      }
+    },
+    {
+      "kind": "phone",
+      "masked": "+998 •• ••• •• 45",
+      "ads": 2,
+      "channels": [
+        "@migratsiyaagentligi"
+      ],
+      "agency": {
+        "name": "Migratsiya agentligi",
+        "status": "state",
+        "masked": false
+      },
+      "agencies": 1,
+      "levels": {
+        "medium": 1,
+        "green": 1
+      }
+    },
+    {
+      "kind": "phone",
+      "masked": "+998 •• ••• •• 86",
+      "ads": 2,
+      "channels": [
+        "@MIGRATSIYA_UZBEKISTAN"
+      ],
+      "agency": {
+        "name": "EURO_G•••••",
+        "status": "not_found",
+        "masked": true
+      },
+      "agencies": 1,
+      "levels": {
+        "red": 2
+      }
+    }
+  ],
+  "samples": [
+    {
+      "id": "ad_imirjobs_2250",
+      "excerpt": "🇸🇦🚘 PDR USTALARI UCHUN ISH IMKONIYATI – SAUDIYA ARABISTONI Avtomobil kuzovidagi ezilishlarni bo‘yashsiz tuzatish (PDR) bo‘yicha tajribali mutaxassislar talab etiladi.━━━━━━━━━━━━━━━📍 Joylashuv…",
+      "channel": "@imir••••",
+      "date": "2026-07-03",
+      "verdict": "red",
+      "flags": [
+        {
+          "code": "not_in_registry",
+          "weight": "red"
+        },
+        {
+          "code": "payee_in_complaints",
+          "weight": "high"
+        },
+        {
+          "code": "free_ticket",
+          "weight": "medium"
+        }
+      ],
+      "agency": {
+        "name": "Imir••••",
+        "status": "not_found",
+        "masked": true
+      },
+      "source_url": null
+    },
+    {
+      "id": "ad_migratsiya_uzbekistan_8621",
+      "excerpt": "Polshada siz kutgan vakansiyalar 18-55 yoshgacha qabul qiladigan vakansiya ✅Sizda polshaga borish xoxishi bormi unda shoshiling joylar soni cheklangan Murojat uchun…",
+      "channel": "@MIGRATSIYA_UZBEKISTAN",
+      "date": "2026-11-30",
+      "verdict": "red",
+      "flags": [
+        {
+          "code": "not_in_registry",
+          "weight": "high"
+        },
+        {
+          "code": "payee_in_complaints",
+          "weight": "high"
+        },
+        {
+          "code": "time_pressure",
+          "weight": "medium"
+        }
+      ],
+      "agency": {
+        "name": "EURO_G•••••",
+        "status": "not_found",
+        "masked": true
+      },
+      "source_url": null
+    },
+    {
+      "id": "ad_interworkuz_367",
+      "excerpt": "🇩🇪 Germaniyada qassoblar va go‘sht mahsulotlarini qadoqlash bo‘yicha ish!📌 Ish jarayoni: go‘shtni bo‘laklash, qayta ishlash va tayyor mahsulotlarni qadoqlash.💶 Oylik maosh — 1700 € dan boshlab ❌…",
+      "channel": "@interworkuz",
+      "date": "2026-12-19",
+      "verdict": "high",
+      "flags": [
+        {
+          "code": "not_in_registry",
+          "weight": "high"
+        },
+        {
+          "code": "low_rating",
+          "weight": "medium"
+        },
+        {
+          "code": "time_pressure",
+          "weight": "medium"
+        }
+      ],
+      "agency": {
+        "name": "Interwork XBA",
+        "status": "registry",
+        "masked": false
+      },
+      "source_url": "https://t.me/interworkuz/367"
+    },
+    {
+      "id": "ad_turonworld_8282",
+      "excerpt": "🇱🇻 Latviyada rasmiy ish — baliqni qayta ishlash sexida yordamchi ishchiBaliq mahsulotlarini tayyorlash va saralash, xomashyo hamda materiallarni ishlab chiqarish liniyasiga yetkazishda yordam…",
+      "channel": "@turonworld",
+      "date": "2026-12-19",
+      "verdict": "high",
+      "flags": [
+        {
+          "code": "not_in_registry",
+          "weight": "high"
+        },
+        {
+          "code": "contract_not_registered",
+          "weight": "medium"
+        },
+        {
+          "code": "low_rating",
+          "weight": "medium"
+        }
+      ],
+      "agency": {
+        "name": "Turon World Cooperation XBA",
+        "status": "registry",
+        "masked": false
+      },
+      "source_url": "https://t.me/turonworld/8282"
+    },
+    {
+      "id": "ad_interworkuz_337",
+      "excerpt": "🇮🇱 Isroilda ishlash istagida bo‘lgan fuqarolar diqqatiga!25, 26, 27 - Sentabr kunlari Toshkent shahrida Isroil ish beruvchilari ishtirokida qurilish sohasi mutaxassislari uchun amaliy imtihon va…",
+      "channel": "@interworkuz",
+      "date": "2026-09-18",
+      "verdict": "medium",
+      "flags": [
+        {
+          "code": "low_rating",
+          "weight": "medium"
+        },
+        {
+          "code": "time_pressure",
+          "weight": "medium"
+        }
+      ],
+      "agency": {
+        "name": "Interwork XBA",
+        "status": "registry",
+        "masked": false
+      },
+      "source_url": "https://t.me/interworkuz/337"
+    },
+    {
+      "id": "ad_turonworld_8237",
+      "excerpt": "#Germaniya #Andijon_Ofis🇩🇪 GERMANIYADAN XUSHXABAR!🔥 Fura haydovchilari uchun vizalar chiqishni boshladi!✅ Vizalarning asosiy qismi yanvar oyida chiqishi kutilmoqda.🚛 Germaniyada fura haydovchisi…",
+      "channel": "@turonworld",
+      "date": "2026-12-15",
+      "verdict": "medium",
+      "flags": [
+        {
+          "code": "low_rating",
+          "weight": "medium"
+        },
+        {
+          "code": "time_pressure",
+          "weight": "medium"
+        }
+      ],
+      "agency": {
+        "name": "Turon World Cooperation XBA",
+        "status": "registry",
+        "masked": false
+      },
+      "source_url": "https://t.me/turonworld/8237"
+    },
+    {
+      "id": "ad_migratsiyaagentligi_16363",
+      "excerpt": "🚆 GERMANIYADA AUSBILDUNG: KASB O‘RGANING VA O‘QISH DAVOMIDA DAROMAD OLING! 🇩🇪 🇺🇿 Migratsiya agentligi Germaniyaning Deutsche Bahn kompaniyasi bilan hamkorlikda yoshlarni temir yo‘llari montajchisi…",
+      "channel": "@migratsiyaagentligi",
+      "date": "2026-12-19",
+      "verdict": "green",
+      "flags": [],
+      "agency": {
+        "name": "Migratsiya agentligi",
+        "status": "state",
+        "masked": false
+      },
+      "source_url": "https://t.me/migratsiyaagentligi/16363"
+    },
+    {
+      "id": "ad_imirjobs_2308",
+      "excerpt": "«Germaniyaga viza olish imkonsiz» deganlarga javobimiz! 🇩🇪💪Ko‘pchilik rad javobidan qo‘rqib harakatni ham boshlamaydi. Biz esa tizimli ishlab, navbatdagi vizani muammosiz qo‘lga kiritdik.Viza…",
+      "channel": "@imir••••",
+      "date": "2026-11-11",
+      "verdict": "unknown",
+      "flags": [],
+      "agency": {
+        "name": "Imir••••",
+        "status": "not_found",
+        "masked": true
+      },
+      "source_url": null
+    }
+  ],
+  "hero": {
+    "id": "ad_migratsiya_uzbekistan_8667",
+    "text": "🇧🇬 BOLGARIYADA ISH BOR! 🇧🇬EVRO_G••••• | Mehmonxonalarda mavsumiy ish☑ Kerakli lavozimlar:🍳 Povar yordamchisi🛎 Resepshn🌿 Bog’bon🍽 Ofitsiant🧹 Xona yig’ishtiruvchi💰 Oylik maosh: 800–1200 $📅 Muddat: 3 oy🛏 Yotoq joy beriladi🍲 Ovqat beriladi🚫 Firmaga oldindan to’lov yo’q👥 Yosh chegarasi: 18–55 yosh📋 Sizdan faqat boshida pasport va shartnoma uchun tolov☎️ Murojat uchun  @yevropaga••••••••@euro_gl•••••••+998 •• ••• •• 11",
+    "channel": "@MIGRATSIYA_UZBEKISTAN",
+    "date": "2026-12-12",
+    "agency": {
+      "name": "EURO_G•••••",
+      "status": "not_found",
+      "masked": true
+    },
+    "verdict": "red",
+    "flags": [
+      {
+        "code": "not_in_registry",
+        "weight": "red"
+      },
+      {
+        "code": "eps_paid_selection",
+        "weight": "red"
+      },
+      {
+        "code": "payee_in_complaints",
+        "weight": "high"
+      }
+    ],
+    "notes": [
+      {
+        "key": "agency",
+        "start": 26,
+        "end": 37,
+        "status": "not_found"
+      },
+      {
+        "key": "no_prepayment_claim",
+        "start": 237,
+        "end": 265
+      },
+      {
+        "key": "payment_upfront",
+        "start": 302,
+        "end": 348
+      },
+      {
+        "key": "phone",
+        "start": 399,
+        "end": 416,
+        "other_ads": 5
+      }
+    ],
+    "source_url": null
+  },
+  "model": {
+    "coverage": [
+      {
+        "field": "agency_name",
+        "ads": 93,
+        "share": 0.7154
+      },
+      {
+        "field": "phone",
+        "ads": 103,
+        "share": 0.7923
+      },
+      {
+        "field": "card",
+        "ads": 0,
+        "share": 0.0
+      },
+      {
+        "field": "country",
+        "ads": 118,
+        "share": 0.9077
+      },
+      {
+        "field": "price",
+        "ads": 4,
+        "share": 0.0308
+      }
+    ],
+    "regex_coverage": [
+      {
+        "field": "agency_name",
+        "ads": 0,
+        "share": 0.0
+      },
+      {
+        "field": "phone",
+        "ads": 103,
+        "share": 0.7923
+      },
+      {
+        "field": "card",
+        "ads": 0,
+        "share": 0.0
+      },
+      {
+        "field": "country",
+        "ads": 91,
+        "share": 0.7
+      },
+      {
+        "field": "price",
+        "ads": 55,
+        "share": 0.4231
+      }
+    ],
+    "agency_recall": {
+      "labelled": 125,
+      "matched": 73,
+      "share": 0.584
+    },
+    "phone_recall": {
+      "labelled": 103,
+      "matched": 103,
+      "share": 1.0
+    },
+    "agreement": {
+      "ads": 130,
+      "same_level": 50,
+      "share": 0.3846,
+      "regex_levels": {
+        "red": 29,
+        "high": 52,
+        "medium": 0,
+        "green": 22,
+        "unknown": 27
+      },
+      "pairs": [
+        {
+          "llm": "medium",
+          "regex": "high",
+          "ads": 30
+        },
+        {
+          "llm": "red",
+          "regex": "red",
+          "ads": 23
+        },
+        {
+          "llm": "high",
+          "regex": "high",
+          "ads": 15
+        },
+        {
+          "llm": "medium",
+          "regex": "unknown",
+          "ads": 15
+        },
+        {
+          "llm": "green",
+          "regex": "green",
+          "ads": 12
+        },
+        {
+          "llm": "red",
+          "regex": "unknown",
+          "ads": 10
+        },
+        {
+          "llm": "medium",
+          "regex": "green",
+          "ads": 6
+        },
+        {
+          "llm": "unknown",
+          "regex": "high",
+          "ads": 4
+        },
+        {
+          "llm": "unknown",
+          "regex": "green",
+          "ads": 4
+        },
+        {
+          "llm": "high",
+          "regex": "red",
+          "ads": 3
+        },
+        {
+          "llm": "green",
+          "regex": "high",
+          "ads": 3
+        },
+        {
+          "llm": "high",
+          "regex": "unknown",
+          "ads": 2
+        },
+        {
+          "llm": "medium",
+          "regex": "red",
+          "ads": 2
+        },
+        {
+          "llm": "unknown",
+          "regex": "red",
+          "ads": 1
+        }
+      ]
+    },
+    "fp_fixes": {
+      "commit": "65134d7",
+      "fixes": [
+        "state_program",
+        "foreign_employer",
+        "self_match"
+      ]
+    },
+    "limitations": [
+      {
+        "key": "price_missing",
+        "ads": 126,
+        "of": 130
+      },
+      {
+        "key": "no_cards",
+        "ads": 0,
+        "of": 130
+      },
+      {
+        "key": "unknown_verdict",
+        "ads": 9,
+        "of": 130
+      },
+      {
+        "key": "few_channels",
+        "channels": 5
+      }
+    ]
+  },
+  "rules": [
+    {
+      "code": "not_in_registry",
+      "weights": [
+        "red",
+        "high"
+      ],
+      "source": {
+        "title": "Reestr — gov.uz/migration",
+        "url": "https://gov.uz/oz/migration/activity_page/xususiy-bandlik-agentliklari_"
+      }
+    },
+    {
+      "code": "license_revoked",
+      "weights": [
+        "red"
+      ],
+      "source": {
+        "title": "Reestr — gov.uz/migration",
+        "url": "https://gov.uz/oz/migration/activity_page/xususiy-bandlik-agentliklari_"
+      }
+    },
+    {
+      "code": "payment_outside_deposit",
+      "weights": [
+        "red"
+      ],
+      "source": {
+        "title": "ZRU-501, 15-modda — lex.uz",
+        "url": "https://lex.uz/docs/-3992869"
+      }
+    },
+    {
+      "code": "personal_card",
+      "weights": [
+        "red"
+      ],
+      "source": {
+        "title": "ZRU-501, 15-modda — lex.uz",
+        "url": "https://lex.uz/docs/-3992869"
+      }
+    },
+    {
+      "code": "contract_not_registered",
+      "weights": [
+        "medium"
+      ],
+      "source": {
+        "title": "ZRU-501, 15-modda — lex.uz",
+        "url": "https://lex.uz/docs/-3992869"
+      }
+    },
+    {
+      "code": "eps_paid_selection",
+      "weights": [
+        "red"
+      ],
+      "source": {
+        "title": "Migratsiya agentligi",
+        "url": "https://gov.uz/oz/migration"
+      }
+    },
+    {
+      "code": "sponsor_not_listed",
+      "weights": [
+        "red",
+        "high"
+      ],
+      "source": {
+        "title": "J-1 Sponsor Directory — U.S. Department of State",
+        "url": "https://www.state.gov/eca/exchange-vistor-program/j1-sponsor-directory/"
+      }
+    },
+    {
+      "code": "linked_to_revoked",
+      "weights": [
+        "high"
+      ],
+      "source": null
+    },
+    {
+      "code": "price_above_official",
+      "weights": [
+        "high"
+      ],
+      "source": null
+    },
+    {
+      "code": "payee_in_complaints",
+      "weights": [
+        "high"
+      ],
+      "source": null
+    },
+    {
+      "code": "tourist_visa",
+      "weights": [
+        "high"
+      ],
+      "source": null
+    },
+    {
+      "code": "no_contract",
+      "weights": [
+        "high"
+      ],
+      "source": {
+        "title": "ZRU-501, 15-modda — lex.uz",
+        "url": "https://lex.uz/docs/-3992869"
+      }
+    },
+    {
+      "code": "low_rating",
+      "weights": [
+        "medium"
+      ],
+      "source": {
+        "title": "Migratsiya agentligi — XBA reytingi 2026-yil III chorak (migrant.uz)",
+        "url": "https://migrant.uz/uz/ozbekistondagi-xususiy-bandlik-agentliklarining-iii-corak-reytingi-e-lon-qilindi/"
+      }
+    },
+    {
+      "code": "time_pressure",
+      "weights": [
+        "medium"
+      ],
+      "source": null
+    },
+    {
+      "code": "free_ticket",
+      "weights": [
+        "medium"
+      ],
+      "source": null
+    },
+    {
+      "code": "trap_country",
+      "weights": [
+        "warning"
+      ],
+      "source": {
+        "title": "kun.uz",
+        "url": "https://kun.uz/news/2025/04/13/myanmada-odam-savdosi-qurboni-bolgan-ikki-ozbekistonlik-vatanga-qaytarildi"
+      }
+    }
+  ]
+}

@@ -74,25 +74,29 @@ export type FactKey = OpenString<
  * contract registered in "Xorijda ish", paid into a bank deposit. The red signal is payment outside
  * that path (`payment_outside_deposit`, `contract_not_registered`), not the fee itself.
  */
-export type FlagCode = OpenString<
-  | 'payment_outside_deposit'
-  | 'contract_not_registered'
-  | 'not_in_registry'
-  | 'license_revoked'
-  | 'eps_paid_selection'
-  | 'sponsor_not_listed'
-  | 'linked_to_revoked'
-  | 'price_above_official'
-  | 'payee_in_complaints'
-  | 'tourist_visa'
-  | 'no_contract'
-  | 'low_rating'
-  | 'young_company'
-  | 'time_pressure'
-  | 'free_ticket'
-  | 'personal_card'
-  | 'trap_country'
->;
+export const FLAG_CODES = [
+  'payment_outside_deposit',
+  'contract_not_registered',
+  'not_in_registry',
+  'license_revoked',
+  'eps_paid_selection',
+  'sponsor_not_listed',
+  'linked_to_revoked',
+  'price_above_official',
+  'payee_in_complaints',
+  'tourist_visa',
+  'no_contract',
+  'low_rating',
+  'young_company',
+  'time_pressure',
+  'free_ticket',
+  'personal_card',
+  'trap_country',
+] as const;
+
+/** The contract's `flag.code` list, in the contract's order (/method renders it from here). */
+export type KnownFlagCode = (typeof FLAG_CODES)[number];
+export type FlagCode = OpenString<KnownFlagCode>;
 
 export type DatasetName =
   'agencies' | 'revocations' | 'ratings' | 'consulates' | 'honest_prices' | 'j1_sponsors';
@@ -444,4 +448,174 @@ export interface Meta {
   data_as_of: IsoDate;
   llm: ServiceStatus;
   ocr: ServiceStatus;
+}
+
+// ---------- Evidence (proposal, see API_CONTRACT.md "GET /evidence") ----------
+
+/** How an agency named in an ad stands: in the licence registry, the state Migration Agency, or neither. */
+export type EvidenceAgencyStatus = 'registry' | 'state' | 'not_found' | 'left_registry';
+
+export interface EvidenceAgency {
+  /** Shown as is for registry and state agencies; masked ("EURO_G•••••") otherwise. */
+  name: string;
+  status: EvidenceAgencyStatus;
+  masked: boolean;
+}
+
+export interface EvidenceFlag {
+  code: FlagCode;
+  weight: FlagWeight;
+}
+
+export type EvidenceChannelKind = 'state' | 'licensed' | 'unlicensed' | 'mixed';
+
+export interface EvidenceChannel extends Record<RiskLevel, number> {
+  /** Telegram handle; masked when the channel carries the name of an unlisted agency. */
+  channel: string;
+  masked: boolean;
+  kind: EvidenceChannelKind;
+  ads: number;
+  /** 0..1 */
+  red_high_share: number;
+}
+
+export interface EvidenceShared {
+  kind: 'phone' | 'card';
+  /** "+998 •• ••• •• 11" / "8600 •••• •••• 4417" */
+  masked: string;
+  ads: number;
+  channels: string[];
+  agency: EvidenceAgency | null;
+  /** How many different agencies the ads name. */
+  agencies: number;
+  levels: Partial<Record<RiskLevel, number>>;
+}
+
+export interface EvidenceSample {
+  id: string;
+  /** Masked, at most ~200 characters. */
+  excerpt: string;
+  channel: string;
+  date: IsoDate;
+  verdict: RiskLevel;
+  flags: EvidenceFlag[];
+  agency: EvidenceAgency | null;
+  /** Null when the ad's agency is masked: the post would name it. */
+  source_url: string | null;
+}
+
+export type EvidenceNoteKey = 'agency' | 'no_prepayment_claim' | 'payment_upfront' | 'phone';
+
+export interface EvidenceNote {
+  key: EvidenceNoteKey;
+  /** Character offsets into `EvidenceHero.text` (UTF-16, as JavaScript counts). */
+  start: number;
+  end: number;
+  status?: EvidenceAgencyStatus;
+  /** For `phone`: other ads in the base with the same number. */
+  other_ads?: number;
+}
+
+export interface EvidenceHero {
+  id: string;
+  text: string;
+  channel: string;
+  date: IsoDate;
+  agency: EvidenceAgency | null;
+  verdict: RiskLevel;
+  flags: EvidenceFlag[];
+  notes: EvidenceNote[];
+  source_url: string | null;
+}
+
+export type EvidenceField = 'agency_name' | 'phone' | 'card' | 'country' | 'price';
+
+export interface EvidenceCoverage {
+  field: EvidenceField;
+  ads: number;
+  share: number;
+}
+
+export interface EvidenceRecall {
+  labelled: number;
+  matched: number;
+  share: number;
+}
+
+export interface EvidenceAgreement {
+  ads: number;
+  same_level: number;
+  share: number;
+  regex_levels: Record<RiskLevel, number>;
+  pairs: { llm: RiskLevel; regex: RiskLevel; ads: number }[];
+}
+
+export type EvidenceLimitationKey =
+  | 'llm_failed'
+  | 'regex_no_names'
+  | 'price_missing'
+  | 'no_cards'
+  | 'unknown_verdict'
+  | 'few_channels';
+
+export interface EvidenceLimitation {
+  key: EvidenceLimitationKey;
+  ads?: number;
+  of?: number;
+  channels?: number;
+}
+
+export interface EvidenceRule {
+  code: FlagCode;
+  weights: FlagWeight[];
+  source: Source | null;
+}
+
+export interface Evidence {
+  generated_at: IsoDate;
+  data_as_of: IsoDate;
+  extraction: {
+    /** "llm" when at least one ad was read by the LLM; "regex" when only the fallback ran. */
+    path: 'llm' | 'regex';
+    model: string | null;
+    llm_ads: number;
+    regex_ads: number;
+  };
+  source: Record<string, string>;
+  totals: {
+    ads_checked: number;
+    channels: number;
+    date_from: IsoDate;
+    date_to: IsoDate;
+    agencies_named: number;
+    agencies_in_registry: number;
+    agencies_state: number;
+    agencies_not_found: number;
+    ads_without_agency: number;
+    ads_naming_registry_agency: number;
+    ads_naming_unlisted_agency: number;
+    ads_naming_state: number;
+    ads_unlicensed: number;
+    ads_with_phone: number;
+    ads_with_card: number;
+  };
+  verdicts: Record<RiskLevel, number>;
+  flags: (EvidenceFlag & { count: number })[];
+  channels: EvidenceChannel[];
+  shared: EvidenceShared[];
+  samples: EvidenceSample[];
+  hero: EvidenceHero | null;
+  model: {
+    coverage: EvidenceCoverage[];
+    regex_coverage: EvidenceCoverage[] | null;
+    agency_recall: EvidenceRecall;
+    phone_recall: EvidenceRecall;
+    agreement: EvidenceAgreement | null;
+    fp_fixes: {
+      commit: string;
+      fixes: ('state_program' | 'foreign_employer' | 'self_match')[];
+    } | null;
+    limitations: EvidenceLimitation[];
+  };
+  rules: EvidenceRule[];
 }

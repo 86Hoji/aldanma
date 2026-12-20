@@ -225,6 +225,52 @@ Numbers are real counts from the DB, never hardcoded.
 ```
 `url` is relative to the API host. Datasets: `agencies` (without director names), `revocations`, `ratings`, `consulates`, `honest_prices`, `j1_sponsors`.
 
+### GET /evidence — PROPOSAL, for Akmal (not implemented in the backend yet)
+What the engine says about the collected ads (`data/clean/ads.json`), for the landing's "We checked real ads"
+section and `/method`. The web reads `contracts/fixtures/evidence.json` in mock mode.
+
+The fixture is built by `scripts/build_evidence.py`, which seeds a throwaway SQLite from `data/clean/` and runs
+every ad through `app.services.check.build_result` (LLM extraction when `LLM_API_KEY` is set, plus the regex
+fallback for comparison; regex only otherwise). Simplest backend: serve that file as is (it is language-free);
+better: run the same script after every re-seed and cache its output. No personal data: phones keep only the last
+2 digits, cards the first 4 + last 4, agencies outside the registry and the state agency are masked, and their
+ads carry no `source_url`.
+
+Shape (abridged; full types in `web/src/api/types.ts`, `Evidence`):
+```json
+{
+  "generated_at": "2026-12-20", "data_as_of": "2026-12-19",
+  "extraction": { "path": "llm", "model": "anthropic/claude-haiku-5.5", "llm_ads": 130, "regex_ads": 0 },
+  "totals": { "ads_checked": 130, "channels": 5, "date_from": "2026-06-01", "date_to": "2026-12-19",
+              "agencies_named": 5, "agencies_in_registry": 2, "agencies_state": 1, "agencies_not_found": 2,
+              "ads_without_agency": 5, "ads_unlicensed": 41, "...": 0 },
+  "verdicts": { "red": 0, "high": 0, "medium": 0, "green": 0, "unknown": 0 },
+  "flags": [ { "code": "not_in_registry", "weight": "red", "count": 0 } ],
+  "channels": [ { "channel": "@interworkuz", "masked": false, "kind": "licensed", "ads": 37,
+                  "red": 0, "high": 0, "medium": 0, "green": 0, "unknown": 0, "red_high_share": 0.0 } ],
+  "shared": [ { "kind": "phone", "masked": "+998 •• ••• •• 11", "ads": 6, "channels": ["@MIGRATSIYA_UZBEKISTAN"],
+                "agency": { "name": "EURO_G•••••", "status": "not_found", "masked": true }, "agencies": 1,
+                "levels": { "red": 5 } } ],
+  "samples": [ { "id": "ad_…", "excerpt": "…", "channel": "@…", "date": "2026-12-16", "verdict": "red",
+                 "flags": [ { "code": "…", "weight": "red" } ], "agency": null, "source_url": null } ],
+  "hero": { "id": "ad_…", "text": "…", "notes": [ { "key": "phone", "start": 399, "end": 416, "other_ads": 5 } ] },
+  "model": { "coverage": [ { "field": "agency_name", "ads": 0, "share": 0.0 } ], "regex_coverage": null,
+             "agency_recall": { "labelled": 125, "matched": 0, "share": 0.0 }, "phone_recall": { "...": 0 },
+             "agreement": { "ads": 130, "same_level": 0, "share": 0.0, "regex_levels": {}, "pairs": [] },
+             "fp_fixes": { "commit": "65134d7", "fixes": ["state_program", "foreign_employer", "self_match"] },
+             "limitations": [ { "key": "price_missing", "ads": 75, "of": 130 } ] },
+  "rules": [ { "code": "not_in_registry", "weights": ["red", "high"], "source": { "title": "…", "url": "…" } } ]
+}
+```
+- `agreement` is null when no LLM run was possible; `regex_coverage` likewise.
+- `agency.status`: `registry` | `state` | `not_found` | `left_registry` — from the agency name labelled in
+  `ads.json`, matched with `app.engine.fuzzy.best_match` against `agencies.csv`.
+- `rules` is `app.engine.rules.RULES` (code, weights, source), so `/method` cannot drift from the engine.
+- Backend to-do: `tests/test_fixtures.py::test_every_fixture_file_is_mapped` fails until `evidence` is added to
+  `app.fixtures.FIXTURE_MODELS` (with an `Evidence` model, or skipped there). Separately, and older than this
+  proposal, `test_fixture_validates_and_roundtrips[stats]` fails because `Stats` lacks `ads_serious_risk` and
+  `ads_unlicensed`.
+
 ### GET /meta
 `{ "version": "0.1.0", "data_as_of": "2026-12-18", "llm": "ok", "ocr": "ok" }` — the frontend shows "data as of" from here.
 
