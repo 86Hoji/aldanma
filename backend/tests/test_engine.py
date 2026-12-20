@@ -220,3 +220,22 @@ def test_foreign_employer_hiring_directly_needs_no_uzbek_licence(client, fake_ll
     body = post(client, "QATAR AIRWAYS Customer Service Agent lavozimiga ishga taklif etmoqda").json()
     assert "not_in_registry" not in {f["code"] for f in body["flags"]}
     assert "ish beruvchi" in next(f for f in body["facts"] if f["key"] == "registry")["text"]
+
+
+def test_reception_job_in_bulgaria_is_not_korea_eps():
+    ex = extract_regex("BOLGARIYADA ISH BOR! Resepshn, ofitsiant. Sizdan faqat boshida pasport va shartnoma uchun tolov")
+    assert detect(ex.model_copy(update={"segment": "korea_eps", "country_code": "BG"})) == "labor_agency"
+    eps = extract_regex("Koreyaga EPS-TOPIK orqali ishga, tanlovga yordam 1200$")
+    assert detect(eps) == "korea_eps"
+
+
+def test_wat_shows_refundable_fee_and_ru_rating(client, fake_llm):
+    fake_llm.responses["American Dream"] = {"segment": "wat_usa", "sponsor": "American Dream Exchange Inc.",
+                                            "country_code": "US", "is_about_work_abroad": True}
+    body = post(client, WAT).json()
+    assert "$470" in body["honest_price"]["text"] and len(body["honest_price"]["items"]) == 3
+    assert "vistor" not in str(body)
+    fake_llm.responses["Viza master"] = {"agency_name": "Viza master", "segment": "labor_agency", "country_code": "PL"}
+    ru = post(client, LICENSED, lang="ru").json()
+    rating = next(f for f in ru["facts"] if f["key"] == "rating")["text"]
+    assert "хороший" in rating and "yaxshi" not in str(ru["alternatives"])

@@ -43,6 +43,7 @@ class FakeBackend:
 
     def __init__(self):
         self.calls: list[tuple] = []
+        self.headers: list[dict] = []
         self.family: list[dict] = []
         self.help_status = 200
 
@@ -50,6 +51,7 @@ class FakeBackend:
         path = request.url.path.removeprefix("/api/v1")
         body = request.content.decode("utf-8", "replace")
         self.calls.append((request.method, path, dict(request.url.params), body))
+        self.headers.append(dict(request.headers))
         lang = request.url.params.get("lang", "uz")
         if path == "/check":
             name = "check_thailand_red" if "Tailand" in body else "check_licensed_green"

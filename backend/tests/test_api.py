@@ -131,3 +131,16 @@ def test_normalize():
     assert normalize_phone("90 123-45-67") == "+998901234567"
     assert mask_phone("+998901234567") == "+998 90 *** ** 67"
     assert mask_card("8600123412344417") == "8600 **** **** 4417"
+
+
+def test_stats_counts_serious_risk_and_unlicensed(client):
+    from app.engine.extract import extract_regex  # noqa: F401  (fake LLM reads with the regex extractor)
+
+    before = client.get(f"{API}/stats").json()
+    client.post(f"{API}/check", data={"text": "TAILANDGA ISHGA! Bilet bepul! Turistik viza. Oldindan 1500$ kartaga "
+                                              "8600 1234 1234 4417. Joylar tugayapti!", "source": "web"})
+    after = client.get(f"{API}/stats").json()
+    assert after["ads_checked"] == before["ads_checked"] + 1
+    assert after["ads_serious_risk"] == before["ads_serious_risk"] + 1
+    assert after["ads_unlicensed"] == before["ads_unlicensed"] + 1
+    assert after["ads_unlicensed"] <= after["ads_checked"]
