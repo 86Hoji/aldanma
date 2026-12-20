@@ -595,9 +595,10 @@
     "lede": "Migratsiya agentligi reestri, reyting, qaytarib olingan litsenziyalar, J-1 homiylari va konsulliklar — bitta mashina oʻqiy oladigan datasetda. Bepul, ochiq API bilan.",
     "stats": {
       "agencies": "Reestrdagi agentliklar",
-      "revoked": "Qaytarib olingan litsenziyalar",
+      "revoked": "Bekor qilingan litsenziyalar",
       "datasets": "Ochiq datasetlar",
-      "checked": "Tekshirilgan eʼlonlar"
+      "checked": "Tekshirilgan eʼlonlar",
+      "revokedNote": "yana {{suspended}} tasi toʻxtatilgan: toʻplamda {{records}} ta yozuv"
     },
     "registry": {
       "title": "Agentlikni reestrdan qidiring",
@@ -611,7 +612,8 @@
     },
     "datasets": {
       "title": "Datasetlar",
-      "text": "Har bir qatorda manba va sana bor. JSON yoki CSV koʻrinishida yuklab oling."
+      "text": "Har bir qatorda manba va sana bor. JSON yoki CSV koʻrinishida yuklab oling.",
+      "revocationsNote": "{{terminated}} tasi bekor qilingan + {{suspended}} tasi toʻxtatilgan"
     },
     "api": {
       "title": "Ochiq API",
@@ -625,7 +627,8 @@
         "countries": "Davlat kartasi: elchixona, qoidalar",
         "datasets": "Datasetni yuklab olish",
         "stats": "Umumiy raqamlar"
-      }
+      },
+      "curlNote": "lang: uz yoki ru — javob tili"
     },
     "sources": {
       "title": "Manbalar",

@@ -597,9 +597,10 @@
     "lede": "The Migration Agency registry, ratings, revoked licences, J-1 sponsors and consulates — in one machine-readable dataset. Free, with an open API.",
     "stats": {
       "agencies": "Agencies in the registry",
-      "revoked": "Revoked licences",
+      "revoked": "Licences revoked",
       "datasets": "Open datasets",
-      "checked": "Ads checked"
+      "checked": "Ads checked",
+      "revokedNote": "plus {{suspended}} suspended: {{records}} records in the dataset"
     },
     "registry": {
       "title": "Find an agency in the registry",
@@ -613,7 +614,8 @@
     },
     "datasets": {
       "title": "Datasets",
-      "text": "Every row has its source and date. Download as JSON or CSV."
+      "text": "Every row has its source and date. Download as JSON or CSV.",
+      "revocationsNote": "{{terminated}} revoked + {{suspended}} suspended"
     },
     "api": {
       "title": "Open API",
@@ -627,7 +629,8 @@
         "countries": "Country card: embassy, rules",
         "datasets": "Download a dataset",
         "stats": "Overall numbers"
-      }
+      },
+      "curlNote": "lang: uz or ru — the language of the answer"
     },
     "sources": {
       "title": "Sources",

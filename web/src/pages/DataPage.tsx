@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { datasetDownloadUrl } from '@/api/client';
 import { API_URL } from '@/api/config';
-import { useAgencySearch, useDatasets, useStats } from '@/api/hooks';
+import { useAgencySearch, useDatasets, useEvidence, useStats } from '@/api/hooks';
 import { DataAsOf } from '@/components/DataAsOf';
 import { ErrorState } from '@/components/ErrorState';
 import { agencyStatusMeta } from '@/components/risk';
@@ -22,6 +22,13 @@ const ENDPOINTS = [
   { method: 'GET', path: '/datasets/{name}?format=csv', key: 'datasets' },
   { method: 'GET', path: '/stats', key: 'stats' },
 ] as const;
+
+/** A sample ad in the reader's language. The API answers in uz or ru only, so English keeps lang=uz. */
+const CURL_SAMPLE: Record<'uz' | 'ru' | 'en', { lang: 'uz' | 'ru'; text: string }> = {
+  uz: { lang: 'uz', text: 'Polshaga ish, oldindan $1500 kartaga' },
+  ru: { lang: 'ru', text: 'Работа в Польше, предоплата $1500 на карту' },
+  en: { lang: 'uz', text: 'Job in Poland, $1500 upfront to a card' },
+};
 
 const SOURCES = [
   { key: 'registry', url: 'https://gov.uz/oz/migration' },
@@ -105,10 +112,22 @@ export default function DataPage() {
   const lang = i18n.resolvedLanguage === 'ru' ? 'ru' : 'uz';
   const stats = useStats();
   const datasets = useDatasets();
+  const sources = useEvidence().data?.sources;
+  const uiLang = i18n.resolvedLanguage;
+  const sample = CURL_SAMPLE[uiLang === 'ru' || uiLang === 'en' ? uiLang : 'uz'];
 
   const figures = [
     { value: stats.data?.agencies_in_registry, label: t('dataPage.stats.agencies') },
-    { value: stats.data?.revoked_licenses, label: t('dataPage.stats.revoked') },
+    {
+      value: stats.data?.revoked_licenses,
+      label: t('dataPage.stats.revoked'),
+      note: sources
+        ? t('dataPage.stats.revokedNote', {
+            suspended: sources.revocations_suspended,
+            records: sources.revocation_records,
+          })
+        : undefined,
+    },
     { value: datasets.data?.length, label: t('dataPage.stats.datasets') },
     { value: stats.data?.ads_checked, label: t('dataPage.stats.checked') },
   ];
@@ -128,6 +147,7 @@ export default function DataPage() {
             <dd className="figures mt-2 text-3xl font-semibold text-ink">
               {f.value === undefined ? '—' : formatNumber(f.value, lang)}
             </dd>
+            {'note' in f && f.note && <dd className="mt-1 text-xs text-ink-muted">{f.note}</dd>}
           </div>
         ))}
       </dl>
@@ -169,7 +189,15 @@ export default function DataPage() {
                 {(datasets.data ?? []).map((d) => (
                   <tr key={d.name} className="border-b border-line last:border-0">
                     <th scope="row" className="px-5 py-4 font-semibold text-ink">
-                      {d.title}
+                      {t(`datasets.titles.${d.name}`, { defaultValue: d.title })}
+                      {d.name === 'revocations' && sources && (
+                        <span className="mt-0.5 block text-sm font-normal text-ink-muted">
+                          {t('dataPage.datasets.revocationsNote', {
+                            terminated: sources.revocations_terminated,
+                            suspended: sources.revocations_suspended,
+                          })}
+                        </span>
+                      )}
                     </th>
                     <td className="figures px-5 py-4 text-sm text-ink-muted">{d.name}</td>
                     <td className="figures px-5 py-4 text-right font-semibold text-ink">
@@ -216,9 +244,10 @@ export default function DataPage() {
           </ul>
           <div className="flex flex-col gap-4">
             <pre className="figures overflow-x-auto rounded-[1.25rem] bg-band p-5 text-[13px] leading-relaxed text-on-band">
-              {`curl -X POST ${API_ORIGIN}/api/v1/check \\
-  -F "source=web" -F "lang=uz" \\
-  -F "text=Polshaga ish, oldindan $1500 kartaga"`}
+              {`# ${t('dataPage.api.curlNote')}
+curl -X POST ${API_ORIGIN}/api/v1/check \\
+  -F "source=web" -F "lang=${sample.lang}" \\
+  -F "text=${sample.text}"`}
             </pre>
             <div className="flex flex-wrap gap-4 text-sm">
               <a
