@@ -75,14 +75,9 @@
       "count": 3
     },
     {
-      "code": "eps_paid_selection",
-      "weight": "red",
-      "count": 1
-    },
-    {
       "code": "payment_outside_deposit",
       "weight": "red",
-      "count": 1
+      "count": 2
     }
   ],
   "channels": [
@@ -602,7 +597,7 @@
         "weight": "red"
       },
       {
-        "code": "eps_paid_selection",
+        "code": "payment_outside_deposit",
         "weight": "red"
       },
       {
@@ -865,11 +860,6 @@
         "of": 130
       },
       {
-        "key": "eps_misread",
-        "ads": 2,
-        "of": 130
-      },
-      {
         "key": "few_channels",
         "channels": 5
       }
@@ -945,7 +935,7 @@
       ],
       "source": {
         "title": "J-1 Sponsor Directory — U.S. Department of State",
-        "url": "https://www.state.gov/eca/exchange-vistor-program/j1-sponsor-directory/"
+        "url": "https://j1visa.state.gov/participants/how-to-apply/sponsor-search/"
       }
     },
     {
