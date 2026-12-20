@@ -7,6 +7,7 @@ Verdict: any red → red; two or more high → red; one high → high; only medi
 nothing serious → green; not about work abroad → unknown.
 """
 
+import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
@@ -31,6 +32,7 @@ def localize(source: Source | None, lang: str) -> Source | None:
         return source
     return Source(title=RU_TITLES.get(source.title, source.title), url=ZRU_501_RU)
 SRC_REGISTRY = Source(title="Reestr — gov.uz/migration", url=REGISTRY_URL)
+SRC_STATE = Source(title="Migratsiya agentligi — rasmiy kanal", url="https://t.me/migratsiyaagentligi")
 SRC_J1 = Source(title="J-1 Sponsor Directory — U.S. Department of State", url=J1_URL)
 
 
@@ -54,6 +56,23 @@ class Context:
         return bool(self.agency and self.agency.in_registry and self.agency.status == "active")
 
     @property
+    def state_program(self) -> bool:
+        """The ad presents itself as a program of the state Migration Agency (it needs no private-agency licence).
+
+        This is only a claim: the facts tell the reader to confirm it through the official channel, and payment
+        to a card or in cash stays red whoever claims to run the program.
+        """
+        return not self.licensed and (self.ex.agency_role == "state" or claims_state(self.ex.ad_text))
+
+    @property
+    def needs_licence(self) -> bool:
+        """The named organisation places people abroad, so it must be in the private-agency registry.
+
+        A foreign employer hiring directly and a state program do not need that licence; the money rules still apply.
+        """
+        return not self.state_program and self.ex.agency_role != "employer"
+
+    @property
     def abroad(self) -> bool:
         return self.segment != "unknown"
 
@@ -74,6 +93,14 @@ class Rule:
 
 
 PERSONAL = ("personal_card", "cash", "crypto")
+STATE = re.compile(
+    r"migratsiya\s+agentlig|миграция\s+агентлиг|tashqi\s+mehnat\s+migratsiyasi\s+agentlig"
+    r"|агентств\w*\s+(?:по\s+вопросам\s+)?(?:внешней\s+трудовой\s+)?миграци"
+    r"|migration\.gov\.uz|@migratsiyaagentligi|@uzmigration", re.I)
+
+
+def claims_state(text: str | None) -> bool:
+    return bool(STATE.search(text or ""))
 
 
 def _name(c: Context) -> str:
@@ -84,14 +111,14 @@ RULES: list[Rule] = [
     Rule(
         "not_in_registry", "red",
         lambda c: c.segment in ("labor_agency", "korea_eps") and bool(c.ex.agency_name)
-        and (c.agency is None or not c.agency.in_registry),
+        and (c.agency is None or not c.agency.in_registry) and c.needs_licence,
         {"uz": "\"{name}\" litsenziyalangan xususiy bandlik agentliklari reestrida yo'q. Xorijda ishga joylashtirish faqat litsenziya bilan mumkin",
          "ru": "«{name}» нет в реестре лицензированных частных агентств занятости. Трудоустройство за рубежом — только по лицензии"},
         lambda c: SRC_REGISTRY,
     ),
     Rule(
         "not_in_registry", "high",
-        lambda c: c.segment in ("labor_agency", "korea_eps") and not c.ex.agency_name,
+        lambda c: c.segment in ("labor_agency", "korea_eps") and not c.ex.agency_name and not c.state_program,
         {"uz": "E'londa agentlik nomi va litsenziyasi ko'rsatilmagan",
          "ru": "В объявлении не указаны название агентства и лицензия"},
         lambda c: SRC_LICENCE,
@@ -108,7 +135,7 @@ RULES: list[Rule] = [
     Rule(
         "payment_outside_deposit", "red",
         lambda c: c.segment == "labor_agency" and c.ex.asks_money and (
-            not c.licensed or c.ex.payment_method in PERSONAL),
+            (not c.licensed and c.needs_licence) or c.ex.payment_method in PERSONAL),
         {"uz": "To'lov depozit va ro'yxatdan o'tgan shartnomasiz so'ralmoqda. Qonun bo'yicha agentlik pulni faqat \"Xorijda ish\" tizimida ro'yxatdan o'tgan shartnoma bo'yicha, bankdagi maxsus depozit orqali oladi",
          "ru": "Деньги просят мимо депозита и без зарегистрированного договора. По закону агентство получает деньги только по договору, зарегистрированному в системе «Xorijda ish», через специальный депозит в банке"},
         lambda c: SRC_PAYMENT,

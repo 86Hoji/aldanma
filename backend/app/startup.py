@@ -1,4 +1,5 @@
-"""Container start: rebuild the open-data tables from data/clean, then pre-run the demo ads if missing.
+"""Container start: rebuild the open-data tables from data/clean, then pre-run the demo ads and check the collected
+ads (data/clean/ads.json, for /stats) if they are not in the DB yet.
 
 Personal tables (users, trips, family, notifications) and the check cache are never touched by the seed.
 """
@@ -17,16 +18,19 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     Base.metadata.create_all(get_engine())
     log.info("seeded: %s", seed())
-    with get_sessionmaker()() as db:
-        has_demo = db.query(Check).filter(Check.source == "demo").first() is not None
-    if has_demo or not get_settings().llm_api_key:
+    if not get_settings().llm_api_key:
         return
-    try:
-        from app.engine.prerun import main as prerun
+    from app.engine.check_ads import main as check_ads
+    from app.engine.prerun import main as prerun
 
-        prerun()
-    except Exception:  # the API must start even if the LLM is unreachable right now
-        log.exception("demo pre-run failed; it will be retried on the next start")
+    for source, run in (("demo", prerun), ("dataset", check_ads)):
+        with get_sessionmaker()() as db:
+            if db.query(Check).filter(Check.source == source).first() is not None:
+                continue
+        try:
+            run()
+        except Exception:  # the API must start even if the LLM is unreachable right now
+            log.exception("%s pre-run failed; it will be retried on the next start", source)
 
 
 if __name__ == "__main__":

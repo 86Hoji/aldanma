@@ -24,6 +24,9 @@ class Extraction(BaseModel):
     segment: Literal["labor_agency", "korea_eps", "wat_usa", "wat_europe", "unknown"]
     country_code: str | None
     agency_name: str | None
+    # who agency_name is: an intermediary that places people (needs a licence in Uzbekistan), a foreign employer
+    # hiring directly, the state Migration Agency, or unclear
+    agency_role: Literal["intermediary", "employer", "state", "unknown"] | None = None
     phones: list[str]
     cards: list[str]
     telegram_handles: list[str]
@@ -84,6 +87,7 @@ SCHEMA = {
         "segment": {"type": "string", "enum": ["labor_agency", "korea_eps", "wat_usa", "wat_europe", "unknown"]},
         "country_code": _nullable({"type": "string", "description": "ISO 3166-1 alpha-2 of the destination country"}),
         "agency_name": _nullable({"type": "string", "description": "Company / agency name exactly as written"}),
+        "agency_role": _nullable({"type": "string", "enum": ["intermediary", "employer", "state", "unknown"]}),
         "phones": {"type": "array", "items": {"type": "string"}},
         "cards": {"type": "array", "items": {"type": "string"}, "description": "Bank card numbers (digits)"},
         "telegram_handles": {"type": "array", "items": {"type": "string"}},
@@ -97,7 +101,7 @@ SCHEMA = {
         "pressure": {"type": "array", "items": {"type": "string", "enum": list(Pressure.__args__)}},
     },
     "required": [
-        "is_about_work_abroad", "ad_text", "segment", "country_code", "agency_name", "phones", "cards",
+        "is_about_work_abroad", "ad_text", "segment", "country_code", "agency_name", "agency_role", "phones", "cards",
         "telegram_handles", "amount", "currency", "payment_method", "visa_type", "sponsor",
         "asks_payment_before_departure", "contract_before_departure", "pressure",
     ],
@@ -110,6 +114,10 @@ Rules:
 - Copy names, phones and card numbers exactly as written. Do not invent anything; use null or [] when absent.
 - segment: korea_eps = Korea via EPS / TOPIK; wat_usa = Work and Travel / J-1 in the USA; wat_europe = student summer work in Europe;
   labor_agency = any other job abroad through an agency or recruiter; unknown = not about work abroad.
+- agency_role, about agency_name: intermediary = an agency, recruiter or consulting firm that places people abroad;
+  employer = the foreign company that will employ the reader and hires directly; state = the Uzbek Migration Agency
+  (Migratsiya agentligi) or another state body runs the program; unknown when unclear. When the Migration Agency runs a
+  program together with a foreign company, agency_name is the company and agency_role is state.
 - amount: what the reader is asked to pay (fee, prepayment, "hujjatlar uchun"), not the salary. Convert "1,5 mln so'm" to 1500000 UZS.
 - payment_method personal_card when money goes to a card number or a person; company_account for a bank account of a company.
 - visa_type: what the ad says or clearly implies ("turistik viza bilan" → tourist).

@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.db.models import Ad, Agency
 from app.engine.names import normalize_address
-from app.engine.normalize import mask_card, mask_phone
+from app.engine.normalize import mask_card, mask_phone, text_fingerprint
 from app.models import Graph, GraphEdge, GraphNode
 from app.models.common import Lang
 
@@ -76,7 +76,10 @@ def build_graph(session: Session, extra_ads: list[Ad] | None = None) -> nx.Graph
         for kind, key, label in _features(a):
             attach(a.id, kind, key, label)
 
-    for ad in list(session.query(Ad).all()) + list(extra_ads or []):
+    # a base ad identical to the one being checked is the same ad: keep only the probe
+    probes = {text_fingerprint(a.text) for a in extra_ads or [] if a.text}
+    base = [a for a in session.query(Ad).all() if text_fingerprint(a.text) not in probes]
+    for ad in base + list(extra_ads or []):
         g.add_node(ad.id, type="ad", label=ad.agency_name or ad.id, status=None)
         for p in ad.phones:
             attach(ad.id, "phone", p, mask_phone(p))

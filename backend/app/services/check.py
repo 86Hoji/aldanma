@@ -81,6 +81,18 @@ T = {
         "uz": "Chet elda ishga joylashtirish faqat litsenziyali xususiy bandlik agentligi orqali mumkin. Xizmat haqi faqat yozma shartnoma bo'yicha olinadi: pul bankdagi maxsus depozitga qo'yiladi va agentlik majburiyatini bajargandan keyingina unga o'tadi. Shartnoma \"Xorijda ish\" tizimida ro'yxatdan o'tkaziladi.",
         "ru": "Трудоустройство за рубежом — только через лицензированное частное агентство занятости. Плата за услуги — только по письменному договору: деньги вносятся на специальный депозит в банке и переходят агентству лишь после выполнения обязательств. Договор регистрируется в системе «Xorijda ish».",
     },
+    "registry_state": {
+        "uz": "E'lon Migratsiya agentligi dasturi sifatida berilgan: davlat agentligiga litsenziya kerak emas. "
+              "Dastur haqiqiyligini rasmiy kanal @migratsiyaagentligi yoki 1282 ishonch telefoni orqali tasdiqlang",
+        "ru": "Объявление подано как программа Агентства миграции: государственному агентству лицензия не нужна. "
+              "Подтвердите программу через официальный канал @migratsiyaagentligi или горячую линию 1282",
+    },
+    "registry_employer": {
+        "uz": "\"{name}\" — xorijiy ish beruvchi deb ko'rsatilgan. To'g'ridan-to'g'ri yollasa, litsenziya kerak emas; "
+              "agar o'rtada vositachi bo'lsa, u reestrda bo'lishi shart. Ish beruvchi ishchidan pul olmaydi",
+        "ru": "«{name}» указан как иностранный работодатель. Если он нанимает напрямую, лицензия не нужна; "
+              "если есть посредник, он должен быть в реестре. Работодатель не берёт денег с работника",
+    },
     "law_article": {"uz": "ZRU-501, 15-modda (ZRU-1095, 11.11.2025 tahririda)",
                     "ru": "ЗРУ-501, статья 15 (в редакции ЗРУ-1095 от 11.11.2025)"},
     "contract_registration": {
@@ -166,7 +178,13 @@ def _facts(db: Session, ctx: rules.Context, seen: int, as_of: date, lang: Lang) 
     ex, agency, facts = ctx.ex, ctx.agency, []
     src_db = Source(title="Aldanma — база объявлений" if lang == "ru" else "Aldanma — e'lonlar bazasi", url="/api/v1/datasets")
     if ctx.segment in ("labor_agency", "korea_eps"):
-        if agency and agency.in_registry:
+        if ctx.state_program:
+            facts.append(Fact(key="registry", status="unknown", source=rules.SRC_STATE, as_of=as_of,
+                              text=T["registry_state"][lang]))
+        elif ex.agency_role == "employer" and not (agency and agency.in_registry):
+            facts.append(Fact(key="registry", status="unknown", source=rules.SRC_REGISTRY, as_of=as_of,
+                              text=T["registry_employer"][lang].format(name=ex.agency_name or "")))
+        elif agency and agency.in_registry:
             facts.append(Fact(key="registry", status="ok", source=rules.SRC_REGISTRY, as_of=agency.updated_at,
                               text=T["registry_ok"][lang].format(no=agency.license_no, date=agency.license_date or "")))
         elif agency:
@@ -241,7 +259,7 @@ def build_result(db: Session, ex: Extraction, lang: Lang, check_id: str) -> Chec
     rating_row = db.query(Rating).filter(Rating.agency_id == agency.id).first() if agency else None
     prices = _official_prices(db, seg, lang)
     graph, linked = _graph(db, ex, agency, lang) if seg != "unknown" else (None, None)
-    seen = seen_count(db, ex.cards, ex.phones)
+    seen = seen_count(db, ex.cards, ex.phones, text=ex.ad_text)
     ctx = rules.Context(
         ex=ex, segment=seg, agency=agency, sponsor_listed=_sponsor_listed(db, ex) if seg == "wat_usa" else None,
         payee_seen=seen, linked_revoked=linked,

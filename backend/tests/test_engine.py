@@ -183,3 +183,40 @@ def test_titles_start_with_level_label_and_no_ban_wording():
     for phrase in rules.SHORT.values():
         joined = (phrase["uz"] + phrase["ru"]).lower()
         assert "taqiq" not in joined and "запрещ" not in joined and "мошенни" not in joined
+
+
+def test_ad_already_in_the_base_does_not_count_itself(client, fake_llm):
+    import json
+
+    from app.config import BACKEND_DIR
+
+    ads = json.loads((BACKEND_DIR / "data" / "clean" / "ads.json").read_text(encoding="utf-8"))
+    ad = next(a for a in ads if a["id"] == "ad_migratsiya_uzbekistan_8667")
+    phone = ad["phones"][0]
+    others = [a for a in ads if a["is_complaint"] and phone in a["phones"] and a["id"] != ad["id"]]
+    fake_llm.responses["EURO"] = {"agency_name": "EURO_GLOBAL", "segment": "labor_agency", "phones": [phone],
+                                  "country_code": "PL", "is_about_work_abroad": True}
+    body = post(client, ad["text"]).json()
+    assert body["payee"]["seen_count"] == len(others) > 0
+
+
+def test_state_agency_program_is_not_a_private_agency_without_licence(client, fake_llm):
+    text = ("XORVATIYADA QURILISH SOHASIDA ISHLASH IMKONIYATI! Migratsiya agentligi va Xorvatiyaning BBR Adria d.o.o. "
+            "kompaniyasi hamkorligida. Batafsil: 1282")
+    fake_llm.responses["BBR Adria"] = {"agency_name": "BBR Adria d.o.o.", "segment": "labor_agency",
+                                       "country_code": "HR", "is_about_work_abroad": True}
+    body = post(client, text).json()
+    assert "not_in_registry" not in {f["code"] for f in body["flags"]}
+    assert next(f for f in body["facts"] if f["key"] == "registry")["status"] == "unknown"
+    # claiming the state agency does not excuse payment to a card
+    fake_llm.responses["BBR Adria"] |= {"asks_money": True, "payment_method": "personal_card"}
+    body = post(client, text + " To'lov kartaga 8600 1234 1234 4417").json()
+    assert body["risk"]["level"] == "red"
+
+
+def test_foreign_employer_hiring_directly_needs_no_uzbek_licence(client, fake_llm):
+    fake_llm.responses["QATAR"] = {"agency_name": "Qatar Airways", "agency_role": "employer", "segment": "labor_agency",
+                                   "country_code": "QA", "is_about_work_abroad": True}
+    body = post(client, "QATAR AIRWAYS Customer Service Agent lavozimiga ishga taklif etmoqda").json()
+    assert "not_in_registry" not in {f["code"] for f in body["flags"]}
+    assert "ish beruvchi" in next(f for f in body["facts"] if f["key"] == "registry")["text"]

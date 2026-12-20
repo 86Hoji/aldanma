@@ -99,6 +99,19 @@ built from `rules.SHORT`.
 - Bot: `X-Internal-Token: <INTERNAL_TOKEN>` plus `telegram_user_id` in the JSON body
   (on `GET /trips/me` and `GET /family/me`: as a `?telegram_user_id=` query parameter).
 
+## Collected ads and /stats
+
+`data/clean/ads.json`: 130 real ads from 5 public Telegram channels (Hojiakbar). `is_complaint` comes from the file:
+only channels without a licence feed the complaint base (payee counts). `uv run python -m app.engine.check_ads` runs
+all of them through the engine (source `dataset`, ≈ $0.03 with Haiku) so `/stats` counts real checks; the container
+does it on first start. An ad that is itself in the base is not counted as "seen in another ad".
+
+Rules that came out of this run:
+- a program of the state Migration Agency (`agency_role` = state, or the ad names the agency) is not judged as an
+  unlicensed private agency; the registry fact asks the reader to confirm it via @migratsiyaagentligi or 1282;
+- a foreign employer hiring directly (`agency_role` = employer) needs no Uzbek licence;
+- in both cases payment to a card, in cash or crypto stays red.
+
 ## Deploy
 
 One server with Docker Compose (API + bot + web behind Caddy with automatic HTTPS): see [`deploy/README.md`](deploy/README.md).
