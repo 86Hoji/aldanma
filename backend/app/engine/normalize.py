@@ -39,3 +39,8 @@ def mask_card(value: str) -> str:
     middle = len(d) - 8
     groups = ["****"] * (middle // 4) + (["*" * (middle % 4)] if middle % 4 else [])
     return " ".join([d[:4], *groups, d[-4:]])
+
+
+def text_fingerprint(text: str | None) -> str:
+    """Letters and digits only, lower case: the same ad forwarded or copied twice gets the same fingerprint."""
+    return re.sub(r"[\W_]+", "", (text or "").lower())
