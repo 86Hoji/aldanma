@@ -525,7 +525,22 @@ export interface EvidenceHero {
   verdict: RiskLevel;
   flags: EvidenceFlag[];
   notes: EvidenceNote[];
+  /** What extraction read from this ad, masked. */
+  extracted: {
+    source: 'llm' | 'regex';
+    agency_name: string | null;
+    phones: string[];
+    cards: string[];
+    country_code: string | null;
+    amount: number | null;
+    currency: string | null;
+    asks_money: boolean;
+  };
   source_url: string | null;
+}
+
+export interface EvidenceLawCase extends Omit<EvidenceHero, 'notes' | 'extracted'> {
+  highlight: { start: number; end: number };
 }
 
 export type EvidenceField = 'agency_name' | 'phone' | 'card' | 'country' | 'price';
@@ -556,6 +571,7 @@ export type EvidenceLimitationKey =
   | 'price_missing'
   | 'no_cards'
   | 'unknown_verdict'
+  | 'eps_misread'
   | 'few_channels';
 
 export interface EvidenceLimitation {
@@ -581,7 +597,8 @@ export interface Evidence {
     llm_ads: number;
     regex_ads: number;
   };
-  source: Record<string, string>;
+  /** Repo files and code the numbers come from. */
+  files: Record<string, string>;
   totals: {
     ads_checked: number;
     channels: number;
@@ -605,6 +622,21 @@ export interface Evidence {
   shared: EvidenceShared[];
   samples: EvidenceSample[];
   hero: EvidenceHero | null;
+  /** The real ad shown beside the law sheet; `highlight` marks the payment terms. */
+  law_case: EvidenceLawCase | null;
+  /** Sizes of the datasets every check is compared against. */
+  sources: {
+    registry_agencies: number;
+    registry_ever: number;
+    revocation_records: number;
+    revocation_agencies: number;
+    revocations_terminated: number;
+    revocations_suspended: number;
+    agencies_revoked_status: number;
+    j1_sponsors: number;
+    ratings: number;
+    country_warnings: number;
+  };
   model: {
     coverage: EvidenceCoverage[];
     regex_coverage: EvidenceCoverage[] | null;

@@ -1,6 +1,6 @@
 """Build contracts/fixtures/evidence.json: what the check engine says about the ads we collected.
 
-    cd backend && uv run python ../scripts/build_evidence.py
+    cd backend && uv run python ../scripts/build_evidence.py [--llm-cache ../.evidence-llm-cache.json]
     # or any Python that has the backend's dependencies:  python scripts/build_evidence.py
 
 Every number in the output is computed here, from backend/data/clean/ and the backend's own pipeline
@@ -22,7 +22,9 @@ Privacy (the output is shown on the public landing)
 
 from __future__ import annotations
 
+import argparse
 import csv
+import hashlib
 import json
 import math
 import os
@@ -39,14 +41,16 @@ REPO = Path(__file__).resolve().parent.parent
 BACKEND = REPO / "backend"
 CLEAN = BACKEND / "data" / "clean"
 OUT = REPO / "contracts" / "fixtures" / "evidence.json"
+DATASETS_OUT = REPO / "contracts" / "fixtures" / "datasets.json"
 
 # A throwaway SQLite, seeded from data/clean: the real DB (and its check cache) is never touched.
 _tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
 os.environ["DATABASE_URL"] = f"sqlite:///{Path(_tmp.name) / 'evidence.db'}"
 sys.path.insert(0, str(BACKEND))
 
+from app.api.datasets import list_datasets  # noqa: E402
 from app.config import get_settings  # noqa: E402
-from app.db.models import Base, CountryWarning, Rating  # noqa: E402
+from app.db.models import Agency, Base, CountryWarning, J1Sponsor, Rating, Revocation  # noqa: E402
 from app.db.seed import seed  # noqa: E402
 from app.db.session import get_engine, get_sessionmaker  # noqa: E402
 from app.engine import rules  # noqa: E402
@@ -67,6 +71,9 @@ DOT = "•"
 
 # The hero case: a real ad. The script checks that it still is what the landing says it is.
 HERO_AD = "ad_migratsiya_uzbekistan_8667"
+# The ad beside the law sheet: another real ad, payment upfront to an agency outside the registry.
+LAW_AD = "ad_migratsiya_uzbekistan_8622"
+LAW_FRAGMENT = r"Firma bilan shartnomaga 500 ming so.?m oldindan to.?lov bor"
 HERO_FRAGMENTS = {
     # note key → pattern found in the (masked) ad text
     "no_prepayment_claim": r"Firmaga oldindan to.lov yo.q",
@@ -114,7 +121,7 @@ class Masker:
         self.shown_handles = {h.lower() for h in shown_handles}
 
     def handle(self, h: str) -> str:
-        if h.lower() in self.shown_handles:
+        if h.lower() in self.shown_handles and DOT not in h:
             return h
         return "@" + mask_name(h[1:])
 
@@ -122,10 +129,16 @@ class Masker:
         t = re.sub(r"https?://\S+|t\.me/\S+", "[link]", text)
         t = CARD_RE.sub(lambda m: mask_card(m.group()), t)
         t = PHONE_RE.sub(lambda m: mask_phone(m.group()) if len(digits(m.group())) >= 9 else m.group(), t)
-        t = re.sub(r"@[A-Za-z0-9_]{3,}", lambda m: self.handle(m.group()), t)
+        # names first: a handle glued to the name ("@x_uzEURO GLOBAL") must not leave the name half visible
         for pat, _ in self.patterns:
             t = pat.sub(lambda m: mask_name(m.group()), t)
+        t = re.sub(r"@[A-Za-z0-9_" + DOT + r"]{3,}", lambda m: self.handle(m.group()), t)
         return t
+
+
+def u16(text: str, i: int) -> int:
+    """Python counts code points, JavaScript counts UTF-16 units: offsets for the web are UTF-16."""
+    return len(text[:i].encode("utf-16-le")) // 2
 
 
 def excerpt(text: str, limit: int = EXCERPT) -> str:
@@ -189,6 +202,9 @@ def rule_sources() -> list[dict]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--llm-cache", help="JSON file to reuse LLM readings between runs (keep it out of git)")
+    args = parser.parse_args()
     settings = get_settings()
     use_llm = bool(settings.llm_api_key)  # the key itself is never printed
     Base.metadata.create_all(get_engine())
@@ -250,18 +266,36 @@ def main() -> None:
     print(f"{len(ads)} ads, extraction: {'LLM + regex' if use_llm else 'regex fallback only (no LLM_API_KEY)'}",
           flush=True)
 
-    def read_llm(text: str) -> Extraction | None:
+    # optional cache of LLM readings (--llm-cache FILE): re-runs after a masking or layout change cost nothing.
+    # Keyed by ad id + text hash + model, so an edited ad or another model is read again.
+    cache_path = Path(args.llm_cache) if args.llm_cache else None
+    cache: dict[str, dict] = {}
+    if cache_path and cache_path.exists():
+        cache = json.loads(cache_path.read_text(encoding="utf-8"))
+
+    def cache_key(ad: dict) -> str:
+        return hashlib.sha256(f"{settings.llm_model}|{ad['text']}".encode()).hexdigest()
+
+    def read_llm(ad: dict) -> Extraction | None:
+        hit = cache.get(ad["id"])
+        if hit and hit.get("key") == cache_key(ad):
+            return Extraction.model_validate(hit["data"])
         try:
-            return extract_llm(text, [])
+            return extract_llm(ad["text"], [])
         except LLMError:
             return None
 
     llm_ex: list[Extraction | None] = [None] * len(ads)
     if use_llm:
         with ThreadPoolExecutor(max_workers=6) as pool:
-            for i, ex in enumerate(pool.map(read_llm, [a["text"] for a in ads])):
+            for i, ex in enumerate(pool.map(read_llm, ads)):
                 llm_ex[i] = ex
                 print(f"  llm {i + 1:3}/{len(ads)} {'ok' if ex else 'failed → regex'}", flush=True)
+        if cache_path:
+            for ad, ex in zip(ads, llm_ex):
+                if ex:
+                    cache[ad["id"]] = {"key": cache_key(ad), "data": ex.model_dump(mode="json")}
+            cache_path.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
 
     results, regex_results, extractions = [], [], []
     with get_sessionmaker()() as db:
@@ -274,6 +308,20 @@ def main() -> None:
             results.append(r)
             regex_results.append(r_regex)
             extractions.append(ex)
+        revs = db.query(Revocation).all()
+        sources = {
+            "registry_agencies": db.query(Agency).filter(Agency.in_registry.is_(True)).count(),
+            "registry_ever": db.query(Agency).count(),
+            "revocation_records": len(revs),
+            "revocation_agencies": len({r.agency_name for r in revs}),
+            "revocations_terminated": sum(r.kind in ("terminated", "revoked") for r in revs),
+            "revocations_suspended": sum(r.kind == "suspended" for r in revs),
+            "agencies_revoked_status": db.query(Agency).filter(Agency.status == "revoked").count(),
+            "j1_sponsors": db.query(J1Sponsor).count(),
+            "ratings": db.query(Rating).count(),
+            "country_warnings": db.query(CountryWarning).count(),
+        }
+        datasets = [d.model_dump(mode="json") for d in list_datasets(db, "uz")]
         hero_seen = None
         hero = next((a for a in ads if a["id"] == HERO_AD), None)
         if hero:
@@ -404,7 +452,7 @@ def main() -> None:
 
         def span(pattern: str) -> tuple[int, int] | None:
             m = re.search(pattern, text, re.I)
-            return (m.start(), m.end()) if m else None
+            return (u16(text, m.start()), u16(text, m.end())) if m else None
 
         for key in ("no_prepayment_claim", "payment_upfront"):
             s = span(HERO_FRAGMENTS[key])
@@ -424,6 +472,17 @@ def main() -> None:
             notes.append({"key": "phone", "start": s[0], "end": s[1], "other_ads": hero_seen})
         notes.sort(key=lambda x: x["start"])
         r = results[hi]
+        hx = extractions[hi]
+        extracted = {  # what extraction read from this ad (masked), for the pipeline's first step
+            "source": hx.source,
+            "agency_name": masker.text(hx.agency_name) if hx.agency_name else None,
+            "phones": [mask_phone(p) for p in hx.phones],
+            "cards": [mask_card(c) for c in hx.cards],
+            "country_code": hx.country_code,
+            "amount": hx.amount,
+            "currency": hx.currency,
+            "asks_money": hx.asks_money,
+        }
         hero_out = {
             "id": hero["id"],
             "text": text,
@@ -433,7 +492,29 @@ def main() -> None:
             "verdict": r.risk.level,
             "flags": [{"code": f.code, "weight": f.weight} for f in r.flags],
             "notes": notes,
+            "extracted": extracted,
             "source_url": None,  # its agency is masked
+        }
+
+    # ---- the ad beside the law sheet ----
+    law_out = None
+    law_ad = next((a for a in ads if a["id"] == LAW_AD), None)
+    if law_ad:
+        li = ads.index(law_ad)
+        assert status.get(law_ad["agency_name"]) in ("not_found", "left_registry"), f"{LAW_AD}: agency in registry"
+        text = re.sub(r"\s*Axborot kanallarimizni kuzatib boring.*$", "", masker.text(law_ad["text"])).strip()
+        m = re.search(LAW_FRAGMENT, text, re.I)
+        assert m, f"{LAW_AD}: payment fragment not found"
+        law_out = {
+            "id": law_ad["id"],
+            "text": text,
+            "channel": channel_label(law_ad["channel"]),
+            "date": law_ad["updated_at"],
+            "agency": display(law_ad["agency_name"]),
+            "verdict": results[li].risk.level,
+            "flags": [{"code": f.code, "weight": f.weight} for f in results[li].flags],
+            "highlight": {"start": u16(text, m.start()), "end": u16(text, m.end())},
+            "source_url": None,
         }
 
     # ---- how the model did ----
@@ -486,10 +567,13 @@ def main() -> None:
             fp_fixes = {"commit": FP_COMMIT, "fixes": found}
 
     no_price = sum(e.amount is None for e in extractions)
+    # segment.detect looks for "eps" as a substring, so "Resepshn" (receptionist) reads as Korea EPS
+    eps_misread = sum(r.segment == "korea_eps" and (r.country is None or r.country.code != "KR") for r in results)
     limitations = [
         {"key": "price_missing", "ads": no_price, "of": n},
         {"key": "no_cards", "ads": totals["ads_with_card"], "of": n},
         {"key": "unknown_verdict", "ads": verdicts["unknown"], "of": n},
+        *([{"key": "eps_misread", "ads": eps_misread, "of": n}] if eps_misread else []),
         {"key": "few_channels", "channels": totals["channels"]},
     ]
     if path == "regex":
@@ -516,7 +600,7 @@ def main() -> None:
             "llm_ads": llm_ok,
             "regex_ads": n - llm_ok,
         },
-        "source": {
+        "files": {
             "ads": "backend/data/clean/ads.json",
             "registry": "backend/data/clean/agencies.csv",
             "revocations": "backend/data/clean/revocations.csv",
@@ -530,13 +614,17 @@ def main() -> None:
         "shared": shared,
         "samples": samples,
         "hero": hero_out,
+        "law_case": law_out,
+        "sources": sources,
         "model": model,
         "rules": rule_sources(),
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # the open-data fixture, from the backend's own GET /datasets (row counts were typed in before)
+    DATASETS_OUT.write_text(json.dumps(datasets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     get_engine().dispose()
     print(f"\npath {path} (llm {llm_ok}/{n})  verdicts {verdicts}")
-    print(f"wrote {OUT.relative_to(REPO)}")
+    print(f"wrote {OUT.relative_to(REPO)}, {DATASETS_OUT.relative_to(REPO)}")
 
 
 if __name__ == "__main__":

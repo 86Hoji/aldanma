@@ -10,7 +10,8 @@
     "api": "API",
     "menu": "Menyu",
     "close": "Menyuni yopish",
-    "primary": "Asosiy menyu"
+    "primary": "Asosiy menyu",
+    "method": "Metodika"
   },
   "cta": {
     "check": "Eʼlonni tekshirish",
@@ -32,7 +33,8 @@
     "graph": "Bogʻlanishlar grafi",
     "data": "Ochiq maʼlumotlar va API",
     "tma": "Aldanma Mini App",
-    "notFound": "Sahifa topilmadi"
+    "notFound": "Sahifa topilmadi",
+    "method": "Qanday tekshiramiz — metodika"
   },
   "risk": {
     "red": "Jiddiy xavf",
@@ -93,7 +95,38 @@
         "lex.uz",
         "AQSh Davlat departamenti J-1 roʻyxati",
         "Ishonch telefoni 1282"
-      ]
+      ],
+      "annotated": {
+        "title": "Haqiqiy eʼlon — qatorma-qator",
+        "masked": "{{channel}}, {{date}} · agentlik nomi va telefon yashirilgan",
+        "stamp": "Haqiqiy eʼlon · yashirilgan",
+        "verdict": "Tizim xulosasi",
+        "replay": "Qayta oʻqish",
+        "notes": {
+          "agency": {
+            "title": "Agentlik nomi",
+            "text": "Litsenziyalar reestrida yoʻq — barcha {{count}} ta litsenziyali agentlik bilan solishtirildi."
+          },
+          "no_prepayment_claim": {
+            "title": "“Firmaga oldindan toʻlov yoʻq”",
+            "text": "…lekin ikki qatordan keyin eʼlon baribir toʻlov soʻraydi."
+          },
+          "payment_upfront": {
+            "title": "Boshida pasport va shartnoma uchun toʻlov",
+            "text": "ZRU-501, 15-modda: agentlik pulni faqat “Xorijda ish” tizimida roʻyxatdan oʻtgan shartnoma boʻyicha, bank depoziti orqali olishi mumkin."
+          },
+          "phone": {
+            "title": "Telefon raqami",
+            "text": "Bazamizdagi yana {{count}} ta eʼlonda uchragan."
+          }
+        },
+        "sources": {
+          "registry": "gov.uz · litsenziyalar reestri",
+          "law": "lex.uz · ZRU-501, 15-modda",
+          "db": "Aldanma · eʼlonlar bazasi",
+          "text": "Eʼlonning oʻz matni"
+        }
+      }
     },
     "check": {
       "label": "Eʼlonni shu yerga tashlang",
@@ -147,14 +180,14 @@
       "title": "Har bir raqam — bazadagi yozuv, qoʻlda yozilmaydi",
       "adsChecked": "eʼlon tekshirildi",
       "adsUnlicensed": "tasi reestrda yoʻq yoki nomi koʻrsatilmagan vositachidan",
-      "adsSeriousRisk": "tasida jiddiy xavf",
+      "adsSeriousRisk": "tizim “jiddiy xavf” deb baholagan",
       "agencies": "agentlik litsenziyalar reestrida",
       "share": "Har bir katak — bitta eʼlon. Oqlari — reestrda yoʻq yoki nomi koʻrsatilmagan vositachidan: {{share}}%.",
-      "source": "Manba: Aldanma eʼlonlar bazasi va migration.gov.uz reestri"
+      "source": "Manba: yigʻilgan eʼlonlar tekshiruv tizimidan oʻtkazildi; gov.uz litsenziyalar reestri"
     },
     "law": {
       "lawLine": "Qonun pulingizni himoya qiladi.",
-      "adLine": "Kartaga oʻtkazma — himoyasiz.",
+      "adLine": "Depozitdan tashqari oldindan toʻlov — himoyasiz.",
       "doc": {
         "country": "OʻZBEKISTON RESPUBLIKASINING QONUNI",
         "name": "XUSUSIY BANDLIK AGENTLIKLARI TOʻGʻRISIDA",
@@ -178,38 +211,14 @@
         "label": "lex.uz — OʻRQ-501, 15-modda",
         "url": "https://lex.uz/docs/-3992869"
       },
-      "post": {
-        "channel": "Xorijda Ish | Vakansiyalar",
-        "initials": "XI",
-        "subscribers": "24 812 obunachi",
-        "date": "19-dekabr",
-        "lines": [
-          "🔥 Joy qolmadi! Bugun kartaga $1 500 tashlang, ertaga viza.",
-          "✈️ Bangkok, bilet bepul."
-        ],
-        "card": "💳 8600 **** **** 4417",
-        "signature": "Sardor",
-        "views": "3,4K",
-        "time": "17:05",
-        "reactions": [
-          {
-            "emoji": "🔥",
-            "count": "48"
-          },
-          {
-            "emoji": "👍",
-            "count": "31"
-          }
-        ]
-      },
-      "postCaption": "Agentning eʼloni: pul shaxsiy kartaga, shartnomasiz."
+      "adCaption": "{{channel}} kanalidagi haqiqiy eʼlon, {{date}}: reestrda yoʻq agentlikka oldindan toʻlov. Nom va telefon yashirilgan."
     },
     "story": {
       "label": "Bitta eʼlonning yoʻli",
       "beats": [
         {
           "title": "Tailandda ish, bilet bepul",
-          "text": "Telegram kanalidagi eʼlon: oylik $1 200, yotoqxona, viza — turistik."
+          "text": "Telegram kanalidagi eʼlon: yuqori oylik, yotoqxona, viza — turistik."
         },
         {
           "title": "Bangkok, keyin chegara",
@@ -222,7 +231,12 @@
       ],
       "end": "Bitta tekshiruv buni toʻxtatishi mumkin edi.",
       "source": "Manba: kun.uz, 2025-yil dekabr",
-      "sourceUrl": "https://kun.uz"
+      "sourceUrl": "https://kun.uz/en/news/2025/12/15/citizens-of-uzbekistan-kazakhstan-and-kyrgyzstan-rescued-from-human-trafficking-in-myanmar",
+      "map": {
+        "label": "Yoʻl: Toshkent → Bangkok → chegara → Myanma",
+        "border": "Chegara",
+        "myanmar": "Myanma"
+      }
     },
     "segments": {
       "title": "Toʻrt yoʻl — har birining oʻz rasmiy eshigi bor",
@@ -337,19 +351,187 @@
       "title": "Reestr — mashina oʻqiy oladigan holatda",
       "text": "Reestr, reyting, qaytarib olingan litsenziyalar va konsulliklar — ochiq datasetlar va API.",
       "cta": "Datasetlar va API",
-      "caption": "Ochiq datasetlar",
       "columns": {
         "title": "Dataset",
         "name": "Nomi",
         "rows": "Qatorlar",
         "updated": "Yangilangan",
         "files": "Yuklab olish"
+      },
+      "stats": {
+        "agencies": "litsenziyali agentlik reestrda",
+        "revocations": "litsenziya yozuvi: {{terminated}} tasi tugatilgan, {{suspended}} tasi toʻxtatilgan",
+        "revocationsShort": "litsenziya bekor qilish yozuvlari",
+        "datasets": "ochiq maʼlumotlar toʻplami",
+        "ads": "tizim tekshirgan eʼlon"
       }
     },
     "final": {
       "title": "Xavfsiz keting. Uyga qayting.",
       "lede": "Pul toʻlashdan oldin bir daqiqa ajrating: eʼlonni yuboring, qolganini biz solishtiramiz.",
-      "note": "Yashil — jiddiy firibgarlik belgilari topilmadi degani, “xavfsiz” degani emas."
+      "note": "Yashil — jiddiy firibgarlik belgilari topilmadi degani, “xavfsiz” degani emas.",
+      "route": {
+        "abroad": "Chet el",
+        "home": "Uy"
+      }
+    },
+    "steps": {
+      "title": "Siz nima qilasiz",
+      "for": "Chet elga ishga ketayotganlar, ularning ota-onalari va Work and Travel talabalari uchun.",
+      "items": [
+        {
+          "title": "Eʼlonni tashlang",
+          "text": "Telegramdan nusxa oling, skrinshot qiling yoki post havolasini yuboring.",
+          "chips": ["Matn", "Skrinshot", "Havola"]
+        },
+        {
+          "title": "Bir necha soniyada xulosa",
+          "text": "Agentlik, toʻlov shartlari, telefon va davlat — har bir belgi manbasi va sanasi bilan.",
+          "chips": ["Reestr", "Qonun", "Eʼlonlar bazasi"]
+        },
+        {
+          "title": "Keyin nima qilishni bilasiz",
+          "text": "Qonuniy yoʻl, halol narx va oilangizga yuborish uchun havola.",
+          "chips": ["Rasmiy yoʻl", "Halol narx", "Oilaga yuborish"]
+        }
+      ]
+    },
+    "pipeline": {
+      "title": "Tekshiruv qanday ishlaydi",
+      "lede": "Besh qadam, har biri ochiq manba bilan. Til modeli faqat eʼlonni oʻqiydi; xulosani yozma qoidalar chiqaradi.",
+      "stages": [
+        {
+          "title": "Ajratib olish",
+          "text": "Agentlik, telefonlar, kartalar, davlat va narx — matndan yoki skrinshotdan.",
+          "source": "LLM · regex zaxira"
+        },
+        {
+          "title": "Reestr",
+          "text": "Lotin va kirill yozuvida taxminiy moslash: litsenziyalar reestri va bekor qilingan litsenziyalar.",
+          "source": "gov.uz · {{registry}} ta litsenziyali agentlik"
+        },
+        {
+          "title": "Qonun",
+          "text": "Toʻlov shartlari ZRU-501, 15-modda bilan solishtiriladi (ZRU-1095 tahririda).",
+          "source": "lex.uz"
+        },
+        {
+          "title": "Oʻzaro tekshiruv",
+          "text": "Telefon va kartalar eʼlonlar bazasi va shikoyatlar bilan; bogʻlanishlar grafi.",
+          "source": "Eʼlonlar bazasi · {{ads}} ta eʼlon"
+        },
+        {
+          "title": "Davlat",
+          "text": "Shu yoʻnalish boʻyicha maʼlum sxemalar.",
+          "source": "Davlatlar boʻyicha ogohlantirish · {{warnings}}"
+        }
+      ],
+      "verdictTitle": "Xulosa.",
+      "verdictText": "Har bir belgi manbasi va sanasiga havola bilan.",
+      "method": "Metodika qanday ishlaydi"
+    },
+    "evidence": {
+      "title": "{{count}} ta haqiqiy eʼlonni tekshirdik",
+      "lede": "{{channels}} ta Telegram kanaldagi ochiq postlar, {{from}} – {{to}}. Har biri sizning tekshiruvingiz bilan bir xil tizimdan oʻtdi.",
+      "path": {
+        "llm": "{{model}} oʻqidi · regex zaxira bilan solishtirildi",
+        "regex": "Faqat regex zaxira — bu safar til modeli ishlatilmadi"
+      },
+      "verdicts": {
+        "title": "Tizim xulosalari"
+      },
+      "flags": {
+        "title": "Eng koʻp uchragan belgilar"
+      },
+      "channels": {
+        "title": "Kanallar boʻyicha",
+        "channel": "Kanal",
+        "ads": "Eʼlon",
+        "share": "Qizil + yuqori",
+        "kind": {
+          "state": "Rasmiy — Migratsiya agentligi",
+          "licensed": "Litsenziyali agentlik",
+          "unlicensed": "Agentlik reestrda yoʻq",
+          "mixed": "Aralash"
+        }
+      },
+      "samples": {
+        "title": "Toʻplamdagi eʼlonlar",
+        "hint": "Parchalar, yashirilgan",
+        "open": "Postni ochish",
+        "noLink": "Havolasiz",
+        "noLinkWhy": "Agentlik reestrda yoʻq, shuning uchun postga havola bermaymiz: faktlarni koʻrsatamiz, hech kimni nomlamaymiz.",
+        "noAgency": "Agentlik koʻrsatilmagan",
+        "agency": {
+          "registry": "{{name}} · reestrda bor",
+          "state": "{{name}} · davlat agentligi",
+          "not_found": "{{name}} · reestrda yoʻq",
+          "left_registry": "{{name}} · reestrdan chiqqan"
+        }
+      },
+      "cluster": {
+        "title": "Bitta raqam, {{count}} ta eʼlon",
+        "text": "Bir xil telefon {{channels}} kanalidagi {{count}} ta eʼlonda uchraydi. Hammasida {{agency}} koʻrsatilgan — u litsenziyalar reestrida yoʻq.",
+        "verdicts": "Bu eʼlonlar boʻyicha tizim xulosalari: {{list}}",
+        "others": "Reestrda yoʻq agentliklarning boshqa raqamlari",
+        "normal": "Litsenziyali agentliklar ham ofis raqamini koʻp eʼlonda ishlatadi — bu odatiy. Umumiy raqam agentlik reestrda boʻlmaganda muhim.",
+        "graph": "Bogʻlanishlar grafini ochish",
+        "numbers": "{{count}} ta raqam",
+        "perNumber": "har bir raqamdagi eʼlonlar: {{list}}"
+      },
+      "model": {
+        "title": "Model qanday ishladi",
+        "lede": "Til modeli faqat eʼlonni oʻqiydi, xulosani qoidalar chiqaradi. Bu eʼlonlarni qanchalik yaxshi oʻqigani — va hali qayerda xato qilishi.",
+        "run": "{{model}} · {{total}} ta eʼlondan {{llm}} tasini LLM oʻqidi",
+        "runRegex": "Regex zaxira · {{total}} ta eʼlon",
+        "coverage": {
+          "title": "Oʻqilgan maydonlar, {{total}} ta eʼlondan",
+          "llm": "LLM",
+          "regex": "Regex zaxira",
+          "regexOnly": "Regex zaxira",
+          "priceNote": "Narx — oʻquvchidan soʻralayotgan pul. Regex maoshni ham sanaydi, shuning uchun uning soni koʻproq, lekin yaxshiroq emas."
+        },
+        "fields": {
+          "agency_name": "Agentlik nomi",
+          "phone": "Telefon",
+          "card": "Karta raqami",
+          "country": "Davlat",
+          "price": "Soʻralgan narx"
+        },
+        "recall": {
+          "title": "Belgilarimiz bilan solishtirish",
+          "agency": "Agentlik nomi belgi bilan mos",
+          "phone": "Belgilangan telefonlarning hammasi topildi",
+          "note": "Belgilar: eʼlonlar yigʻilganda yozib olingan agentlik nomi va telefonlar."
+        },
+        "agreement": {
+          "title": "LLM va regex",
+          "text": "Ikki usul bir xil xavf darajasini bergan eʼlonlar. Regex agentlik nomini oʻqiy olmaydi, shuning uchun koʻp farq qiladi.",
+          "pairs": "Eng koʻp farqlar",
+          "none": "Oʻlchanmadi: bu safar til modeli ishlatilmadi."
+        },
+        "limits": {
+          "title": "Maʼlum cheklovlar",
+          "items": {
+            "llm_failed": "LLM {{of}} ta eʼlondan {{count}} tasida ishlamadi; ularni regex oʻqidi.",
+            "regex_no_names": "Regex agentlik nomini oʻqiy olmaydi ({{of}} ta eʼlondan {{count}} tasida nom bor).",
+            "price_missing": "{{of}} ta eʼlondan {{count}} tasida narx yoʻq: u odatda shaxsiy xabarda aytiladi.",
+            "no_cards": "{{of}} ta eʼlonning birortasida karta raqami yoʻq.",
+            "unknown_verdict": "“Aniqlanmadi”: {{count}} ta. Tizim ularni chet elda ish taklifi deb tanimadi.",
+            "eps_misread": "Koreya EPS deb oʻqilgan: {{count}} ta, chunki “eps” boshqa soʻz ichida bor (“Resepshn”). Backendga xabar berildi.",
+            "few_channels": "Bor-yoʻgʻi {{count}} ta ochiq kanal: bu toʻliq roʻyxat emas, namuna."
+          }
+        },
+        "fp": {
+          "title": "Birinchi ishga tushirishdan keyin {{count}} turdagi notoʻgʻri signal tuzatildi",
+          "items": {
+            "state_program": "Migratsiya agentligi dasturlari litsenziyasiz xususiy agentlik deb baholanardi",
+            "foreign_employer": "Toʻgʻridan-toʻgʻri yollovchi xorijiy ish beruvchidan Oʻzbekiston litsenziyasi talab qilinardi",
+            "self_match": "Bazadagi eʼlon oʻzini “boshqa eʼlonda uchragan” deb sanardi"
+          }
+        }
+      },
+      "source": "Manba: backend/data/clean/ads.json, scripts/build_evidence.py orqali app.services.check.build_result dan oʻtkazilgan, {{date}}. Telefonlarda faqat oxirgi 2 raqam koʻrinadi; reestrda yoʻq agentliklar yashirilgan."
     }
   },
   "footer": {
@@ -520,5 +702,27 @@
       "JP": "Yaponiya",
       "US": "AQSh"
     }
+  },
+  "flagCode": {
+    "payment_outside_deposit": "Toʻlov bank depozitidan tashqari",
+    "contract_not_registered": "Shartnoma haqida aytilmagan",
+    "not_in_registry": "Agentlik reestrda yoʻq",
+    "license_revoked": "Litsenziya bekor qilingan yoki toʻxtatilgan",
+    "eps_paid_selection": "Koreya EPS tanlovi uchun pul",
+    "sponsor_not_listed": "J-1 homiysi roʻyxatda yoʻq",
+    "linked_to_revoked": "Litsenziyasi bekor qilingan agentlik bilan bogʻliq",
+    "price_above_official": "Narx rasmiy toʻlovlardan ancha yuqori",
+    "payee_in_complaints": "Telefon yoki karta boshqa eʼlonlarda uchragan",
+    "tourist_visa": "Turistik viza bilan ish",
+    "no_contract": "Ketishdan oldin shartnoma yoʻq",
+    "low_rating": "Rasmiy reytingi qoniqarsiz",
+    "young_company": "Juda yangi kompaniya",
+    "time_pressure": "Shoshiltirish",
+    "free_ticket": "“Bilet bepul” vaʼdasi",
+    "personal_card": "Pul shaxsiy kartaga, naqd yoki kriptoda",
+    "trap_country": "Maʼlum tuzoq yoʻnalishi"
+  },
+  "flagVariant": {
+    "noAgencyNamed": "Eʼlonda agentlik nomi va litsenziyasi yoʻq"
   }
 }

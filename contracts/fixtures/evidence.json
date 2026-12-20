@@ -7,7 +7,7 @@
     "llm_ads": 130,
     "regex_ads": 0
   },
-  "source": {
+  "files": {
     "ads": "backend/data/clean/ads.json",
     "registry": "backend/data/clean/agencies.csv",
     "revocations": "backend/data/clean/revocations.csv",
@@ -33,26 +33,26 @@
   },
   "verdicts": {
     "red": 33,
-    "high": 20,
-    "medium": 53,
-    "green": 15,
-    "unknown": 9
+    "high": 24,
+    "medium": 50,
+    "green": 13,
+    "unknown": 10
   },
   "flags": [
     {
       "code": "low_rating",
       "weight": "medium",
-      "count": 59
+      "count": 58
+    },
+    {
+      "code": "not_in_registry",
+      "weight": "high",
+      "count": 34
     },
     {
       "code": "payee_in_complaints",
       "weight": "high",
       "count": 33
-    },
-    {
-      "code": "not_in_registry",
-      "weight": "high",
-      "count": 30
     },
     {
       "code": "time_pressure",
@@ -65,22 +65,22 @@
       "count": 23
     },
     {
-      "code": "contract_not_registered",
+      "code": "free_ticket",
       "weight": "medium",
-      "count": 4
+      "count": 5
     },
     {
-      "code": "free_ticket",
+      "code": "contract_not_registered",
       "weight": "medium",
       "count": 3
     },
     {
-      "code": "payment_outside_deposit",
+      "code": "eps_paid_selection",
       "weight": "red",
-      "count": 2
+      "count": 1
     },
     {
-      "code": "eps_paid_selection",
+      "code": "payment_outside_deposit",
       "weight": "red",
       "count": 1
     }
@@ -92,11 +92,11 @@
       "kind": "licensed",
       "ads": 37,
       "red": 0,
-      "high": 12,
-      "medium": 23,
+      "high": 15,
+      "medium": 20,
       "green": 0,
       "unknown": 2,
-      "red_high_share": 0.3243
+      "red_high_share": 0.4054
     },
     {
       "channel": "@imir••••",
@@ -116,11 +116,11 @@
       "kind": "state",
       "ads": 26,
       "red": 0,
-      "high": 2,
-      "medium": 5,
-      "green": 15,
+      "high": 3,
+      "medium": 6,
+      "green": 13,
       "unknown": 4,
-      "red_high_share": 0.0769
+      "red_high_share": 0.1154
     },
     {
       "channel": "@turonworld",
@@ -129,9 +129,9 @@
       "ads": 26,
       "red": 0,
       "high": 1,
-      "medium": 24,
+      "medium": 23,
       "green": 0,
-      "unknown": 1,
+      "unknown": 2,
       "red_high_share": 0.0385
     },
     {
@@ -162,8 +162,8 @@
       },
       "agencies": 1,
       "levels": {
-        "medium": 22,
-        "high": 10,
+        "medium": 19,
+        "high": 13,
         "unknown": 1
       }
     },
@@ -181,8 +181,8 @@
       },
       "agencies": 1,
       "levels": {
-        "medium": 17,
-        "high": 7
+        "medium": 15,
+        "high": 9
       }
     },
     {
@@ -216,8 +216,8 @@
       },
       "agencies": 1,
       "levels": {
-        "medium": 20,
-        "unknown": 1,
+        "medium": 19,
+        "unknown": 2,
         "high": 1
       }
     },
@@ -235,8 +235,8 @@
       },
       "agencies": 1,
       "levels": {
-        "medium": 13,
-        "high": 7
+        "medium": 12,
+        "high": 8
       }
     },
     {
@@ -321,9 +321,9 @@
       },
       "agencies": 1,
       "levels": {
-        "green": 2,
+        "green": 1,
         "high": 1,
-        "medium": 1
+        "medium": 2
       }
     },
     {
@@ -357,8 +357,8 @@
       },
       "agencies": 1,
       "levels": {
-        "green": 2,
-        "medium": 1
+        "green": 1,
+        "medium": 2
       }
     },
     {
@@ -453,10 +453,10 @@
       "source_url": null
     },
     {
-      "id": "ad_interworkuz_367",
-      "excerpt": "🇩🇪 Germaniyada qassoblar va go‘sht mahsulotlarini qadoqlash bo‘yicha ish!📌 Ish jarayoni: go‘shtni bo‘laklash, qayta ishlash va tayyor mahsulotlarni qadoqlash.💶 Oylik maosh — 1700 € dan boshlab ❌…",
+      "id": "ad_interworkuz_337",
+      "excerpt": "🇮🇱 Isroilda ishlash istagida bo‘lgan fuqarolar diqqatiga!25, 26, 27 - Sentabr kunlari Toshkent shahrida Isroil ish beruvchilari ishtirokida qurilish sohasi mutaxassislari uchun amaliy imtihon va…",
       "channel": "@interworkuz",
-      "date": "2026-12-19",
+      "date": "2026-09-18",
       "verdict": "high",
       "flags": [
         {
@@ -477,7 +477,7 @@
         "status": "registry",
         "masked": false
       },
-      "source_url": "https://t.me/interworkuz/367"
+      "source_url": "https://t.me/interworkuz/337"
     },
     {
       "id": "ad_turonworld_8282",
@@ -507,10 +507,10 @@
       "source_url": "https://t.me/turonworld/8282"
     },
     {
-      "id": "ad_interworkuz_337",
-      "excerpt": "🇮🇱 Isroilda ishlash istagida bo‘lgan fuqarolar diqqatiga!25, 26, 27 - Sentabr kunlari Toshkent shahrida Isroil ish beruvchilari ishtirokida qurilish sohasi mutaxassislari uchun amaliy imtihon va…",
+      "id": "ad_interworkuz_344",
+      "excerpt": "⚠️ Vizangiz 1–2 yildan beri chiqmayaptimi?Har kuni shunday muammo bilan murojaat qilayotgan insonlar bor: boshqa tashkilotga to‘lov qilingan, ammo viza jarayoni qayergacha yetgani…",
       "channel": "@interworkuz",
-      "date": "2026-09-18",
+      "date": "2026-12-19",
       "verdict": "medium",
       "flags": [
         {
@@ -527,13 +527,13 @@
         "status": "registry",
         "masked": false
       },
-      "source_url": "https://t.me/interworkuz/337"
+      "source_url": "https://t.me/interworkuz/344"
     },
     {
-      "id": "ad_turonworld_8237",
-      "excerpt": "#Germaniya #Andijon_Ofis🇩🇪 GERMANIYADAN XUSHXABAR!🔥 Fura haydovchilari uchun vizalar chiqishni boshladi!✅ Vizalarning asosiy qismi yanvar oyida chiqishi kutilmoqda.🚛 Germaniyada fura haydovchisi…",
+      "id": "ad_turonworld_8279",
+      "excerpt": "🔴🔴🔴 #Turkiya #Toshkent_Ofis😀🔡🔡😀🔡 🔡😀🔡🔡🔡🇹🇷 Turkiyada rasmiy ish!📣 Yirik qurilish kompaniyasida malakali mutaxassislar uchun ishga qabul boshlandi!👤 Bo‘sh ish o‘rinlari:• Trubomontajchi• Argonchi (TIG…",
       "channel": "@turonworld",
-      "date": "2026-12-15",
+      "date": "2026-12-19",
       "verdict": "medium",
       "flags": [
         {
@@ -543,6 +543,10 @@
         {
           "code": "time_pressure",
           "weight": "medium"
+        },
+        {
+          "code": "free_ticket",
+          "weight": "medium"
         }
       ],
       "agency": {
@@ -550,7 +554,7 @@
         "status": "registry",
         "masked": false
       },
-      "source_url": "https://t.me/turonworld/8237"
+      "source_url": "https://t.me/turonworld/8279"
     },
     {
       "id": "ad_migratsiyaagentligi_16363",
@@ -583,7 +587,7 @@
   ],
   "hero": {
     "id": "ad_migratsiya_uzbekistan_8667",
-    "text": "🇧🇬 BOLGARIYADA ISH BOR! 🇧🇬EVRO_G••••• | Mehmonxonalarda mavsumiy ish☑ Kerakli lavozimlar:🍳 Povar yordamchisi🛎 Resepshn🌿 Bog’bon🍽 Ofitsiant🧹 Xona yig’ishtiruvchi💰 Oylik maosh: 800–1200 $📅 Muddat: 3 oy🛏 Yotoq joy beriladi🍲 Ovqat beriladi🚫 Firmaga oldindan to’lov yo’q👥 Yosh chegarasi: 18–55 yosh📋 Sizdan faqat boshida pasport va shartnoma uchun tolov☎️ Murojat uchun  @yevropaga••••••••@euro_gl•••••••+998 •• ••• •• 11",
+    "text": "🇧🇬 BOLGARIYADA ISH BOR! 🇧🇬EVRO_G••••• | Mehmonxonalarda mavsumiy ish☑ Kerakli lavozimlar:🍳 Povar yordamchisi🛎 Resepshn🌿 Bog’bon🍽 Ofitsiant🧹 Xona yig’ishtiruvchi💰 Oylik maosh: 800–1200 $📅 Muddat: 3 oy🛏 Yotoq joy beriladi🍲 Ovqat beriladi🚫 Firmaga oldindan to’lov yo’q👥 Yosh chegarasi: 18–55 yosh📋 Sizdan faqat boshida pasport va shartnoma uchun tolov☎️ Murojat uchun  @yevropaga••••••••@euro_g••••••••+998 •• ••• •• 11",
     "channel": "@MIGRATSIYA_UZBEKISTAN",
     "date": "2026-12-12",
     "agency": {
@@ -609,35 +613,90 @@
     "notes": [
       {
         "key": "agency",
-        "start": 26,
-        "end": 37,
+        "start": 30,
+        "end": 41,
         "status": "not_found"
       },
       {
         "key": "no_prepayment_claim",
-        "start": 237,
-        "end": 265
+        "start": 251,
+        "end": 279
       },
       {
         "key": "payment_upfront",
-        "start": 302,
-        "end": 348
+        "start": 318,
+        "end": 364
       },
       {
         "key": "phone",
-        "start": 399,
-        "end": 416,
+        "start": 415,
+        "end": 432,
         "other_ads": 5
       }
     ],
+    "extracted": {
+      "source": "llm",
+      "agency_name": "EVRO_G•••••",
+      "phones": [
+        "+998 •• ••• •• 11"
+      ],
+      "cards": [],
+      "country_code": "BG",
+      "amount": null,
+      "currency": null,
+      "asks_money": true
+    },
     "source_url": null
+  },
+  "law_case": {
+    "id": "ad_migratsiya_uzbekistan_8622",
+    "text": "🇭🇷 XORVATIYAGA ISHGA TAKLIF! 🏗 QURILISH SOHASIDA ISH!Yevropada ishlashni xohlaysizmi? Unda bu imkoniyat aynan siz uchun!Ish shartlari:● 👷 Yosh chegarasi: 18 yoshdan 55 yoshgacha● 💶 Ish haqi: soatiga 7€ – 8€● ⏰ Ish vaqti: kuniga 8–10 soat● 🏗 Ish turi: qurilish ishlari● 📄 Hujjat: faqat 1 dona pasport yetarli🔴🔴 Priglasitelniyga oldindan tolov yoq. Priglasitelniy keganidan kegin tolov boladi faqat Firma bilan shartnomaga 500 ming som oldindan tolov bor 🔴🔴📋talablar ishga masulyat bilan qarashlik 🏠sharoitlari yotoq joy bilan taminlanadi 1 maxal ovqat ish joyiga borib kelish uchun transport EURO_G••••• 🌍🇪🇺 Yevropada ishlash imkoniyatini qo‘ldan boy bermang!📩 Murojaat va batafsil ma’lumot uchun biz bilan bog‘laning! +998 •• ••• •• 86@yevropaga••••••••@euro_g•••••••••••• G•••••-KELAJAGINGIZ SARI ISHONCHLI QADAM",
+    "channel": "@MIGRATSIYA_UZBEKISTAN",
+    "date": "2026-11-30",
+    "agency": {
+      "name": "EURO_G•••••",
+      "status": "not_found",
+      "masked": true
+    },
+    "verdict": "red",
+    "flags": [
+      {
+        "code": "not_in_registry",
+        "weight": "red"
+      },
+      {
+        "code": "payment_outside_deposit",
+        "weight": "red"
+      },
+      {
+        "code": "payee_in_complaints",
+        "weight": "high"
+      }
+    ],
+    "highlight": {
+      "start": 406,
+      "end": 461
+    },
+    "source_url": null
+  },
+  "sources": {
+    "registry_agencies": 50,
+    "registry_ever": 57,
+    "revocation_records": 9,
+    "revocation_agencies": 9,
+    "revocations_terminated": 7,
+    "revocations_suspended": 2,
+    "agencies_revoked_status": 7,
+    "j1_sponsors": 37,
+    "ratings": 47,
+    "country_warnings": 2
   },
   "model": {
     "coverage": [
       {
         "field": "agency_name",
-        "ads": 93,
-        "share": 0.7154
+        "ads": 90,
+        "share": 0.6923
       },
       {
         "field": "phone",
@@ -651,8 +710,8 @@
       },
       {
         "field": "country",
-        "ads": 118,
-        "share": 0.9077
+        "ads": 116,
+        "share": 0.8923
       },
       {
         "field": "price",
@@ -689,8 +748,8 @@
     ],
     "agency_recall": {
       "labelled": 125,
-      "matched": 73,
-      "share": 0.584
+      "matched": 71,
+      "share": 0.568
     },
     "phone_recall": {
       "labelled": 103,
@@ -699,8 +758,8 @@
     },
     "agreement": {
       "ads": 130,
-      "same_level": 50,
-      "share": 0.3846,
+      "same_level": 52,
+      "share": 0.4,
       "regex_levels": {
         "red": 29,
         "high": 52,
@@ -712,7 +771,7 @@
         {
           "llm": "medium",
           "regex": "high",
-          "ads": 30
+          "ads": 27
         },
         {
           "llm": "red",
@@ -722,17 +781,17 @@
         {
           "llm": "high",
           "regex": "high",
-          "ads": 15
+          "ads": 18
         },
         {
           "llm": "medium",
           "regex": "unknown",
-          "ads": 15
+          "ads": 14
         },
         {
           "llm": "green",
           "regex": "green",
-          "ads": 12
+          "ads": 11
         },
         {
           "llm": "red",
@@ -742,12 +801,12 @@
         {
           "llm": "medium",
           "regex": "green",
-          "ads": 6
+          "ads": 7
         },
         {
           "llm": "unknown",
           "regex": "high",
-          "ads": 4
+          "ads": 5
         },
         {
           "llm": "unknown",
@@ -760,18 +819,18 @@
           "ads": 3
         },
         {
-          "llm": "green",
-          "regex": "high",
-          "ads": 3
-        },
-        {
           "llm": "high",
           "regex": "unknown",
-          "ads": 2
+          "ads": 3
         },
         {
           "llm": "medium",
           "regex": "red",
+          "ads": 2
+        },
+        {
+          "llm": "green",
+          "regex": "high",
           "ads": 2
         },
         {
@@ -802,7 +861,12 @@
       },
       {
         "key": "unknown_verdict",
-        "ads": 9,
+        "ads": 10,
+        "of": 130
+      },
+      {
+        "key": "eps_misread",
+        "ads": 2,
         "of": 130
       },
       {

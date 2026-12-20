@@ -10,7 +10,7 @@ import { ease, reveal, staggerChildren, viewportOnce } from '@/styles/motion';
  * The round trip: out from Tashkent along the upper arc, back home along the lower one.
  * Draws once in view — the promise of the headline, "and come back home".
  */
-function RoundTrip({ still }: { still: boolean }) {
+function RoundTrip({ still, abroad, home }: { still: boolean; abroad: string; home: string }) {
   const out = 'M70 250 C 170 60, 420 40, 520 150';
   const back = 'M520 150 C 470 260, 250 330, 82 262';
   const draw = (delay: number) =>
@@ -23,7 +23,7 @@ function RoundTrip({ still }: { still: boolean }) {
           transition: { duration: 1.5, delay, ease: ease.inOutSoft },
         };
   return (
-    <svg viewBox="0 0 600 340" fill="none" aria-hidden className="h-full w-full">
+    <svg viewBox="0 0 640 340" fill="none" aria-hidden className="h-auto w-full">
       <motion.path
         d={out}
         stroke="var(--color-on-band)"
@@ -61,6 +61,12 @@ function RoundTrip({ still }: { still: boolean }) {
       >
         TAS
       </text>
+      <text x="58" y="316" className="text-[14px]" fill="var(--color-on-band)">
+        {home}
+      </text>
+      <text x="538" y="146" className="text-[14px]" fill="var(--color-on-band-muted)">
+        {abroad}
+      </text>
     </svg>
   );
 }
@@ -72,18 +78,11 @@ export default function FinalCta() {
   return (
     <section
       aria-labelledby="final-title"
-      className="band relative overflow-hidden pt-(--space-section) pb-[calc(var(--space-section)*0.8)]"
+      className="band relative overflow-hidden py-[calc(var(--space-section)*0.75)]"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-1/2 right-[-1%] hidden w-[50%] -translate-y-1/2 opacity-80 xl:block"
-      >
-        <RoundTrip still={still} />
-      </div>
-
-      <Container>
+      <Container className="grid items-center gap-x-12 gap-y-10 lg:grid-cols-12">
         <motion.div
-          className="relative max-w-3xl"
+          className="relative lg:col-span-7"
           variants={staggerChildren(0.08)}
           initial="hidden"
           whileInView="visible"
@@ -104,6 +103,14 @@ export default function FinalCta() {
             </Button>
           </motion.div>
         </motion.div>
+        {/* Out and back: the route ends at home. */}
+        <div aria-hidden className="hidden opacity-90 lg:col-span-5 lg:block">
+          <RoundTrip
+            still={still}
+            abroad={t('landing.final.route.abroad')}
+            home={t('landing.final.route.home')}
+          />
+        </div>
       </Container>
     </section>
   );

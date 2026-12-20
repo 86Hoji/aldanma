@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Container } from '@/components/ui/Container';
+import { StoryRoute } from './StoryRoute';
 
 interface Beat {
   title: string;
@@ -87,17 +88,26 @@ export default function Story() {
           <h2 id="story-title" className="sr-only">
             {t('landing.story.label')}
           </h2>
-          <ol className="space-y-10 border-l-2 border-primary/30 pl-8">
-            {beats.map((beat) => (
-              <li key={beat.title}>
-                <p className="font-display text-[clamp(1.5rem,0.9rem+2.4vw,3.25rem)] leading-[1.12] font-semibold tracking-[-0.02em] text-ink">
-                  {beat.title}
-                </p>
-                <p className="mt-3 max-w-xl text-lg leading-relaxed text-ink-muted">{beat.text}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-14">{closing}</div>
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <ol className="space-y-10 border-l-2 border-primary/30 pl-8">
+                {beats.map((beat) => (
+                  <li key={beat.title}>
+                    <p className="font-display text-[clamp(1.5rem,0.9rem+2.4vw,3.25rem)] leading-[1.12] font-semibold tracking-[-0.02em] text-ink">
+                      {beat.title}
+                    </p>
+                    <p className="mt-3 max-w-xl text-lg leading-relaxed text-ink-muted">
+                      {beat.text}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-14">{closing}</div>
+            </div>
+            <div className="lg:col-span-5">
+              <StoryRoute progress={null} arrive={ARRIVE} />
+            </div>
+          </div>
         </Container>
       </section>
     );
@@ -110,25 +120,32 @@ export default function Story() {
           <h2 id="story-title" className="sr-only">
             {t('landing.story.label')}
           </h2>
-          <div className="relative">
-            {/* The route so far: a line drawn by the scroll, through each beat's dot. */}
-            <div
-              aria-hidden
-              className="absolute top-[0.9em] bottom-24 left-[0.3125rem] w-px bg-line sm:left-[0.40625rem]"
-            >
-              <motion.div className="h-full origin-top bg-primary/70" style={{ scaleY: line }} />
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="relative lg:col-span-7">
+              {/* The route so far: a line drawn by the scroll, through each beat's dot. */}
+              <div
+                aria-hidden
+                className="absolute top-[0.9em] bottom-24 left-[0.3125rem] w-px bg-line sm:left-[0.40625rem]"
+              >
+                <motion.div className="h-full origin-top bg-primary/70" style={{ scaleY: line }} />
+              </div>
+              <ol className="space-y-8 sm:space-y-12">
+                {beats.map((beat, i) => (
+                  <BeatLine key={beat.title} beat={beat} index={i} progress={scrollYProgress} />
+                ))}
+              </ol>
+              <motion.div
+                style={{ opacity: endOpacity, y: endY }}
+                className="mt-10 pl-9 sm:mt-16 sm:pl-14"
+              >
+                {closing}
+              </motion.div>
             </div>
-            <ol className="space-y-8 sm:space-y-12">
-              {beats.map((beat, i) => (
-                <BeatLine key={beat.title} beat={beat} index={i} progress={scrollYProgress} />
-              ))}
-            </ol>
-            <motion.div
-              style={{ opacity: endOpacity, y: endY }}
-              className="mt-10 pl-9 sm:mt-16 sm:pl-14"
-            >
-              {closing}
-            </motion.div>
+            {/* The same path on a map, drawn beat by beat. Wide screens only: on a phone the
+              sticky panel has no room for both. */}
+            <div aria-hidden className="hidden lg:col-span-5 lg:block">
+              <StoryRoute progress={scrollYProgress} arrive={ARRIVE} />
+            </div>
           </div>
         </Container>
       </div>
