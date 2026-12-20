@@ -220,3 +220,10 @@ def test_foreign_employer_hiring_directly_needs_no_uzbek_licence(client, fake_ll
     body = post(client, "QATAR AIRWAYS Customer Service Agent lavozimiga ishga taklif etmoqda").json()
     assert "not_in_registry" not in {f["code"] for f in body["flags"]}
     assert "ish beruvchi" in next(f for f in body["facts"] if f["key"] == "registry")["text"]
+
+
+def test_reception_job_in_bulgaria_is_not_korea_eps():
+    ex = extract_regex("BOLGARIYADA ISH BOR! Resepshn, ofitsiant. Sizdan faqat boshida pasport va shartnoma uchun tolov")
+    assert detect(ex.model_copy(update={"segment": "korea_eps", "country_code": "BG"})) == "labor_agency"
+    eps = extract_regex("Koreyaga EPS-TOPIK orqali ishga, tanlovga yordam 1200$")
+    assert detect(eps) == "korea_eps"
