@@ -13,6 +13,7 @@ import type {
   CheckResult,
   CountryCard,
   Dataset,
+  Evidence,
   FamilyInvite,
   FamilyMe,
   FamilyShareRequest,
@@ -39,6 +40,7 @@ type FixtureName =
   | 'stats'
   | 'agencies_search'
   | 'datasets'
+  | 'evidence'
   | 'meta';
 
 const fixtureFiles = import.meta.glob<unknown>('@contracts/fixtures/*.json', {
@@ -234,6 +236,11 @@ export async function getStats(): Promise<Stats> {
 export async function getDatasets(): Promise<Dataset[]> {
   await latency();
   return fixture<Dataset[]>('datasets');
+}
+
+export async function getEvidence(): Promise<Evidence> {
+  await latency();
+  return fixture<Evidence>('evidence');
 }
 
 export async function getMeta(): Promise<Meta> {

@@ -10,7 +10,8 @@
     "api": "API",
     "menu": "Menu",
     "close": "Close menu",
-    "primary": "Main menu"
+    "primary": "Main menu",
+    "method": "Method"
   },
   "cta": {
     "check": "Check an ad",
@@ -32,7 +33,8 @@
     "graph": "Link graph",
     "data": "Open data and API",
     "tma": "Aldanma Mini App",
-    "notFound": "Page not found"
+    "notFound": "Page not found",
+    "method": "How we check — method"
   },
   "risk": {
     "red": "Serious risk",
@@ -88,7 +90,39 @@
       "title": "We don't say “don't go”. We show how to go safely.",
       "lede": "Send the ad — we check the agency against the registry and the payment against the law. Free.",
       "sourcesLabel": "Open sources the check relies on",
-      "sources": ["Migration Agency registry", "lex.uz", "US State Dept J-1 list", "Hotline 1282"]
+      "sources": ["Migration Agency registry", "lex.uz", "US State Dept J-1 list", "Hotline 1282"],
+      "annotated": {
+        "title": "A real ad, read line by line",
+        "masked": "From {{channel}}, {{date}} · agency name and phone masked",
+        "stamp": "Real ad · masked",
+        "verdict": "Engine verdict",
+        "replay": "Read again",
+        "notes": {
+          "agency": {
+            "title": "Agency name",
+            "text": "Not in the licence registry — checked against all {{count}} licensed agencies."
+          },
+          "no_prepayment_claim": {
+            "title": "“No prepayment to the firm”",
+            "text": "…and two lines later the ad asks for a payment anyway."
+          },
+          "payment_upfront": {
+            "title": "Payment at the start, for passport and contract",
+            "text": "ZRU-501, art. 15: an agency may take money only under a contract registered in “Xorijda ish”, through a bank deposit."
+          },
+          "phone": {
+            "title": "Phone number",
+            "text_one": "Found in {{count}} other ad in our database.",
+            "text_other": "Found in {{count}} other ads in our database."
+          }
+        },
+        "sources": {
+          "registry": "gov.uz · licence registry",
+          "law": "lex.uz · ZRU-501, art. 15",
+          "db": "Aldanma · ad database",
+          "text": "The ad's own text"
+        }
+      }
     },
     "check": {
       "label": "Paste the ad here",
@@ -142,14 +176,14 @@
       "title": "Every number is a database record, not text on a website",
       "adsChecked": "ads checked",
       "adsUnlicensed": "from a middleman not in the registry or with no name",
-      "adsSeriousRisk": "with serious risk",
+      "adsSeriousRisk": "rated “serious risk” by the engine",
       "agencies": "agencies in the licence registry",
       "share": "Each cell is one ad. White ones are from a middleman not in the registry or with no name: {{share}}%.",
-      "source": "Source: Aldanma ad database and the migration.gov.uz registry"
+      "source": "Source: the collected ads run through the check engine, and the gov.uz licence registry"
     },
     "law": {
       "lawLine": "The law protects your money.",
-      "adLine": "A card transfer has no protection.",
+      "adLine": "An upfront payment outside the deposit has no protection.",
       "doc": {
         "country": "LAW OF THE REPUBLIC OF UZBEKISTAN",
         "name": "ON PRIVATE EMPLOYMENT AGENCIES",
@@ -174,38 +208,14 @@
         "label": "lex.uz — ZRU-501, article 15",
         "url": "https://lex.uz/docs/3992894"
       },
-      "post": {
-        "channel": "Xorijda Ish | Jobs",
-        "initials": "XI",
-        "subscribers": "24,812 subscribers",
-        "date": "19 December",
-        "lines": [
-          "🔥 No places left! Send $1,500 to the card today, visa tomorrow.",
-          "✈️ Bangkok, free ticket."
-        ],
-        "card": "💳 8600 **** **** 4417",
-        "signature": "Sardor",
-        "views": "3.4K",
-        "time": "17:05",
-        "reactions": [
-          {
-            "emoji": "🔥",
-            "count": "48"
-          },
-          {
-            "emoji": "👍",
-            "count": "31"
-          }
-        ]
-      },
-      "postCaption": "An agent's ad: money to a personal card, no contract."
+      "adCaption": "A real ad from {{channel}}, {{date}}: payment upfront to an agency that is not in the registry. Name and phone masked."
     },
     "story": {
       "label": "The path of one ad",
       "beats": [
         {
           "title": "Job in Thailand, free ticket",
-          "text": "An ad in a Telegram channel: salary $1,200, dormitory, a tourist visa."
+          "text": "An ad in a Telegram channel: a high salary, a dormitory, a tourist visa."
         },
         {
           "title": "Bangkok, then the border",
@@ -218,7 +228,12 @@
       ],
       "end": "One check could have stopped this.",
       "source": "Source: kun.uz, December 2025",
-      "sourceUrl": "https://kun.uz"
+      "sourceUrl": "https://kun.uz/en/news/2025/12/15/citizens-of-uzbekistan-kazakhstan-and-kyrgyzstan-rescued-from-human-trafficking-in-myanmar",
+      "map": {
+        "label": "The route: Tashkent → Bangkok → the border → Myanmar",
+        "border": "Border",
+        "myanmar": "Myanmar"
+      }
     },
     "segments": {
       "title": "Four roads — each has its own official door",
@@ -334,19 +349,191 @@
       "title": "The registry — machine-readable",
       "text": "Registry, ratings, revoked licences and consulates — open datasets and an API.",
       "cta": "Datasets and API",
-      "caption": "Open datasets",
       "columns": {
         "title": "Dataset",
         "name": "Name",
         "rows": "Rows",
         "updated": "Updated",
         "files": "Download"
+      },
+      "stats": {
+        "agencies": "licensed agencies in the registry",
+        "revocations": "licence records: {{terminated}} terminated, {{suspended}} suspended",
+        "revocationsShort": "licence revocation records",
+        "datasets": "open datasets",
+        "ads": "ads checked by the engine"
       }
     },
     "final": {
       "title": "Go safely. Come back home.",
       "lede": "Take a minute before you pay: send the ad, we'll check the rest.",
-      "note": "Green means no serious signs of fraud were found — not “safe”."
+      "note": "Green means no serious signs of fraud were found — not “safe”.",
+      "route": {
+        "abroad": "Abroad",
+        "home": "Home"
+      }
+    },
+    "steps": {
+      "title": "What you do",
+      "for": "For people going abroad to work, their parents, and Work and Travel students.",
+      "items": [
+        {
+          "title": "Paste the ad",
+          "text": "Copy it from Telegram, take a screenshot, or send the post link.",
+          "chips": ["Text", "Screenshot", "Link"]
+        },
+        {
+          "title": "Get a verdict in seconds",
+          "text": "Agency, payment terms, phone and destination — each sign with its source and date.",
+          "chips": ["Registry", "Law", "Ad database"]
+        },
+        {
+          "title": "Know what to do next",
+          "text": "The legal route, an honest price, and a link to send to your family.",
+          "chips": ["Official route", "Honest price", "Send to family"]
+        }
+      ]
+    },
+    "pipeline": {
+      "title": "How the check works",
+      "lede": "Five steps, each against an open source. The language model only reads the ad; the verdict comes from written rules.",
+      "stages": [
+        {
+          "title": "Extract",
+          "text": "Agency, phones, cards, country and price — from the text or a screenshot.",
+          "source": "LLM · regex fallback"
+        },
+        {
+          "title": "Registry",
+          "text": "Fuzzy match in Latin and Cyrillic against the licence registry and revoked licences.",
+          "source": "gov.uz · {{registry}} licensed agencies"
+        },
+        {
+          "title": "Law",
+          "text": "Payment terms against ZRU-501, art. 15 (as amended by ZRU-1095).",
+          "source": "lex.uz"
+        },
+        {
+          "title": "Cross-check",
+          "text": "Phones and cards against our ad database and complaints; the link graph.",
+          "source": "Ad database · {{ads}} ads"
+        },
+        {
+          "title": "Country",
+          "text": "Known schemes for the destination.",
+          "source": "Country warnings · {{warnings}}"
+        }
+      ],
+      "verdictTitle": "Verdict.",
+      "verdictText": "Every flag links to its source and its date.",
+      "method": "How the method works"
+    },
+    "evidence": {
+      "title_one": "We checked {{count}} real ad",
+      "title_other": "We checked {{count}} real ads",
+      "lede": "Public posts from {{channels}} Telegram channels, {{from}} – {{to}}. Every one went through the same engine as your check.",
+      "path": {
+        "llm": "Read by {{model}} · compared with the regex fallback",
+        "regex": "Regex fallback only — no language model in this run"
+      },
+      "verdicts": {
+        "title": "Engine verdicts"
+      },
+      "flags": {
+        "title": "Most frequent signs"
+      },
+      "channels": {
+        "title": "By channel",
+        "channel": "Channel",
+        "ads": "Ads",
+        "share": "Red + high",
+        "kind": {
+          "state": "Official — Migration Agency",
+          "licensed": "Licensed agency",
+          "unlicensed": "Agency not in the registry",
+          "mixed": "Mixed"
+        }
+      },
+      "samples": {
+        "title": "Ads from the set",
+        "hint": "Excerpts, masked",
+        "open": "Open the post",
+        "noLink": "No link",
+        "noLinkWhy": "The agency is not in the registry, so we don't link the post: we show the facts and name no one.",
+        "noAgency": "No agency named",
+        "agency": {
+          "registry": "{{name}} · in the registry",
+          "state": "{{name}} · state agency",
+          "not_found": "{{name}} · not in the registry",
+          "left_registry": "{{name}} · left the registry"
+        }
+      },
+      "cluster": {
+        "title_one": "One number, {{count}} ad",
+        "title_other": "One number, {{count}} ads",
+        "text_one": "The same phone appears in {{count}} ad in {{channels}}. It names {{agency}}, which is not in the licence registry.",
+        "text_other": "The same phone appears in {{count}} ads in {{channels}}. Every one names {{agency}}, which is not in the licence registry.",
+        "verdicts": "Engine verdicts for these ads: {{list}}",
+        "others": "Other numbers of agencies outside the registry",
+        "normal": "Licensed agencies reuse their office numbers too — that is normal. A shared number matters when the agency is not in the registry.",
+        "graph": "Open the link graph",
+        "numbers_one": "{{count}} number",
+        "numbers_other": "{{count}} numbers",
+        "perNumber": "ads per number: {{list}}"
+      },
+      "model": {
+        "title": "How the model did",
+        "lede": "The language model only reads the ad; rules decide. Here is how well it read these ads — and where it still goes wrong.",
+        "run": "{{model}} · {{llm}} of {{total}} ads read by the LLM",
+        "runRegex": "Regex fallback · {{total}} ads",
+        "coverage": {
+          "title": "Fields read, out of {{total}} ads",
+          "llm": "LLM",
+          "regex": "Regex fallback",
+          "regexOnly": "Regex fallback",
+          "priceNote": "Price = money the reader is asked to pay. Regex also counts salaries, so its number is higher, not better."
+        },
+        "fields": {
+          "agency_name": "Agency name",
+          "phone": "Phone",
+          "card": "Card number",
+          "country": "Country",
+          "price": "Price asked"
+        },
+        "recall": {
+          "title": "Against our labels",
+          "agency": "Agency name matches the label",
+          "phone": "All labelled phones found",
+          "note": "Labels: the agency and phones written down when the ads were collected."
+        },
+        "agreement": {
+          "title": "LLM vs regex",
+          "text": "Same verdict level from both extraction paths. Regex can't read agency names, so it often disagrees.",
+          "pairs": "Most common differences",
+          "none": "Not measured: this run had no language model."
+        },
+        "limits": {
+          "title": "Known limitations",
+          "items": {
+            "llm_failed": "The LLM failed on {{count}} of {{of}} ads; regex read them instead.",
+            "regex_no_names": "Regex can't read agency names ({{count}} of {{of}} ads name one).",
+            "price_missing": "{{count}} of {{of}} ads state no price: it is usually discussed in private messages.",
+            "no_cards": "No card numbers in any of the {{of}} ads.",
+            "unknown_verdict": "“Not determined”: {{count}}. The engine did not recognise these as job offers abroad.",
+            "eps_misread": "Read as Korea EPS: {{count}}, because “eps” sits inside another word (“Resepshn”). Reported to the backend.",
+            "few_channels": "Only {{count}} public channels: a sample, not a census."
+          }
+        },
+        "fp": {
+          "title": "{{count}} kinds of false positive fixed after the first run",
+          "items": {
+            "state_program": "State Migration Agency programs were judged as unlicensed private agencies",
+            "foreign_employer": "Foreign employers hiring directly were asked for an Uzbek licence",
+            "self_match": "An ad already in the database counted itself as “seen in another ad”"
+          }
+        }
+      },
+      "source": "Source: backend/data/clean/ads.json, run through app.services.check.build_result by scripts/build_evidence.py on {{date}}. Phones show only the last 2 digits; agencies outside the registry are masked."
     }
   },
   "footer": {
@@ -410,9 +597,10 @@
     "lede": "The Migration Agency registry, ratings, revoked licences, J-1 sponsors and consulates — in one machine-readable dataset. Free, with an open API.",
     "stats": {
       "agencies": "Agencies in the registry",
-      "revoked": "Revoked licences",
+      "revoked": "Licences revoked",
       "datasets": "Open datasets",
-      "checked": "Ads checked"
+      "checked": "Ads checked",
+      "revokedNote": "plus {{suspended}} suspended: {{records}} records in the dataset"
     },
     "registry": {
       "title": "Find an agency in the registry",
@@ -426,7 +614,8 @@
     },
     "datasets": {
       "title": "Datasets",
-      "text": "Every row has its source and date. Download as JSON or CSV."
+      "text": "Every row has its source and date. Download as JSON or CSV.",
+      "revocationsNote": "{{terminated}} revoked + {{suspended}} suspended"
     },
     "api": {
       "title": "Open API",
@@ -440,7 +629,8 @@
         "countries": "Country card: embassy, rules",
         "datasets": "Download a dataset",
         "stats": "Overall numbers"
-      }
+      },
+      "curlNote": "lang: uz or ru — the language of the answer"
     },
     "sources": {
       "title": "Sources",
@@ -516,6 +706,145 @@
       "HR": "Croatia",
       "JP": "Japan",
       "US": "USA"
+    }
+  },
+  "flagCode": {
+    "payment_outside_deposit": "Payment outside the bank deposit",
+    "contract_not_registered": "Contract not mentioned",
+    "not_in_registry": "Agency not in the registry",
+    "license_revoked": "Licence revoked or suspended",
+    "eps_paid_selection": "Money for Korea EPS selection",
+    "sponsor_not_listed": "J-1 sponsor not on the list",
+    "linked_to_revoked": "Linked to a revoked agency",
+    "price_above_official": "Price far above official fees",
+    "payee_in_complaints": "Phone or card seen in other ads",
+    "tourist_visa": "Work on a tourist visa",
+    "no_contract": "No contract before departure",
+    "low_rating": "Unsatisfactory official rating",
+    "young_company": "Very young company",
+    "time_pressure": "Time pressure",
+    "free_ticket": "“Free ticket” bait",
+    "personal_card": "Money to a personal card, cash or crypto",
+    "trap_country": "Known trap route"
+  },
+  "flagVariant": {
+    "noAgencyNamed": "No agency name or licence in the ad"
+  },
+  "method": {
+    "lede": "How Aldanma reaches a verdict: what it reads in the ad, which sources it checks, which signs it raises and how they add up to a level. Everything here comes from the engine's own rules.",
+    "steps": {
+      "title": "Five steps",
+      "lede": "The language model only reads the ad. Everything after that is written rules and open data."
+    },
+    "flags": {
+      "title": "Signs we check",
+      "lede": "Every sign the contract defines. Weight is set by the rule, not by the model; the last column shows how often each fired in the real ads we checked.",
+      "cols": {
+        "sign": "Sign",
+        "weight": "Weight",
+        "trigger": "When it fires",
+        "source": "Source",
+        "seen": "In {{total}} ads"
+      },
+      "inactive": "Not checked yet",
+      "trigger": {
+        "payment_outside_deposit": "A job-placement ad asks for money, and either the agency needs a licence it does not have, or the money goes to a personal card, cash or crypto.",
+        "contract_not_registered": "A licensed agency asks for money (not to a personal card), and the ad says nothing about a contract.",
+        "not_in_registry": "Serious: the ad names an agency that is not in the licence registry (matched in Latin and Cyrillic, similarity 85% or more). Dangerous: a job-placement ad names no agency and no licence. State programmes and foreign employers hiring directly don't need this licence.",
+        "license_revoked": "The named agency's licence is revoked or suspended.",
+        "eps_paid_selection": "A Korea EPS ad asks for money (more than $50, or an amount not stated). EPS selection goes only through the state.",
+        "sponsor_not_listed": "Work and Travel: the J-1 sponsor named in the ad is not on the U.S. State Department list (serious), or no sponsor is named (dangerous).",
+        "linked_to_revoked": "In the link graph, the agency or the ad shares a phone or card with an agency whose licence was revoked or suspended.",
+        "price_above_official": "Korea EPS: the price asked is more than three times the official required fees.",
+        "payee_in_complaints": "A phone or card number in the ad also appears in other ads in our database.",
+        "tourist_visa": "The ad promises work on a tourist visa.",
+        "no_contract": "The ad says the contract is given after arrival, not before departure.",
+        "low_rating": "The agency's official Migration Agency rating is “unsatisfactory”.",
+        "young_company": "Defined in the contract, but the engine has no rule for it yet, so it never fires.",
+        "time_pressure": "Rushing: “places are running out” and the like.",
+        "free_ticket": "A “free ticket” promise.",
+        "personal_card": "Any job-abroad ad that asks for money to a personal card, in cash or in crypto.",
+        "trap_country": "The destination has a known trap scheme in our country warnings. Shown as a warning; it does not change the level."
+      },
+      "source": {
+        "payment_outside_deposit": "lex.uz · ZRU-501, art. 15",
+        "contract_not_registered": "lex.uz · ZRU-501, art. 15",
+        "not_in_registry": "gov.uz · licence registry",
+        "license_revoked": "gov.uz · registry and revocations",
+        "eps_paid_selection": "Migration Agency",
+        "sponsor_not_listed": "U.S. State Dept · J-1 sponsors",
+        "linked_to_revoked": "Link graph · revocations",
+        "price_above_official": "Honest prices (official fees)",
+        "payee_in_complaints": "Aldanma · ad database",
+        "tourist_visa": "The ad's own text",
+        "no_contract": "lex.uz · ZRU-501, art. 15",
+        "low_rating": "Migration Agency rating",
+        "young_company": "—",
+        "time_pressure": "The ad's own text",
+        "free_ticket": "The ad's own text",
+        "personal_card": "lex.uz · ZRU-501, art. 15",
+        "trap_country": "Country warnings"
+      }
+    },
+    "levels": {
+      "title": "How the level is set",
+      "lede": "Signs add up by fixed rules. The language model never picks the level.",
+      "red": "Any serious sign, or two or more dangerous ones.",
+      "high": "Exactly one dangerous sign, nothing serious.",
+      "medium": "Only medium signs.",
+      "green": "No signs that change the level.",
+      "unknown": "The ad is not about work abroad, so the rules don't apply."
+    },
+    "green": {
+      "title": "What green means",
+      "text": "Green means no serious signs of fraud were found in this ad against these sources — not “safe”. Before paying, still sign a contract registered in “Xorijda ish” and pay only into the bank deposit."
+    },
+    "sources": {
+      "title": "Data sources",
+      "lede": "There is no fixed update schedule: each source is refreshed by a parser or by hand when it changes. The date is the newest record in the data.",
+      "cols": {
+        "source": "Source",
+        "size": "Size",
+        "updated": "Newest record",
+        "how": "How it is kept"
+      },
+      "rows_one": "{{count}} record",
+      "rows_other": "{{count}} records",
+      "law": "Law ZRU-501 (art. 13, 15)",
+      "lawSize": "1 law",
+      "ads": "Ad database",
+      "warnings": "Country warnings",
+      "how": {
+        "default": "Updated when the source changes.",
+        "agencies": "Parsed from the gov.uz registry of private employment agencies.",
+        "revocations": "Revocation and suspension reports, each with its source.",
+        "ratings": "The Migration Agency's quarterly rating (migrant.uz).",
+        "j1_sponsors": "The U.S. State Department J-1 sponsor directory.",
+        "honest_prices": "Official fees per programme, entered with their source.",
+        "consulates": "Parsed from the Foreign Ministry's map on gov.uz.",
+        "law": "Text from lex.uz, as amended by ZRU-1095 (11.11.2025).",
+        "ads": "Public posts from {{channels}} Telegram channels; agency name and phones labelled for each ad.",
+        "warnings": "Known trap routes from news reports, each with its source."
+      }
+    },
+    "limits": {
+      "title": "Limitations",
+      "items": {
+        "llm": "The language model can misread an ad. It only extracts facts; the rules decide, and every sign shows its source.",
+        "fuzzy": "Agency names are matched by similarity. A name spelled very differently may be missed; a very similar name may match.",
+        "text": "We check what the ad says. Promises made in private messages or by phone are outside our reach.",
+        "abroad": "We check the agency in Uzbekistan, not the employer abroad."
+      }
+    }
+  },
+  "datasets": {
+    "titles": {
+      "agencies": "Licensed agencies",
+      "revocations": "Revoked and suspended licences",
+      "ratings": "Agency ratings",
+      "j1_sponsors": "Official J-1 sponsors (USA)",
+      "honest_prices": "Honest prices",
+      "consulates": "Embassies and consulates"
     }
   }
 }

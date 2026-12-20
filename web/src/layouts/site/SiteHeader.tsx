@@ -18,6 +18,7 @@ import { spring } from '@/styles/motion';
 
 const NAV = [
   { to: '/check', key: 'nav.check' },
+  { to: '/method', key: 'nav.method' },
   { to: '/data', key: 'nav.data' },
   { to: '/data#api', key: 'nav.api' },
 ] as const;

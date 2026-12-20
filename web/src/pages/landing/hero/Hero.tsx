@@ -1,14 +1,18 @@
 import { useReducedMotion } from 'framer-motion';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useEvidence } from '@/api/hooks';
 import { DataAsOf } from '@/components/DataAsOf';
 import { Container } from '@/components/ui/Container';
+import { AnnotatedAd } from './AnnotatedAd';
 import { FlightMap } from './FlightMap';
 import { LiveCheck } from './LiveCheck';
 
-/** The hero is the product: a headline, one line, and a real check. */
+/** The hero is the product: a headline, one line, a real check, and a real ad read line by line. */
 export function Hero() {
   const { t } = useTranslation();
+  // Same date as the numbers below: the landing's figures come from evidence.json.
+  const asOf = useEvidence().data?.data_as_of;
   const still = Boolean(useReducedMotion());
   const checkRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
@@ -18,7 +22,7 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="relative isolate overflow-clip">
       <FlightMap still={still} anchorRef={checkRef} copyRef={copyRef} />
 
-      <Container className="grid grid-cols-1 items-start gap-x-14 gap-y-[4.5rem] pt-[calc(var(--header-h)+2.75rem)] pb-20 lg:grid-cols-12 lg:pt-[calc(var(--header-h)+5.5rem)] lg:pb-28">
+      <Container className="grid grid-cols-1 items-start gap-x-14 gap-y-[4.5rem] pt-[calc(var(--header-h)+2.75rem)] lg:grid-cols-12 lg:pt-[calc(var(--header-h)+5.5rem)]">
         <div
           ref={copyRef}
           className="lg:sticky lg:top-[calc(var(--header-h)+3rem)] lg:col-span-6 lg:pt-4"
@@ -42,13 +46,17 @@ export function Hero() {
                 </li>
               ))}
             </ul>
-            <DataAsOf className="mt-2.5" />
+            <DataAsOf className="mt-2.5" value={asOf} />
           </div>
         </div>
 
         <div ref={checkRef} id="check" className="lg:col-span-6">
           <LiveCheck />
         </div>
+      </Container>
+
+      <Container className="relative pb-16 lg:pb-20">
+        <AnnotatedAd />
       </Container>
     </section>
   );

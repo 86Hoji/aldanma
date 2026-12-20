@@ -13,7 +13,10 @@ import { Hero } from './landing/hero/Hero';
 
 /** Below-the-fold sections: each is its own chunk. */
 const chunks = {
+  steps: () => import('./landing/Steps'),
   numbers: () => import('./landing/LiveNumbers'),
+  pipeline: () => import('./landing/Pipeline'),
+  evidence: () => import('./landing/Evidence'),
   law: () => import('./landing/LawVsAd'),
   story: () => import('./landing/Story'),
   segments: () => import('./landing/Segments'),
@@ -22,7 +25,10 @@ const chunks = {
   final: () => import('./landing/FinalCta'),
 };
 
+const Steps = lazy(chunks.steps);
 const LiveNumbers = lazy(chunks.numbers);
+const Pipeline = lazy(chunks.pipeline);
+const Evidence = lazy(chunks.evidence);
 const LawVsAd = lazy(chunks.law);
 const Story = lazy(chunks.story);
 const Segments = lazy(chunks.segments);
@@ -89,10 +95,19 @@ export default function LandingPage() {
   return (
     <>
       <Hero />
+      <Deferred ready={ready} minHeight="16rem">
+        <Steps />
+      </Deferred>
       <Deferred ready={ready} minHeight="24rem">
         <LiveNumbers />
       </Deferred>
-      <Deferred ready={ready} minHeight="64rem">
+      <Deferred ready={ready} minHeight="40rem">
+        <Pipeline />
+      </Deferred>
+      <Deferred ready={ready} minHeight="90rem">
+        <Evidence />
+      </Deferred>
+      <Deferred ready={ready} minHeight="56rem">
         <LawVsAd />
       </Deferred>
       <Deferred ready={ready} minHeight="300svh">
@@ -104,7 +119,7 @@ export default function LandingPage() {
       <Deferred ready={ready} minHeight="56rem">
         <Protection />
       </Deferred>
-      <Deferred ready={ready} minHeight="40rem">
+      <Deferred ready={ready} minHeight="24rem">
         <OpenData />
       </Deferred>
       <Deferred ready={ready} minHeight="32rem">

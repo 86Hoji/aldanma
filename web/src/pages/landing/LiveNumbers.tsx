@@ -1,7 +1,7 @@
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useStats } from '@/api/hooks';
+import { useEvidence, useStats } from '@/api/hooks';
 import { DataAsOf } from '@/components/DataAsOf';
 import { ErrorState } from '@/components/ErrorState';
 import { cn } from '@/components/cn';
@@ -22,11 +22,14 @@ function AdLedger({ total, unlicensed }: { total: number; unlicensed: number }) 
   const share = total > 0 ? Math.round((unlicensed / total) * 100) : 0;
 
   return (
-    <div ref={ref} className="mt-10 grid items-center gap-x-6 gap-y-3 md:grid-cols-[1fr_auto]">
+    <div
+      ref={ref}
+      className="mt-10 grid grid-cols-1 items-center gap-x-6 gap-y-3 md:grid-cols-[minmax(0,1fr)_auto]"
+    >
       {total <= MAX_CELLS ? (
         <div
           aria-hidden
-          className="grid gap-[3px]"
+          className="grid gap-px sm:gap-[3px]"
           style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}
         >
           {Array.from({ length: total }, (_, i) => (
@@ -55,20 +58,27 @@ function AdLedger({ total, unlicensed }: { total: number; unlicensed: number }) 
   );
 }
 
-/** A compact dark band of live counts straight from GET /stats. */
+/**
+ * A compact dark band of live counts. Ad counts come from GET /evidence (the collected ads run
+ * through the engine, scripts/build_evidence.py) where it has them; the registry size from GET /stats.
+ */
 export default function LiveNumbers() {
   const { t } = useTranslation();
   const stats = useStats();
+  const ev = useEvidence().data;
   const s = stats.data;
+  const adsChecked = ev?.totals.ads_checked ?? s?.ads_checked;
+  const adsUnlicensed = ev?.totals.ads_unlicensed ?? s?.ads_unlicensed;
+  const adsSerious = ev?.verdicts.red ?? s?.ads_serious_risk;
 
   return (
     <section aria-labelledby="numbers-title" className="band relative">
-      <Container className="py-14 sm:py-16">
+      <Container className="py-12 sm:py-14">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
           <h2 id="numbers-title" className="text-lg font-semibold text-on-band sm:text-xl">
             {t('landing.numbers.title')}
           </h2>
-          <DataAsOf value={s?.data_as_of} onBand />
+          <DataAsOf value={ev?.data_as_of ?? s?.data_as_of} onBand />
         </div>
 
         {stats.isError ? (
@@ -80,24 +90,22 @@ export default function LiveNumbers() {
         ) : (
           <>
             <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
-              <Stat value={s?.ads_checked} label={t('landing.numbers.adsChecked')} tone="onBand" />
+              <Stat value={adsChecked} label={t('landing.numbers.adsChecked')} tone="onBand" />
               <Stat
-                value={s?.ads_unlicensed}
+                value={adsUnlicensed}
                 label={t('landing.numbers.adsUnlicensed')}
                 tone="onBand"
               />
-              <Stat
-                value={s?.ads_serious_risk}
-                label={t('landing.numbers.adsSeriousRisk')}
-                tone="onBand"
-              />
+              <Stat value={adsSerious} label={t('landing.numbers.adsSeriousRisk')} tone="onBand" />
               <Stat
                 value={s?.agencies_in_registry}
                 label={t('landing.numbers.agencies')}
                 tone="onBand"
               />
             </div>
-            {s && <AdLedger total={s.ads_checked} unlicensed={s.ads_unlicensed} />}
+            {adsChecked !== undefined && adsUnlicensed !== undefined && (
+              <AdLedger total={adsChecked} unlicensed={adsUnlicensed} />
+            )}
           </>
         )}
 

@@ -18,6 +18,7 @@ import type {
   Dataset,
   DatasetFormat,
   DatasetName,
+  Evidence,
   FamilyInvite,
   FamilyMe,
   FamilyShareRequest,
@@ -223,6 +224,16 @@ export async function getDatasets(): Promise<Dataset[]> {
  */
 export function datasetDownloadUrl(name: DatasetName, format: DatasetFormat): string {
   return buildUrl(`/datasets/${encodeURIComponent(name)}`, { format, lang: getLang() });
+}
+
+/**
+ * The collected ads run through the engine (scripts/build_evidence.py). The backend has no
+ * GET /evidence yet (see the proposal in contracts/API_CONTRACT.md), so mock and real mode both
+ * read the bundled contracts/fixtures/evidence.json, loaded as its own chunk.
+ */
+export async function getEvidence(): Promise<Evidence> {
+  const file = await import('@contracts/fixtures/evidence.json');
+  return file.default as unknown as Evidence;
 }
 
 export async function getMeta(): Promise<Meta> {

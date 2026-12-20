@@ -10,6 +10,7 @@ const CheckPage = lazy(() => import('@/pages/CheckPage'));
 const ResultPage = lazy(() => import('@/pages/ResultPage'));
 const GraphPage = lazy(() => import('@/pages/GraphPage'));
 const DataPage = lazy(() => import('@/pages/DataPage'));
+const MethodPage = lazy(() => import('@/pages/MethodPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 const TmaHomePage = lazy(() => import('@/pages/tma/TmaHomePage'));
 const DevFixturesPage = import.meta.env.DEV
@@ -30,6 +31,7 @@ export default function App() {
               <Route path="graph/demo" element={<GraphPage demo />} />
               <Route path="graph/:agencyId" element={<GraphPage />} />
               <Route path="data" element={<DataPage />} />
+              <Route path="method" element={<MethodPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
 
